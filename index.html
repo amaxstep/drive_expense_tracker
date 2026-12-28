@@ -158,7 +158,7 @@
       </div>
 
       <!-- 4-Page Tab Bar (Icon + Label) -->
-      <nav class="grid grid-cols-4 gap-1 px-2 pb-2 text-[11px]">
+      <nav class="grid grid-cols-5 gap-1 px-2 pb-2 text-[11px]">
         <button type="button" onclick="switchPage(1)" id="tab-1" class="nav-tab py-1.5 px-1 rounded-lg font-bold transition bg-white/15 text-darktext-primary flex flex-col items-center justify-center gap-0.5">
           <svg class="w-4 h-4 text-accent-blueDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="3" width="7" height="7" rx="1"></rect>
@@ -191,6 +191,10 @@
             <circle cx="18" cy="5" r="3"></circle>
           </svg>
           <span class="leading-tight">ทางด่วน</span>
+        </button>
+        <button type="button" onclick="switchPage(5)" id="tab-5" class="nav-tab py-1.5 px-1 rounded-lg font-semibold transition text-darktext-secondary hover:bg-white/10 flex flex-col items-center justify-center gap-0.5">
+          <svg class="w-4 h-4 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M12 20V4M20 20v-7"></path></svg>
+          <span class="leading-tight">Dashboard</span>
         </button>
       </nav>
     </header>
@@ -498,6 +502,7 @@
         </div>
       </section>
 
+      <section id="page-5" class="page-section hidden"><div id="dashboardBody" class="p-3 space-y-3 text-ink-primary"></div></section>
     </main>
 
     <!-- Floating Quick Add Button -->
@@ -1314,7 +1319,7 @@
 
     function switchPage(num) {
       currentPage = num;
-      for (let i = 1; i <= 4; i++) {
+      for (let i = 1; i <= 5; i++) {
         document.getElementById(`page-${i}`).classList.toggle('hidden', i !== num);
         const tab = document.getElementById(`tab-${i}`);
         const svg = tab.querySelector('svg');
@@ -1382,7 +1387,71 @@
       renderAll();
     }
 
+    const dash = { unit: 0, mode: 0, pick: { fuel: true, etc: true, rental: true } };
+
+    function setDash(key, val) {
+      if (key === 'pick') dash.pick[val] = !dash.pick[val];
+      else dash[key] = val;
+      renderDashboard();
+    }
+
+    function renderDashboard() {
+      const all = state.expenses;
+      const of = c => all.filter(x => x.category === c);
+      const total = list => list.reduce((a, x) => a + Number(x.amount || 0), 0);
+      const sums = { rental: total(of('rental')), fuel: total(of('fuel')), etc: getEtcSummary(of('etc')).grandEtcTotal, parking: total(of('parking')), transit: total(of('transit')) };
+      const grand = Object.values(sums).reduce((a, b) => a + b, 0);
+      const dist = Number(state.settings.distance || 0);
+      const liters = of('fuel').reduce((a, x) => a + Number(x.liters || 0), 0);
+      const days = [...new Set(all.map(x => String(x.date || '')))].filter(Boolean).sort();
+      const esc = t => String(t).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+      const card = (title, body) => `<div class="bg-white rounded-2xl p-4 space-y-2.5"><h2 class="font-bold text-sm">${title}</h2>${body}</div>`;
+      const btn = (label, on, call) => `<button type="button" onclick="${call}" aria-pressed="${on}" class="flex-1 min-h-[44px] rounded-lg border border-[#1D5B8A] text-xs ${on ? 'bg-[#1D5B8A] text-white' : 'bg-white text-[#1D5B8A]'}">${label}</button>`;
+      const row = btns => `<div class="flex gap-1.5">${btns.join('')}</div>`;
+      const big = (v, u) => `<div><span class="text-3xl font-bold">${v}</span> <span class="text-sm text-ink-secondary">${u}</span></div>`;
+      const note = t => `<p class="text-[11px] text-ink-secondary">${t}</p>`;
+
+      const units = ['กม./ลิตร', 'ลิตร/100 กม.'];
+      const rate = dist > 0 && liters > 0 ? (dash.unit ? (liters / dist * 100).toFixed(2) : (dist / liters).toFixed(1)) : '—';
+      const energy = card('อัตราสิ้นเปลืองพลังงาน', row(units.map((u, i) => btn(u, dash.unit === i, `setDash('unit',${i})`))) + big(rate, units[dash.unit]) + note(`ระยะทาง ${fmt(dist)} กม. ÷ น้ำมันที่บันทึก ${liters.toFixed(1)} ลิตร (แม่นเมื่อเติมเต็มถังตอนรับและคืนรถ)`));
+
+      const names = { fuel: 'น้ำมัน', etc: 'ทางด่วน', rental: 'ค่าเช่ารถ' };
+      const sum = Object.keys(names).reduce((a, k) => a + (dash.pick[k] ? sums[k] : 0), 0);
+      const modes = ['ต่อ กม.', 'ต่อวัน', 'รวม'];
+      const div = [dist, days.length, 1][dash.mode];
+      const value = div > 0 ? sum / div : null;
+      const shown = value === null ? '—' : '¥' + value.toLocaleString('en-US', { maximumFractionDigits: dash.mode === 0 ? 1 : 0 });
+      const cost = card('ต้นทุนการเดินทาง', note('เลือกรายการที่นำมาคำนวณ') + row(Object.keys(names).map(k => btn((dash.pick[k] ? '✓ ' : '') + names[k], dash.pick[k], `setDash('pick','${k}')`))) + row(modes.map((m, i) => btn(m, dash.mode === i, `setDash('mode',${i})`))) + big(shown, modes[dash.mode]) + note([`¥${fmt(sum)} ÷ ${fmt(dist)} กม.`, `¥${fmt(sum)} ÷ ${days.length} วัน`, `ประมาณ ${fmt(toThb(sum))} บาท`][dash.mode]));
+
+      const daily = days.map(d => {
+        const on = all.filter(x => String(x.date) === d);
+        const f = total(on.filter(x => x.category === 'fuel'));
+        const e = total(on.filter(x => x.category === 'etc' && (!state.settings.useKep || x.inKep === false)));
+        const o = total(on.filter(x => x.category === 'parking' || x.category === 'transit'));
+        return { label: esc(fmtThaiDate(d)), f, e, o, t: f + e + o };
+      }).filter(d => d.t > 0);
+      const max = Math.max(1, ...daily.map(d => d.t));
+      const seg = (v, color) => `<div style="width:24px;height:${Math.round(v / max * 120)}px;background:${color}"></div>`;
+      const chart = daily.length ? `<div class="flex items-end gap-2 overflow-x-auto">${daily.map(d => `<div class="flex-1 flex flex-col items-center text-[10px]" style="min-width:52px"><b>${fmt(d.t)}</b>${seg(d.o, '#8A6D1D')}${seg(d.e, '#1D5B8A')}${seg(d.f, '#C94624')}<span>${d.label}</span></div>`).join('')}</div><div class="flex justify-center gap-3 text-[11px]"><span><b style="color:#C94624">■</b> น้ำมัน</span><span><b style="color:#1D5B8A">■</b> ETC</span><span><b style="color:#8A6D1D">■</b> อื่นๆ</span></div>` : note('ยังไม่มีรายการ กดเพิ่มรายจ่ายเพื่อดูกราฟ');
+
+      const cats = [['rental', 'ค่าเช่ารถ', '#173140'], ['fuel', 'น้ำมัน', '#C94624'], ['etc', 'ทางด่วน ETC', '#1D5B8A'], ['parking', 'ค่าจอดรถ', '#8A6D1D'], ['transit', 'ขนส่งสาธารณะ', '#52626D']];
+      const share = cats.map(([k, n, c]) => {
+        const p = grand > 0 ? Math.round(sums[k] / grand * 100) : 0;
+        return `<div class="text-xs"><div class="flex justify-between"><span>${n} ${p}%</span><b>¥${fmt(sums[k])}</b></div><div class="h-2 rounded bg-[#ECE9E3]"><div class="h-2 rounded" style="width:${p}%;background:${c}"></div></div></div>`;
+      }).join('');
+
+      const tr = (cells, cls) => `<tr class="border-t border-slate-200 ${cls || ''}">${cells.map((c, i) => `<td class="py-2 ${i ? 'text-right' : ''}">${c}</td>`).join('')}</tr>`;
+      const sumOf = k => daily.reduce((a, d) => a + d[k], 0);
+      const table = `<div class="overflow-x-auto"><table class="w-full text-xs">${tr(['วัน', 'น้ำมัน', 'ETC', 'อื่นๆ', 'รวม'], 'font-bold')}${daily.map(d => tr([d.label, fmt(d.f), fmt(d.e), fmt(d.o), fmt(d.t)])).join('')}${tr(['รวม', ...['f', 'e', 'o', 't'].map(k => fmt(sumOf(k)))], 'font-bold')}</table></div>`;
+      const excluded = state.settings.useKep ? note('โหมด KEP: ตารางและกราฟรายวันไม่รวมค่าเหมา KEP ค่าบัตร และด่านในแพ็กเกจ') : note('ไม่รวมค่าเช่ารถและค่าบัตร ETC');
+
+      document.getElementById('dashboardBody').innerHTML =
+        `<div class="bg-[#0F222D] text-white rounded-2xl p-4"><div class="text-xs">ค่าใช้จ่ายรวมทุกหมวด</div><div class="text-3xl font-bold">¥${fmt(grand)}</div><div class="text-xs">ประมาณ ${fmt(toThb(grand))} บาท</div></div>`
+        + energy + cost + card('รายวัน (¥)', chart + excluded) + card('สัดส่วนตามหมวด', share) + card('สรุปรายวัน (¥)', table + excluded);
+    }
+
     function renderAll() {
+      renderDashboard();
       const s = state.settings;
       const byCat = { fuel: [], etc: [], rental: [], parking: [], transit: [] };
       state.expenses.forEach(item => {
