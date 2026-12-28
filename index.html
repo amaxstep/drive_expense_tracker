@@ -1,0 +1,3599 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>drive_expense_tracker</title>
+  <meta name="theme-color" content="#0F222D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="drive_expense_tracker" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmdHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzE5MzQ0NiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjU1JSIgc3RvcC1jb2xvcj0iIzBGMjIyRCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwODEzMUEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImFjY2VudEdyYWQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkY3QTUwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0M5NDYyNCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icm9hZEdyYWQiIHgxPSIwJSIgeTE9IjEwMCUiIHgyPSIxMDAlIiB5Mj0iMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMkE3NEM5Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTUlIiBzdG9wLWNvbG9yPSIjM0I4QUZDIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzdDQzRGQSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxjbGlwUGF0aCBpZD0ic3F1aXJjbGUiPgogICAgICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExNiIgcnk9IjExNiIvPgogICAgPC9jbGlwUGF0aD4KICA8L2RlZnM+CgogIDxnIGNsaXAtcGF0aD0idXJsKCNzcXVpcmNsZSkiPgogICAgPCEtLSBEYXJrIG5hdnkgYmFja2dyb3VuZCAtLT4KICAgIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSJ1cmwoI2JnR3JhZCkiLz4KCiAgICA8IS0tIFN1YnRsZSBhbWJpZW50IGNpcmNsZXMgKHNoaWZ0ZWQgYXdheSBmcm9tIGJvdHRvbS1yaWdodCkgLS0+CiAgICA8Y2lyY2xlIGN4PSIzNDUiIGN5PSIxNDUiIHI9IjE2NSIgZmlsbD0iIzNCOEFGQyIgb3BhY2l0eT0iMC4xNCIvPgogICAgPGNpcmNsZSBjeD0iMTM1IiBjeT0iMzQwIiByPSIxNDUiIGZpbGw9IiMxRDVCOEEiIG9wYWNpdHk9IjAuMTYiLz4KCiAgICA8IS0tIE1pbmltYWxpc3Qgc3VidGxlIGdyaWQgcmluZ3MgLS0+CiAgICA8Y2lyY2xlIGN4PSIyMzUiIGN5PSIyNDAiIHI9IjE3MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEuNSIgb3BhY2l0eT0iMC4wNiIvPgoKICAgIDwhLS0gV2luZGluZyBoaWdod2F5IHJvdXRlIHN3ZWVwaW5nIGZyb20gbG93ZXItbGVmdCB0byB1cHBlci1yaWdodCAtLT4KICAgIDxwYXRoIGQ9Ik05MCA0MjIgQzE0MCAzMTUsIDI1NSAzMjAsIDMwNSAyMTAgQzMyOCAxNjAsIDM2MCAxMzIsIDQxMiAxMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFFM0I0RCIgc3Ryb2tlLXdpZHRoPSI3OCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNOTAgNDIyIEMxNDAgMzE1LCAyNTUgMzIwLCAzMDUgMjEwIEMzMjggMTYwLCAzNjAgMTMyLCA0MTIgMTE4IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcm9hZEdyYWQpIiBzdHJva2Utd2lkdGg9IjU4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDwhLS0gQ2VudGVyIGRhc2hlZCByb2FkIGxpbmUgLS0+CiAgICA8cGF0aCBkPSJNMTAyIDQxMCBDMTQ4IDMxOCwgMjU2IDMxOCwgMzA1IDIxMCBDMzI2IDE2NCwgMzU1IDEzOCwgMzk4IDEyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjhGN0Y0IiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1kYXNoYXJyYXk9IjE2IDE4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuOTIiLz4KCiAgICA8IS0tIENvbXBhY3QgRXhwZW5zZSBDYXJkIEJhZGdlIGF0IFVQUEVSIExFRlQgKGNsZWFyIG9mIENocm9tZSBib3R0b20tcmlnaHQgYmFkZ2UpIC0tPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjQsIDcyKSI+CiAgICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxNDQiIGhlaWdodD0iMTAyIiByeD0iMjIiIGZpbGw9IiNGOEY3RjQiIG9wYWNpdHk9IjAuOTciLz4KICAgICAgPHJlY3QgeD0iMCIgeT0iMjAiIHdpZHRoPSIxNDQiIGhlaWdodD0iMTgiIGZpbGw9IiMwRjIyMkQiIG9wYWNpdHk9IjAuOSIvPgogICAgICA8cmVjdCB4PSIxOCIgeT0iNTYiIHdpZHRoPSI1MiIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiMxRDVCOEEiIG9wYWNpdHk9IjAuNzgiLz4KICAgICAgPHJlY3QgeD0iMTgiIHk9Ijc2IiB3aWR0aD0iMzIiIGhlaWdodD0iOCIgcng9IjQiIGZpbGw9IiM5NEEzQjgiIG9wYWNpdHk9IjAuNzUiLz4KICAgICAgPGNpcmNsZSBjeD0iMTA4IiBjeT0iNjgiIHI9IjE1IiBmaWxsPSJ1cmwoI2FjY2VudEdyYWQpIi8+CiAgICAgIDxjaXJjbGUgY3g9IjEwOCIgY3k9IjY4IiByPSI2IiBmaWxsPSIjRjhGN0Y0Ii8+CiAgICA8L2c+CgogICAgPCEtLSBDb3JhbC1PcmFuZ2UgTG9jYXRpb24gUGluIGF0IFVQUEVSIFJJR0hUIC0tPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzIwLCA3NCkiPgogICAgICA8cGF0aCBkPSJNNDggMCBDMjEuNSAwIDAgMjEuNSAwIDQ4IEMwIDgyIDQ4IDEyOCA0OCAxMjggQzQ4IDEyOCA5NiA4MiA5NiA0OCBDOTYgMjEuNSA3NC41IDAgNDggMCBaIiBmaWxsPSJ1cmwoI2FjY2VudEdyYWQpIi8+CiAgICAgIDxjaXJjbGUgY3g9IjQ4IiBjeT0iNDYiIHI9IjIwIiBmaWxsPSIjMEYyMjJEIi8+CiAgICAgIDxjaXJjbGUgY3g9IjQ4IiBjeT0iNDYiIHI9IjguNSIgZmlsbD0iI0Y4RjdGNCIvPgogICAgPC9nPgoKICAgIDwhLS0gQ2xlYW4gSW5uZXIgUmltIEJvcmRlciAtLT4KICAgIDxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSI1MDYiIGhlaWdodD0iNTA2IiByeD0iMTEzIiByeT0iMTEzIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC4xNCIvPgogIDwvZz4KPC9zdmc+" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmdHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzE5MzQ0NiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjU1JSIgc3RvcC1jb2xvcj0iIzBGMjIyRCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwODEzMUEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImFjY2VudEdyYWQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkY3QTUwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0M5NDYyNCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icm9hZEdyYWQiIHgxPSIwJSIgeTE9IjEwMCUiIHgyPSIxMDAlIiB5Mj0iMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMkE3NEM5Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTUlIiBzdG9wLWNvbG9yPSIjM0I4QUZDIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzdDQzRGQSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxjbGlwUGF0aCBpZD0ic3F1aXJjbGUiPgogICAgICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExNiIgcnk9IjExNiIvPgogICAgPC9jbGlwUGF0aD4KICA8L2RlZnM+CgogIDxnIGNsaXAtcGF0aD0idXJsKCNzcXVpcmNsZSkiPgogICAgPCEtLSBEYXJrIG5hdnkgYmFja2dyb3VuZCAtLT4KICAgIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSJ1cmwoI2JnR3JhZCkiLz4KCiAgICA8IS0tIFN1YnRsZSBhbWJpZW50IGNpcmNsZXMgKHNoaWZ0ZWQgYXdheSBmcm9tIGJvdHRvbS1yaWdodCkgLS0+CiAgICA8Y2lyY2xlIGN4PSIzNDUiIGN5PSIxNDUiIHI9IjE2NSIgZmlsbD0iIzNCOEFGQyIgb3BhY2l0eT0iMC4xNCIvPgogICAgPGNpcmNsZSBjeD0iMTM1IiBjeT0iMzQwIiByPSIxNDUiIGZpbGw9IiMxRDVCOEEiIG9wYWNpdHk9IjAuMTYiLz4KCiAgICA8IS0tIE1pbmltYWxpc3Qgc3VidGxlIGdyaWQgcmluZ3MgLS0+CiAgICA8Y2lyY2xlIGN4PSIyMzUiIGN5PSIyNDAiIHI9IjE3MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEuNSIgb3BhY2l0eT0iMC4wNiIvPgoKICAgIDwhLS0gV2luZGluZyBoaWdod2F5IHJvdXRlIHN3ZWVwaW5nIGZyb20gbG93ZXItbGVmdCB0byB1cHBlci1yaWdodCAtLT4KICAgIDxwYXRoIGQ9Ik05MCA0MjIgQzE0MCAzMTUsIDI1NSAzMjAsIDMwNSAyMTAgQzMyOCAxNjAsIDM2MCAxMzIsIDQxMiAxMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFFM0I0RCIgc3Ryb2tlLXdpZHRoPSI3OCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNOTAgNDIyIEMxNDAgMzE1LCAyNTUgMzIwLCAzMDUgMjEwIEMzMjggMTYwLCAzNjAgMTMyLCA0MTIgMTE4IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcm9hZEdyYWQpIiBzdHJva2Utd2lkdGg9IjU4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDwhLS0gQ2VudGVyIGRhc2hlZCByb2FkIGxpbmUgLS0+CiAgICA8cGF0aCBkPSJNMTAyIDQxMCBDMTQ4IDMxOCwgMjU2IDMxOCwgMzA1IDIxMCBDMzI2IDE2NCwgMzU1IDEzOCwgMzk4IDEyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjhGN0Y0IiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1kYXNoYXJyYXk9IjE2IDE4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuOTIiLz4KCiAgICA8IS0tIENvbXBhY3QgRXhwZW5zZSBDYXJkIEJhZGdlIGF0IFVQUEVSIExFRlQgKGNsZWFyIG9mIENocm9tZSBib3R0b20tcmlnaHQgYmFkZ2UpIC0tPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjQsIDcyKSI+CiAgICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxNDQiIGhlaWdodD0iMTAyIiByeD0iMjIiIGZpbGw9IiNGOEY3RjQiIG9wYWNpdHk9IjAuOTciLz4KICAgICAgPHJlY3QgeD0iMCIgeT0iMjAiIHdpZHRoPSIxNDQiIGhlaWdodD0iMTgiIGZpbGw9IiMwRjIyMkQiIG9wYWNpdHk9IjAuOSIvPgogICAgICA8cmVjdCB4PSIxOCIgeT0iNTYiIHdpZHRoPSI1MiIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiMxRDVCOEEiIG9wYWNpdHk9IjAuNzgiLz4KICAgICAgPHJlY3QgeD0iMTgiIHk9Ijc2IiB3aWR0aD0iMzIiIGhlaWdodD0iOCIgcng9IjQiIGZpbGw9IiM5NEEzQjgiIG9wYWNpdHk9IjAuNzUiLz4KICAgICAgPGNpcmNsZSBjeD0iMTA4IiBjeT0iNjgiIHI9IjE1IiBmaWxsPSJ1cmwoI2FjY2VudEdyYWQpIi8+CiAgICAgIDxjaXJjbGUgY3g9IjEwOCIgY3k9IjY4IiByPSI2IiBmaWxsPSIjRjhGN0Y0Ii8+CiAgICA8L2c+CgogICAgPCEtLSBDb3JhbC1PcmFuZ2UgTG9jYXRpb24gUGluIGF0IFVQUEVSIFJJR0hUIC0tPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzIwLCA3NCkiPgogICAgICA8cGF0aCBkPSJNNDggMCBDMjEuNSAwIDAgMjEuNSAwIDQ4IEMwIDgyIDQ4IDEyOCA0OCAxMjggQzQ4IDEyOCA5NiA4MiA5NiA0OCBDOTYgMjEuNSA3NC41IDAgNDggMCBaIiBmaWxsPSJ1cmwoI2FjY2VudEdyYWQpIi8+CiAgICAgIDxjaXJjbGUgY3g9IjQ4IiBjeT0iNDYiIHI9IjIwIiBmaWxsPSIjMEYyMjJEIi8+CiAgICAgIDxjaXJjbGUgY3g9IjQ4IiBjeT0iNDYiIHI9IjguNSIgZmlsbD0iI0Y4RjdGNCIvPgogICAgPC9nPgoKICAgIDwhLS0gQ2xlYW4gSW5uZXIgUmltIEJvcmRlciAtLT4KICAgIDxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSI1MDYiIGhlaWdodD0iNTA2IiByeD0iMTEzIiByeT0iMTEzIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC4xNCIvPgogIDwvZz4KPC9zdmc+" />
+
+  <!-- Google Fonts: IBM Plex Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans Thai"', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#0F222D',
+              soft: '#173140',
+              border: '#234457'
+            },
+            cream: '#F4F2EE',
+            darktext: {
+              primary: '#F8F7F4',
+              secondary: '#B8C7D1'
+            },
+            ink: {
+              primary: '#15222B',
+              secondary: '#52626D'
+            },
+            accent: {
+              fuel: '#C94624',
+              fuelDark: '#FF8A65',
+              etc: '#1D5B8A',
+              blueDark: '#7CC4FA'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Leaflet.js Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- exifr: Read EXIF GPS from photos -->
+  <script src="https://cdn.jsdelivr.net/npm/exifr/dist/lite.umd.js"></script>
+  <!-- Tesseract.js: Client-side OCR for parking signs -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <!-- SheetJS: Export Excel (.xlsx) with multiple sheets -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- html2pdf.js: Generate real PDF blob for direct folder saving -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'IBM Plex Sans Thai', system-ui, sans-serif;
+      background-color: #E8E4DC;
+      color: #15222B;
+      margin: 0;
+      padding: 0;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    #map {
+      height: 55vh;
+      min-height: 380px;
+      width: 100%;
+      z-index: 1;
+    }
+    .is-fullscreen #map {
+      height: 70vh;
+    }
+    .jp-plate {
+      background: #FFFFFF;
+      border: 1.5px solid #1C3D2E;
+      color: #1C3D2E;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+    }
+    .custom-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 11px;
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+    .custom-pin-etc {
+      border-radius: 6px;
+    }
+    .toast-enter {
+      animation: toastSlide 0.22s ease-out;
+    }
+    @keyframes toastSlide {
+      from { transform: translate(-50%, 16px); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+    @media print {
+      body { background: #FFFFFF !important; }
+      #appContainer { display: none !important; }
+      #printReportArea { display: block !important; }
+      .print-page-break { page-break-before: always; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center">
+
+  <!-- Main Full-Screen / Responsive Container -->
+  <div id="appContainer" class="w-full max-w-none is-fullscreen bg-cream min-h-screen shadow-2xl flex flex-col relative overflow-x-hidden transition-all duration-200">
+
+    <!-- Top Compact Navigation Bar -->
+    <header class="bg-navy text-darktext-primary sticky top-0 z-30 border-b border-navy-border">
+      <div class="px-3 pt-2.5 pb-1.5 flex items-center justify-between gap-2">
+        <div class="min-w-0 flex items-center gap-2.5">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmdHcmFkIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIxMDAlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzE5MzQ0NiIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjU1JSIgc3RvcC1jb2xvcj0iIzBGMjIyRCIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiMwODEzMUEiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImFjY2VudEdyYWQiIHgxPSIwJSIgeTE9IjAlIiB4Mj0iMTAwJSIgeTI9IjEwMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjRkY3QTUwIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI0M5NDYyNCIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0icm9hZEdyYWQiIHgxPSIwJSIgeTE9IjEwMCUiIHgyPSIxMDAlIiB5Mj0iMCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMkE3NEM5Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTUlIiBzdG9wLWNvbG9yPSIjM0I4QUZDIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzdDQzRGQSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxjbGlwUGF0aCBpZD0ic3F1aXJjbGUiPgogICAgICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExNiIgcnk9IjExNiIvPgogICAgPC9jbGlwUGF0aD4KICA8L2RlZnM+CgogIDxnIGNsaXAtcGF0aD0idXJsKCNzcXVpcmNsZSkiPgogICAgPCEtLSBEYXJrIG5hdnkgYmFja2dyb3VuZCAtLT4KICAgIDxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiBmaWxsPSJ1cmwoI2JnR3JhZCkiLz4KCiAgICA8IS0tIFN1YnRsZSBhbWJpZW50IGNpcmNsZXMgKHNoaWZ0ZWQgYXdheSBmcm9tIGJvdHRvbS1yaWdodCkgLS0+CiAgICA8Y2lyY2xlIGN4PSIzNDUiIGN5PSIxNDUiIHI9IjE2NSIgZmlsbD0iIzNCOEFGQyIgb3BhY2l0eT0iMC4xNCIvPgogICAgPGNpcmNsZSBjeD0iMTM1IiBjeT0iMzQwIiByPSIxNDUiIGZpbGw9IiMxRDVCOEEiIG9wYWNpdHk9IjAuMTYiLz4KCiAgICA8IS0tIE1pbmltYWxpc3Qgc3VidGxlIGdyaWQgcmluZ3MgLS0+CiAgICA8Y2lyY2xlIGN4PSIyMzUiIGN5PSIyNDAiIHI9IjE3MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEuNSIgb3BhY2l0eT0iMC4wNiIvPgoKICAgIDwhLS0gV2luZGluZyBoaWdod2F5IHJvdXRlIHN3ZWVwaW5nIGZyb20gbG93ZXItbGVmdCB0byB1cHBlci1yaWdodCAtLT4KICAgIDxwYXRoIGQ9Ik05MCA0MjIgQzE0MCAzMTUsIDI1NSAzMjAsIDMwNSAyMTAgQzMyOCAxNjAsIDM2MCAxMzIsIDQxMiAxMTgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzFFM0I0RCIgc3Ryb2tlLXdpZHRoPSI3OCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNOTAgNDIyIEMxNDAgMzE1LCAyNTUgMzIwLCAzMDUgMjEwIEMzMjggMTYwLCAzNjAgMTMyLCA0MTIgMTE4IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjcm9hZEdyYWQpIiBzdHJva2Utd2lkdGg9IjU4IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICAgIDwhLS0gQ2VudGVyIGRhc2hlZCByb2FkIGxpbmUgLS0+CiAgICA8cGF0aCBkPSJNMTAyIDQxMCBDMTQ4IDMxOCwgMjU2IDMxOCwgMzA1IDIxMCBDMzI2IDE2NCwgMzU1IDEzOCwgMzk4IDEyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjhGN0Y0IiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1kYXNoYXJyYXk9IjE2IDE4IiBzdHJva2UtbGluZWNhcD0icm91bmQiIG9wYWNpdHk9IjAuOTIiLz4KCiAgICA8IS0tIENvbXBhY3QgRXhwZW5zZSBDYXJkIEJhZGdlIGF0IFVQUEVSIExFRlQgKGNsZWFyIG9mIENocm9tZSBib3R0b20tcmlnaHQgYmFkZ2UpIC0tPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjQsIDcyKSI+CiAgICAgIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSIxNDQiIGhlaWdodD0iMTAyIiByeD0iMjIiIGZpbGw9IiNGOEY3RjQiIG9wYWNpdHk9IjAuOTciLz4KICAgICAgPHJlY3QgeD0iMCIgeT0iMjAiIHdpZHRoPSIxNDQiIGhlaWdodD0iMTgiIGZpbGw9IiMwRjIyMkQiIG9wYWNpdHk9IjAuOSIvPgogICAgICA8cmVjdCB4PSIxOCIgeT0iNTYiIHdpZHRoPSI1MiIgaGVpZ2h0PSIxMCIgcng9IjUiIGZpbGw9IiMxRDVCOEEiIG9wYWNpdHk9IjAuNzgiLz4KICAgICAgPHJlY3QgeD0iMTgiIHk9Ijc2IiB3aWR0aD0iMzIiIGhlaWdodD0iOCIgcng9IjQiIGZpbGw9IiM5NEEzQjgiIG9wYWNpdHk9IjAuNzUiLz4KICAgICAgPGNpcmNsZSBjeD0iMTA4IiBjeT0iNjgiIHI9IjE1IiBmaWxsPSJ1cmwoI2FjY2VudEdyYWQpIi8+CiAgICAgIDxjaXJjbGUgY3g9IjEwOCIgY3k9IjY4IiByPSI2IiBmaWxsPSIjRjhGN0Y0Ii8+CiAgICA8L2c+CgogICAgPCEtLSBDb3JhbC1PcmFuZ2UgTG9jYXRpb24gUGluIGF0IFVQUEVSIFJJR0hUIC0tPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzIwLCA3NCkiPgogICAgICA8cGF0aCBkPSJNNDggMCBDMjEuNSAwIDAgMjEuNSAwIDQ4IEMwIDgyIDQ4IDEyOCA0OCAxMjggQzQ4IDEyOCA5NiA4MiA5NiA0OCBDOTYgMjEuNSA3NC41IDAgNDggMCBaIiBmaWxsPSJ1cmwoI2FjY2VudEdyYWQpIi8+CiAgICAgIDxjaXJjbGUgY3g9IjQ4IiBjeT0iNDYiIHI9IjIwIiBmaWxsPSIjMEYyMjJEIi8+CiAgICAgIDxjaXJjbGUgY3g9IjQ4IiBjeT0iNDYiIHI9IjguNSIgZmlsbD0iI0Y4RjdGNCIvPgogICAgPC9nPgoKICAgIDwhLS0gQ2xlYW4gSW5uZXIgUmltIEJvcmRlciAtLT4KICAgIDxyZWN0IHg9IjMiIHk9IjMiIHdpZHRoPSI1MDYiIGhlaWdodD0iNTA2IiByeD0iMTEzIiByeT0iMTEzIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMiIgb3BhY2l0eT0iMC4xNCIvPgogIDwvZz4KPC9zdmc+" alt="drive_expense_tracker Icon" class="w-8 h-8 rounded-lg shrink-0 shadow-sm border border-navy-border" />
+          <div class="min-w-0">
+            <div id="topBarTitle" class="text-[10px] font-semibold tracking-wider text-accent-blueDark uppercase">ขับรถเที่ยวคิวชู</div>
+            <div id="topBarSubtitle" class="text-[11px] text-darktext-secondary truncate">Toyota Alphard 2025 • 福岡 330 わ 88-25</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="toggleFullscreen()" id="btnFullscreen" class="bg-navy-soft hover:bg-navy-border border border-navy-border text-darktext-primary text-[11px] font-semibold px-2 py-1.5 rounded-lg flex items-center gap-1 transition" title="ขยายเต็มหน้าจอ">
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-accent-blueDark"></i>
+            <span class="hidden sm:inline">เต็มจอ</span>
+          </button>
+          <button type="button" onclick="openSettingsModal()" class="bg-navy-soft hover:bg-navy-border border border-navy-border text-darktext-primary text-[11px] font-semibold px-2.5 py-1.5 rounded-lg flex items-center gap-1 transition">
+            <i data-lucide="settings-2" class="w-3.5 h-3.5 text-accent-blueDark"></i>
+            <span>ตั้งค่า</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Page Tab Bar (Icon + Label) -->
+      <nav class="grid grid-cols-4 gap-1 px-2 pb-2 text-[11px]">
+        <button type="button" onclick="switchPage(1)" id="tab-1" class="nav-tab py-1.5 px-1 rounded-lg font-bold transition bg-white/15 text-darktext-primary flex flex-col items-center justify-center gap-0.5">
+          <svg class="w-4 h-4 text-accent-blueDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span class="leading-tight">ภาพรวม</span>
+        </button>
+        <button type="button" onclick="switchPage(2)" id="tab-2" class="nav-tab py-1.5 px-1 rounded-lg font-semibold transition text-darktext-secondary hover:bg-white/10 flex flex-col items-center justify-center gap-0.5">
+          <svg class="w-4 h-4 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span class="leading-tight">แผนที่</span>
+        </button>
+        <button type="button" onclick="switchPage(3)" id="tab-3" class="nav-tab py-1.5 px-1 rounded-lg font-semibold transition text-darktext-secondary hover:bg-white/10 flex flex-col items-center justify-center gap-0.5">
+          <svg class="w-4 h-4 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="22" x2="15" y2="22"></line>
+            <line x1="4" y1="9" x2="14" y2="9"></line>
+            <path d="M14 22V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18"></path>
+            <path d="M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 2 2a2 2 0 0 0 2-2V9.83a2 2 0 0 0-.59-1.42L18 5"></path>
+          </svg>
+          <span class="leading-tight">น้ำมัน/อื่นๆ</span>
+        </button>
+        <button type="button" onclick="switchPage(4)" id="tab-4" class="nav-tab py-1.5 px-1 rounded-lg font-semibold transition text-darktext-secondary hover:bg-white/10 flex flex-col items-center justify-center gap-0.5">
+          <svg class="w-4 h-4 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="6" cy="19" r="3"></circle>
+            <path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"></path>
+            <circle cx="18" cy="5" r="3"></circle>
+          </svg>
+          <span class="leading-tight">ทางด่วน</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 pb-20">
+
+      <!-- ==================== PAGE 01: OVERVIEW ==================== -->
+      <section id="page-1" class="page-section">
+        <!-- Compact Horizontal Hero Banner -->
+        <div class="bg-navy text-darktext-primary px-3.5 py-3.5 border-b border-navy-border">
+          <div class="flex items-center justify-between gap-3">
+            <!-- Left: Metrics -->
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex items-center gap-1.5">
+                <h1 id="heroTitle" class="text-sm font-bold text-darktext-primary truncate">ขับรถเที่ยวคิวชู</h1>
+                <span id="heroDistanceBadge" class="shrink-0 bg-accent-fuelDark/20 text-accent-fuelDark border border-accent-fuelDark/40 text-[10px] font-bold px-1.5 py-0.5 rounded">1,440 กม.</span>
+              </div>
+              <div class="flex items-baseline gap-2">
+                <span id="heroTotalThb" class="text-2xl font-extrabold text-darktext-primary leading-none">0 บ.</span>
+                <span id="heroTotalJpy" class="text-xs font-bold text-accent-blueDark">¥0</span>
+              </div>
+              <div id="heroMetaLine" class="text-[11px] text-darktext-secondary">เฉลี่ย 0.00 บาท/กม. • เรท 0.21</div>
+              <div class="pt-1 flex flex-wrap items-center gap-1.5">
+                <button type="button" onclick="toggleHeroMode()" id="heroModeToggle" class="text-[10px] font-semibold bg-navy-soft hover:bg-navy-border border border-navy-border text-accent-blueDark px-2 py-1 rounded-md transition">
+                  โหมด: รวมทุกหมวด
+                </button>
+                <button type="button" onclick="openSettingsModal()" class="text-[10px] font-semibold bg-white/10 hover:bg-white/20 text-darktext-primary px-2 py-1 rounded-md transition">
+                  ตั้งค่า / รูปรถ
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: Alphard Graphic / Photo + License Plate -->
+            <div class="shrink-0 w-[124px] flex flex-col items-center gap-1.5">
+              <div id="heroCarVisual" class="w-[124px] h-[68px] rounded-xl bg-navy-soft border border-navy-border overflow-hidden flex items-center justify-center relative">
+                <!-- Populated by JS -->
+              </div>
+              <div class="jp-plate rounded px-2 py-0.5 text-center leading-tight w-full">
+                <div id="heroPlateTop" class="text-[8px] font-bold tracking-wide">福岡 330</div>
+                <div class="text-[11px] font-extrabold tracking-wider flex items-center justify-center gap-1">
+                  <span id="heroPlateKana" class="text-[9px]">わ</span>
+                  <span id="heroPlateNumber">88-25</span>
+                </div>
+              </div>
+              <div id="heroPlatePhotoBadge" class="hidden w-[124px] rounded-lg bg-navy-soft border border-navy-border p-1 flex items-center gap-1.5 cursor-pointer hover:border-accent-blueDark transition" onclick="openSettingsModal()" title="คลิกเพื่อดูหรือเปลี่ยนรูปป้ายทะเบียนในหน้าตั้งค่า">
+                <img id="heroPlatePhotoImg" src="" alt="รูปป้ายทะเบียนรถ" class="w-10 h-6 rounded object-cover border border-white/20 shrink-0" />
+                <span class="text-[9px] font-semibold text-darktext-secondary truncate leading-tight">รูปป้ายทะเบียน</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content Area -->
+        <div class="p-3 space-y-3">
+          <!-- Compact 5-Category Summary Strip -->
+          <div class="grid grid-cols-5 gap-1.5" id="categorySummaryStrip">
+            <!-- Populated by JS -->
+          </div>
+
+          <!-- Auto-Save JSON & Google Drive Folder Bar -->
+          <div class="bg-white rounded-xl border border-slate-200/80 shadow-sm px-3 py-2 flex items-center justify-between gap-2">
+            <div class="min-w-0 flex items-center gap-2">
+              <span id="autoSaveDot" class="w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0"></span>
+              <div class="min-w-0">
+                <div id="autoSaveStatusText" class="text-[11px] font-bold text-ink-primary truncate">ยังไม่ได้ผูกไฟล์ Auto-Save JSON</div>
+                <div id="autoSaveSubText" class="text-[9px] text-ink-secondary truncate">บันทึกในเครื่อง (localStorage) อัตโนมัติ</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="linkExportFolder()" id="btnLinkExportFolder" class="bg-emerald-700 hover:bg-emerald-800 text-white text-[10px] font-bold px-2 py-1.5 rounded-lg flex items-center gap-1 transition" title="เลือกโฟลเดอร์ Google Drive for Desktop เพื่อบันทึก Excel / PDF / JSON ลงโฟลเดอร์เดียวกันอัตโนมัติ">
+                <i data-lucide="folder-plus" class="w-3 h-3"></i>
+                <span>ผูกโฟลเดอร์</span>
+              </button>
+              <button type="button" onclick="linkAutoSaveFile()" id="btnLinkAutoSave" class="bg-navy hover:bg-navy-soft text-darktext-primary text-[10px] font-bold px-2 py-1.5 rounded-lg flex items-center gap-1 transition" title="เลือกไฟล์ JSON ในโฟลเดอร์ Google Drive for Desktop เพื่อให้บันทึกทับอัตโนมัติ">
+                <i data-lucide="link-2" class="w-3 h-3 text-accent-blueDark"></i>
+                <span>ผูก JSON</span>
+              </button>
+              <button type="button" onclick="openDriveFolder()" class="bg-[#E6F0F8] hover:bg-[#d5e7f5] text-accent-etc border border-[#BFD6E9] text-[10px] font-bold px-2 py-1.5 rounded-lg flex items-center gap-1 transition" title="เปิดโฟลเดอร์ Google Drive ที่เก็บไฟล์">
+                <i data-lucide="folder-open" class="w-3 h-3"></i>
+                <span>Drive</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Action Bar -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" onclick="exportExcel()" class="shrink-0 bg-white hover:bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1 transition" title="ส่งออก Excel (.xlsx) แยกชีตตามหมวดหมู่">
+              <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 text-emerald-700"></i> Excel
+            </button>
+            <button type="button" onclick="exportPDF()" class="shrink-0 bg-white hover:bg-red-50 border border-red-200 text-red-800 text-[11px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1 transition" title="ส่งออกรายงาน PDF แยกตามหมวดหมู่">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 text-red-700"></i> PDF
+            </button>
+            <button type="button" onclick="exportCSV()" class="shrink-0 bg-white hover:bg-slate-50 border border-slate-200 text-ink-primary text-[11px] font-semibold px-2.5 py-1.5 rounded-lg flex items-center gap-1 transition">
+              <i data-lucide="table" class="w-3.5 h-3.5 text-slate-600"></i> CSV
+            </button>
+            <button type="button" onclick="exportJSON()" class="shrink-0 bg-white hover:bg-slate-50 border border-slate-200 text-ink-primary text-[11px] font-semibold px-2.5 py-1.5 rounded-lg flex items-center gap-1 transition">
+              <i data-lucide="download" class="w-3.5 h-3.5 text-accent-etc"></i> JSON
+            </button>
+            <button type="button" onclick="triggerImportJSON()" class="shrink-0 bg-white hover:bg-slate-50 border border-slate-200 text-ink-primary text-[11px] font-semibold px-2.5 py-1.5 rounded-lg flex items-center gap-1 transition">
+              <i data-lucide="upload" class="w-3.5 h-3.5 text-amber-700"></i> Import
+            </button>
+
+            <input type="file" id="importJsonInput" accept=".json" class="hidden" onchange="handleImportJSON(event)" />
+          </div>
+
+          <!-- Compact Expense List -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="px-3 py-2 border-b border-slate-100 flex items-center justify-between">
+              <h2 class="text-xs font-bold text-ink-primary">รายการค่าใช้จ่ายล่าสุด</h2>
+              <span id="totalItemsCount" class="text-[10px] font-semibold text-ink-secondary">0 รายการ</span>
+            </div>
+            <div id="overviewListContainer" class="divide-y divide-slate-100">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 02: MAP ==================== -->
+      <section id="page-2" class="page-section hidden">
+        <div class="bg-navy text-darktext-primary px-3.5 py-2.5 border-b border-navy-border flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold">แผนที่เส้นทางคิวชู</h2>
+            <p class="text-[11px] text-darktext-secondary">แตะบนแผนที่เพื่อเพิ่มรายการพร้อมพิกัด</p>
+          </div>
+          <div class="flex items-center gap-2 text-[10px] font-semibold">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-accent-fuel inline-block"></span> น้ำมัน</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-accent-etc inline-block"></span> ETC</span>
+          </div>
+        </div>
+
+        <div class="p-3 space-y-2.5">
+          <!-- Quick Zoom Pills -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button type="button" onclick="zoomMapZone('all')" class="shrink-0 bg-navy text-darktext-primary text-[11px] font-semibold px-2.5 py-1 rounded-full">ทั้งหมด</button>
+            <button type="button" onclick="zoomMapZone('fukuoka')" class="shrink-0 bg-white border border-slate-200 text-ink-primary text-[11px] font-semibold px-2.5 py-1 rounded-full">Fukuoka</button>
+            <button type="button" onclick="zoomMapZone('beppu')" class="shrink-0 bg-white border border-slate-200 text-ink-primary text-[11px] font-semibold px-2.5 py-1 rounded-full">Beppu / Yufuin</button>
+            <button type="button" onclick="zoomMapZone('aso')" class="shrink-0 bg-white border border-slate-200 text-ink-primary text-[11px] font-semibold px-2.5 py-1 rounded-full">Aso / Takachiho</button>
+            <button type="button" onclick="zoomMapZone('kumamoto')" class="shrink-0 bg-white border border-slate-200 text-ink-primary text-[11px] font-semibold px-2.5 py-1 rounded-full">Kumamoto</button>
+          </div>
+
+          <!-- Leaflet Map Box -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div id="map"></div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200/80 px-3 py-2 text-[11px] text-ink-secondary flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-accent-fuel shrink-0"></i>
+            <span>จิ้มจุดใดก็ได้บนแผนที่เพื่อเปิดหน้าบันทึกค่าใช้จ่ายโดยเติมพิกัด <strong>Lat / Lng</strong> ให้อัตโนมัติ</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 03: FUEL / OTHER ==================== -->
+      <section id="page-3" class="page-section hidden">
+        <div class="bg-navy text-darktext-primary px-3.5 py-2.5 border-b border-navy-border flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold">น้ำมัน • เช่ารถ • จอดรถ • ขนส่งฯ</h2>
+            <p class="text-[11px] text-darktext-secondary">เลือกหมวดด้านล่างเพื่อดูรายละเอียดและสรุป</p>
+          </div>
+          <button type="button" onclick="openAddModalWithCategory(currentSubTab)" class="bg-accent-fuel hover:bg-[#b53d1e] text-white text-[11px] font-bold px-2.5 py-1 rounded-lg flex items-center gap-1">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> เพิ่ม
+          </button>
+        </div>
+
+        <div class="p-3 space-y-3">
+          <!-- Sub Tabs -->
+          <div class="bg-white rounded-xl p-1 border border-slate-200/80 shadow-sm grid grid-cols-4 gap-1 text-[11px]">
+            <button type="button" onclick="switchSubTab('fuel')" id="subtab-fuel" class="py-1.5 rounded-lg font-bold bg-navy text-darktext-primary transition">น้ำมัน</button>
+            <button type="button" onclick="switchSubTab('rental')" id="subtab-rental" class="py-1.5 rounded-lg font-semibold text-ink-secondary hover:bg-slate-50 transition">เช่ารถ</button>
+            <button type="button" onclick="switchSubTab('parking')" id="subtab-parking" class="py-1.5 rounded-lg font-semibold text-ink-secondary hover:bg-slate-50 transition">จอดรถ</button>
+            <button type="button" onclick="switchSubTab('transit')" id="subtab-transit" class="py-1.5 rounded-lg font-semibold text-ink-secondary hover:bg-slate-50 transition">ขนส่งฯ</button>
+          </div>
+
+          <!-- Fuel Metrics Summary (shown only on fuel tab) -->
+          <div id="fuelStatsBox" class="grid grid-cols-4 gap-1.5">
+            <div class="bg-white rounded-xl p-2 border border-slate-200/80 text-center">
+              <div class="text-[9px] text-ink-secondary">จำนวนครั้ง</div>
+              <div id="fuelCount" class="text-xs font-extrabold text-ink-primary mt-0.5">0</div>
+            </div>
+            <div class="bg-white rounded-xl p-2 border border-slate-200/80 text-center">
+              <div class="text-[9px] text-ink-secondary">ลิตรรวม</div>
+              <div id="fuelLiters" class="text-xs font-extrabold text-accent-fuel mt-0.5">0.0</div>
+            </div>
+            <div class="bg-white rounded-xl p-2 border border-slate-200/80 text-center">
+              <div class="text-[9px] text-ink-secondary">กม./ลิตร</div>
+              <div id="fuelKmPerL" class="text-xs font-extrabold text-emerald-700 mt-0.5">0.0</div>
+            </div>
+            <div class="bg-white rounded-xl p-2 border border-slate-200/80 text-center">
+              <div class="text-[9px] text-ink-secondary">¥/ลิตร</div>
+              <div id="fuelAvgPrice" class="text-xs font-extrabold text-ink-primary mt-0.5">¥0</div>
+            </div>
+          </div>
+
+          <!-- Category List Container -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div class="px-3 py-2 border-b border-slate-100 flex items-center justify-between">
+              <span id="subTabTitle" class="text-xs font-bold text-ink-primary">รายการเติมน้ำมัน</span>
+              <span id="subTabTotal" class="text-xs font-extrabold text-accent-fuel">¥0</span>
+            </div>
+            <div id="subTabListContainer" class="divide-y divide-slate-100">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PAGE 04: ETC TOLLS (2 MODES) ==================== -->
+      <section id="page-4" class="page-section hidden">
+        <div class="bg-navy text-darktext-primary px-3.5 py-2.5 border-b border-navy-border flex items-center justify-between">
+          <div>
+            <h2 id="etcHeaderTitle" class="text-sm font-bold">ทางด่วน ETC (0 รายการ)</h2>
+            <p id="etcHeaderSub" class="text-[11px] text-darktext-secondary">จ่ายตามจริงรายด่าน • ค่าเช่าบัตร ¥330</p>
+          </div>
+          <span id="etcHeaderBadge" class="text-sm font-extrabold text-accent-blueDark">¥0</span>
+        </div>
+
+        <div class="p-3 space-y-3">
+          <!-- 2-Mode Toggle Switch -->
+          <div class="bg-white rounded-xl p-1 border border-slate-200/80 shadow-sm grid grid-cols-2 gap-1">
+            <button type="button" onclick="setEtcMode(false)" id="etcModeBtn-pay" class="py-2 px-2 rounded-lg text-[11px] font-bold transition bg-navy text-darktext-primary flex items-center justify-center gap-1">
+              <i data-lucide="receipt" class="w-3.5 h-3.5"></i> จ่ายตามจริง (รายด่าน)
+            </button>
+            <button type="button" onclick="setEtcMode(true)" id="etcModeBtn-kep" class="py-2 px-2 rounded-lg text-[11px] font-bold transition text-ink-secondary hover:bg-slate-50 flex items-center justify-center gap-1">
+              <i data-lucide="ticket" class="w-3.5 h-3.5"></i> เหมาจ่าย KEP
+            </button>
+          </div>
+
+          <!-- Return-Car Settlement Card -->
+          <div class="bg-white rounded-2xl p-3 border border-slate-200/80 shadow-sm space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-ink-primary flex items-center gap-1.5">
+                <i data-lucide="credit-card" class="w-3.5 h-3.5 text-accent-etc"></i> สรุปยอดชำระตอนคืนรถ
+              </span>
+              <span id="etcModeBadge" class="text-[10px] font-semibold text-accent-etc bg-[#E6F0F8] px-2 py-0.5 rounded-full">จ่ายตามจริง</span>
+            </div>
+
+            <!-- Pay-per-use Grid -->
+            <div id="etcPaySummaryGrid" class="grid grid-cols-3 gap-1.5 bg-slate-50 border border-slate-200 rounded-xl p-2 text-center">
+              <div>
+                <div class="text-[10px] text-ink-secondary">ค่าผ่านด่านรวม</div>
+                <div id="etcTollsOnlyDisplay" class="text-xs font-extrabold text-ink-primary mt-0.5">¥0</div>
+              </div>
+              <div class="border-x border-slate-200 px-1">
+                <label for="inlineEtcCardFee" class="block text-[10px] text-ink-secondary">ค่าเช่าบัตร (¥)</label>
+                <input type="number" id="inlineEtcCardFee" min="0" oninput="updateEtcCardFeeInline(this.value)" class="w-16 mx-auto mt-0.5 bg-white border border-slate-300 rounded text-center text-xs font-bold text-ink-primary py-0.5" />
+              </div>
+              <div>
+                <div class="text-[10px] text-ink-secondary">รวมชำระทั้งหมด</div>
+                <div id="etcGrandSettlementDisplay" class="text-xs font-extrabold text-accent-etc mt-0.5">¥0</div>
+                <div id="etcGrandSettlementThb" class="text-[9px] text-ink-secondary">≈ 0 บ.</div>
+              </div>
+            </div>
+
+            <!-- KEP Grid (Visible only in KEP mode) -->
+            <div id="etcKepSummaryBox" class="hidden space-y-2">
+              <div class="grid grid-cols-3 gap-1.5 bg-slate-50 border border-slate-200 rounded-xl p-2 text-center">
+                <div>
+                  <label for="inlineKepPrice" class="block text-[10px] text-ink-secondary">ราคาเหมา KEP (¥)</label>
+                  <input type="number" id="inlineKepPrice" min="0" oninput="updateKepPriceInline(this.value)" class="w-20 mx-auto mt-0.5 bg-white border border-slate-300 rounded text-center text-xs font-bold text-accent-etc py-0.5" />
+                </div>
+                <div class="border-x border-slate-200 px-1">
+                  <div class="text-[10px] text-ink-secondary">นอก KEP + บัตร</div>
+                  <div id="etcKepExtraDisplay" class="text-xs font-extrabold text-accent-fuel mt-0.5">¥0</div>
+                  <div id="etcKepExtraSub" class="text-[9px] text-ink-secondary">บัตร ¥330</div>
+                </div>
+                <div>
+                  <div class="text-[10px] text-ink-secondary">รวมชำระจริง</div>
+                  <div id="etcKepTotalDisplay" class="text-xs font-extrabold text-accent-etc mt-0.5">¥0</div>
+                  <div id="etcKepTotalThb" class="text-[9px] text-ink-secondary">≈ 0 บ.</div>
+                </div>
+              </div>
+
+              <div id="kepCompareBanner" class="rounded-xl px-3 py-2 text-[11px] font-semibold flex items-center justify-between border">
+                <span id="kepCompareText">กำลังคำนวณ...</span>
+                <span id="kepCompareValue" class="font-extrabold">¥0</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Daily ETC Summary Strip -->
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between px-0.5">
+              <h3 class="text-[11px] font-bold text-ink-primary">สรุปยอดทางด่วนรายวัน</h3>
+              <button type="button" onclick="openAddModalWithCategory('etc')" class="text-[10px] font-bold text-accent-etc hover:underline">+ เพิ่มด่าน ETC</button>
+            </div>
+            <div id="dailyEtcStrip" class="flex gap-2 overflow-x-auto no-scrollbar pb-0.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Compact ETC List -->
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+            <div id="etcListContainer" class="divide-y divide-slate-100">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Comparison Footer -->
+          <div class="bg-navy text-darktext-primary rounded-xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+            <span id="etcCompareTitle" class="font-semibold">ค่าทางด่วนเทียบค่าน้ำมัน ¥0</span>
+            <span id="etcCompareSub" class="text-accent-blueDark font-bold">≈ 0 บาท</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Floating Quick Add Button -->
+    <button type="button" onclick="openAddModal()" class="fixed bottom-5 right-5 z-20 bg-accent-fuel hover:bg-[#b53d1e] text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center transition active:scale-95" title="เพิ่มรายการ">
+      <i data-lucide="plus" class="w-6 h-6"></i>
+    </button>
+
+    <!-- ==================== MODAL: ADD / EDIT EXPENSE ==================== -->
+    <div id="expenseModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4">
+      <div class="bg-cream w-full max-w-md rounded-t-2xl sm:rounded-2xl max-h-[90vh] overflow-y-auto shadow-2xl">
+        <div class="bg-navy text-darktext-primary px-4 py-3 flex items-center justify-between sticky top-0 z-10">
+          <h3 id="modalTitle" class="text-sm font-bold">เพิ่มรายการค่าใช้จ่าย</h3>
+          <button type="button" onclick="closeExpenseModal()" class="p-1 text-darktext-secondary hover:text-white">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <form id="expenseForm" onsubmit="saveExpense(event)" class="p-4 space-y-3 text-xs">
+          <input type="hidden" id="editId" />
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="expCategory" class="block font-bold text-ink-primary mb-1">หมวดหมู่</label>
+              <select id="expCategory" onchange="onExpenseCategoryChange()" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2 font-semibold">
+                <option value="fuel">ค่าน้ำมัน (Fuel)</option>
+                <option value="etc">ทางด่วน ETC</option>
+                <option value="rental">ค่าเช่ารถ</option>
+                <option value="parking">ค่าจอดรถ</option>
+                <option value="transit">ขนส่งสาธารณะ</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-ink-primary mb-1">วันที่ / เวลา</label>
+              <div class="grid grid-cols-2 gap-1">
+                <input type="date" id="expDate" required class="w-full bg-white border border-slate-300 rounded-lg px-1.5 py-2 text-[11px]" />
+                <input type="time" id="expTime" class="w-full bg-white border border-slate-300 rounded-lg px-1.5 py-2 text-[11px]" />
+              </div>
+            </div>
+          </div>
+
+          <div id="field-title-wrap">
+            <label for="expTitle" class="block font-bold text-ink-primary mb-1">ชื่อรายการ / สถานที่</label>
+            <input type="text" id="expTitle" placeholder="เช่น ENEOS Takachiho" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2" />
+          </div>
+
+          <div id="field-etc-wrap" class="hidden space-y-2.5">
+            <!-- Quick Check-in / Check-out IC helper -->
+            <div class="bg-[#E6F0F8]/70 border border-[#BFD6E9] rounded-xl p-2.5 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold text-accent-etc flex items-center gap-1">
+                  <i data-lucide="git-commit-horizontal" class="w-3.5 h-3.5"></i> บันทึกเข้าด่าน / ออกด่าน (Check-in / Check-out)
+                </span>
+                <span id="etcPendingBadge" class="text-[9px] font-bold text-ink-secondary"></span>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button type="button" onclick="checkInEtcGate()" class="bg-navy hover:bg-navy-soft text-darktext-primary text-[10px] font-bold py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition">
+                  <i data-lucide="log-in" class="w-3 h-3 text-accent-blueDark"></i> <span>เข้าด่าน (Check-in)</span>
+                </button>
+                <button type="button" onclick="checkOutEtcGate()" id="btnEtcCheckout" class="bg-accent-etc hover:bg-[#16486e] text-white text-[10px] font-bold py-1.5 px-2 rounded-lg flex items-center justify-center gap-1 transition disabled:opacity-40" disabled>
+                  <i data-lucide="log-out" class="w-3 h-3"></i> <span>ออกด่าน (Check-out)</span>
+                </button>
+              </div>
+              <div id="etcPendingInfo" class="hidden text-[10px] text-accent-etc font-semibold bg-white/80 border border-[#BFD6E9] rounded-lg px-2 py-1 flex items-center justify-between gap-1">
+                <span id="etcPendingText" class="truncate"></span>
+                <button type="button" onclick="clearEtcPendingGate()" class="text-[9px] text-red-600 font-bold shrink-0 hover:underline">ล้าง</button>
+              </div>
+            </div>
+
+            <!-- ETC Gate / Sign Photo + OCR + EXIF GPS -->
+            <div class="bg-white border border-[#BFD6E9] rounded-xl p-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-accent-etc flex items-center gap-1 text-[11px]">
+                  <i data-lucide="camera" class="w-3.5 h-3.5"></i> รูปด่านเข้า-ออก / ป้ายยอดเงิน (OCR + EXIF)
+                </span>
+                <span id="etcOcrStatus" class="text-[10px] font-semibold text-ink-secondary"></span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <div id="etcPhotoPreview" class="w-20 h-16 rounded-lg bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center shrink-0 text-[10px] text-slate-400 text-center p-1">
+                  ยังไม่มีรูปด่าน
+                </div>
+                <div class="flex-1 space-y-1.5">
+                  <div class="flex flex-wrap gap-1.5">
+                    <label class="inline-flex items-center gap-1 bg-accent-etc hover:bg-[#16486e] text-white text-[10px] font-bold px-2 py-1.5 rounded-lg cursor-pointer transition">
+                      <i data-lucide="camera" class="w-3 h-3"></i> ถ่ายรูป / เลือกรูปด่าน
+                      <input type="file" id="etcPhotoInput" accept="image/*" capture="environment" class="hidden" onchange="handleEtcPhotoUpload(event)" />
+                    </label>
+                    <button type="button" onclick="removeEtcPhoto()" id="btnRemoveEtcPhoto" class="hidden bg-white border border-slate-200 text-red-600 text-[10px] font-semibold px-2 py-1.5 rounded-lg hover:bg-red-50">
+                      ลบรูป
+                    </button>
+                  </div>
+                  <div class="flex flex-wrap gap-1">
+                    <button type="button" onclick="runEtcSignOcr('from')" id="btnEtcOcrFrom" class="bg-navy hover:bg-navy-soft text-darktext-primary text-[10px] font-bold px-2 py-1 rounded-md flex items-center gap-1 transition disabled:opacity-50" disabled>
+                      <i data-lucide="scan-line" class="w-3 h-3 text-accent-blueDark"></i> อ่านป้าย → ด่านเข้า
+                    </button>
+                    <button type="button" onclick="runEtcSignOcr('to')" id="btnEtcOcrTo" class="bg-emerald-700 hover:bg-emerald-800 text-white text-[10px] font-bold px-2 py-1 rounded-md flex items-center gap-1 transition disabled:opacity-50" disabled>
+                      <i data-lucide="scan-text" class="w-3 h-3"></i> อ่านป้าย → ด่านออก/ยอด
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div id="etcOcrRawPreview" class="hidden bg-cream border border-slate-200 rounded-lg p-1.5 text-[10px] text-ink-secondary max-h-16 overflow-y-auto leading-snug"></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="expFrom" class="block font-bold text-ink-primary mb-1">ด่านเข้า (From IC)</label>
+                <input type="text" id="expFrom" oninput="lookupEtcPairFare()" placeholder="เช่น Kanenokuma Entrance" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2" />
+              </div>
+              <div>
+                <label for="expTo" class="block font-bold text-ink-primary mb-1">ด่านออก (To IC)</label>
+                <input type="text" id="expTo" oninput="lookupEtcPairFare()" placeholder="เช่น Dazaifu IC / Beppu IC" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2" />
+              </div>
+            </div>
+
+            <div id="etcPairSuggestion" class="hidden bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-lg px-2.5 py-1.5 text-[10px] flex items-center justify-between gap-2">
+              <span id="etcPairSuggestionText" class="font-semibold truncate"></span>
+              <button type="button" onclick="applySuggestedEtcFare()" class="shrink-0 bg-emerald-700 hover:bg-emerald-800 text-white font-bold px-2 py-0.5 rounded">ใช้ราคานี้</button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2">
+              <label class="flex-1 flex items-center gap-2 bg-white border border-slate-200 rounded-lg px-2.5 py-2 cursor-pointer">
+                <input type="checkbox" id="expInKep" checked class="w-4 h-4 accent-[#1D5B8A] rounded" />
+                <div>
+                  <div class="font-bold text-ink-primary">อยู่ในแพ็กเกจ KEP (ถ้าใช้โหมดเหมาจ่าย)</div>
+                  <div class="text-[10px] text-ink-secondary">หากไม่ติ๊ก = จ่ายเพิ่มนอก KEP (เช่น Fukuoka Urban Expressway)</div>
+                </div>
+              </label>
+              <button type="button" onclick="openEtcFareLookup()" class="shrink-0 bg-white hover:bg-slate-50 border border-slate-300 text-accent-etc text-[10px] font-bold px-2.5 py-2.5 rounded-lg flex items-center gap-1 transition" title="เปิดเว็บเช็กค่าทางด่วนเส้นทางนี้">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                <span>เช็กราคา</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="amountFieldsGrid" class="grid grid-cols-3 gap-2">
+            <div>
+              <label for="expAmount" class="block font-bold text-ink-primary mb-1 truncate">จำนวนเงิน (¥)</label>
+              <input type="number" id="expAmount" min="0" step="any" required placeholder="0" oninput="onFuelCalcInput('amount')" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2 font-bold text-accent-fuel" />
+            </div>
+            <div id="field-price-per-liter-wrap">
+              <label for="expPricePerLiter" class="block font-bold text-ink-primary mb-1 truncate">ราคา/ลิตร (¥)</label>
+              <input type="number" id="expPricePerLiter" step="0.1" min="0" placeholder="เช่น 180" oninput="onFuelCalcInput('price')" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2" />
+            </div>
+            <div id="field-liters-wrap">
+              <label for="expLiters" class="block font-bold text-ink-primary mb-1 truncate">จำนวนลิตร (L)</label>
+              <input type="number" id="expLiters" step="0.01" min="0" placeholder="เช่น 28.5" oninput="onFuelCalcInput('liters')" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2" />
+            </div>
+          </div>
+          <div id="fuelCalcHint" class="hidden text-[10px] text-ink-secondary -mt-1.5">
+            * กรอก 2 ช่องใดก็ได้ ระบบจะคำนวณอีกช่องให้อัตโนมัติ (แก้ไขได้ทุกช่อง)
+          </div>
+
+          <!-- Smart Fuel Receipt/Slip Scanner (visible when category = fuel) -->
+          <div id="field-fuel-smart-wrap" class="hidden bg-white border border-orange-200 rounded-xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-[#C94624] flex items-center gap-1.5 text-[11px]">
+                <i data-lucide="receipt" class="w-3.5 h-3.5"></i> ถ่ายรูป / อัปโหลดบิลหรือสลิปน้ำมัน (สแกนยอด/ลิตร/เวลา)
+              </span>
+              <span id="fuelOcrStatus" class="text-[10px] font-semibold text-ink-secondary"></span>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <div id="fuelPhotoPreview" class="w-20 h-20 rounded-lg bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center shrink-0 text-[10px] text-slate-400 text-center p-1">
+                ยังไม่มีรูปบิล
+              </div>
+              <div class="flex-1 space-y-1.5">
+                <div class="flex flex-wrap gap-1.5">
+                  <label class="inline-flex items-center gap-1 bg-accent-fuel hover:bg-[#b53d1e] text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer transition">
+                    <i data-lucide="camera" class="w-3.5 h-3.5"></i> ถ่ายรูป / เลือกบิล
+                    <input type="file" id="fuelPhotoInput" accept="image/*" capture="environment" class="hidden" onchange="handleFuelPhotoUpload(event)" />
+                  </label>
+                  <button type="button" onclick="removeFuelPhoto()" id="btnRemoveFuelPhoto" class="hidden bg-white border border-slate-200 text-red-600 text-[10px] font-semibold px-2 py-1.5 rounded-lg hover:bg-red-50">
+                    ลบรูป
+                  </button>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="runFuelReceiptOcr()" id="btnRunFuelOcr" class="bg-navy hover:bg-navy-soft text-darktext-primary text-[10px] font-bold px-2.5 py-1 rounded-md flex items-center gap-1 transition disabled:opacity-50" disabled>
+                    <i data-lucide="scan-line" class="w-3 h-3 text-accent-fuelDark"></i> สแกนบิล/สลิป (OCR)
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="fuelOcrRawPreview" class="hidden bg-cream border border-slate-200 rounded-lg p-2 text-[10px] text-ink-secondary max-h-20 overflow-y-auto leading-snug"></div>
+            <div class="text-[10px] text-ink-secondary leading-snug">
+              * สแกนหา <b>ยอดเงิน (¥)</b>, <b>จำนวนลิตร (L)</b>, <b>วันที่/เวลา</b> และชื่อปั๊มให้อัตโนมัติ (ตรวจสอบความถูกต้องก่อนบันทึกได้ทุกช่อง)
+            </div>
+          </div>
+
+          <div id="secondaryAmountRow">
+            <div id="field-parking-wrap" class="hidden">
+              <label for="expParkingType" class="block font-bold text-ink-primary mb-1">ประเภทที่จอด (Alphard)</label>
+              <select id="expParkingType" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2">
+                <option value="flat">ลานราบ (รถสูงจอดได้)</option>
+                <option value="building">อาคารจอดรถ (เช็กความสูง)</option>
+              </select>
+            </div>
+
+          <!-- Smart Parking Photo, EXIF GPS & Sign OCR (visible when category = parking) -->
+          <div id="field-parking-smart-wrap" class="hidden bg-white border border-emerald-200 rounded-xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-emerald-800 flex items-center gap-1.5 text-[11px]">
+                <i data-lucide="camera" class="w-3.5 h-3.5"></i> รูปป้ายที่จอดรถ • อ่านอัตรา/เวลา/GPS
+              </span>
+              <span id="parkingOcrStatus" class="text-[10px] font-semibold text-ink-secondary"></span>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+              <div id="parkingPhotoPreview" class="w-20 h-20 rounded-lg bg-slate-100 border border-slate-200 overflow-hidden flex items-center justify-center shrink-0 text-[10px] text-slate-400 text-center p-1">
+                ยังไม่มีรูป
+              </div>
+              <div class="flex-1 space-y-1.5">
+                <div class="flex flex-wrap gap-1.5">
+                  <label class="inline-flex items-center gap-1 bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer transition">
+                    <i data-lucide="upload" class="w-3.5 h-3.5"></i> เลือกรูป / ถ่ายรูป
+                    <input type="file" id="parkingPhotoInput" accept="image/*" class="hidden" onchange="handleParkingPhotoUpload(event)" />
+                  </label>
+                  <button type="button" onclick="removeParkingPhoto()" id="btnRemoveParkingPhoto" class="hidden bg-white border border-slate-200 text-red-600 text-[10px] font-semibold px-2 py-1.5 rounded-lg hover:bg-red-50">
+                    ลบรูป
+                  </button>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="runParkingOcr()" id="btnRunParkingOcr" class="bg-navy hover:bg-navy-soft text-darktext-primary text-[10px] font-bold px-2 py-1 rounded-md flex items-center gap-1 transition disabled:opacity-50" disabled>
+                    <i data-lucide="scan-text" class="w-3 h-3 text-accent-blueDark"></i> อ่านป้าย (OCR)
+                  </button>
+                  <button type="button" onclick="fillCurrentGpsAndPlace()" class="bg-[#E6F0F8] hover:bg-[#d5e7f5] text-accent-etc border border-[#BFD6E9] text-[10px] font-bold px-2 py-1 rounded-md flex items-center gap-1 transition">
+                    <i data-lucide="locate-fixed" class="w-3 h-3"></i> ดึง GPS เครื่อง
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="expParkingRate" class="block text-[10px] font-bold text-ink-secondary mb-0.5">อัตราค่าจอด (เช่น 300¥/ชม. สูงสุด 1,000¥)</label>
+                <input type="text" id="expParkingRate" placeholder="จากป้ายหรือกรอกเอง" class="w-full bg-cream border border-slate-300 rounded-lg px-2 py-1.5 text-[11px]" />
+              </div>
+              <div>
+                <label for="expParkingHours" class="block text-[10px] font-bold text-ink-secondary mb-0.5">ช่วงเวลา (เช่น 08:00-22:00)</label>
+                <input type="text" id="expParkingHours" placeholder="เช่น 24 ชม. / 08:00-20:00" class="w-full bg-cream border border-slate-300 rounded-lg px-2 py-1.5 text-[11px]" />
+              </div>
+            </div>
+            <div class="text-[10px] text-ink-secondary leading-snug">
+              * ระบบจะอ่านพิกัด GPS (EXIF) จากรูปอัตโนมัติ (ถ้ามี) และดึงชื่อสถานที่มาใส่ในช่อง <b>ชื่อรายการ / สถานที่</b> ให้อัตโนมัติ
+            </div>
+          </div>
+
+          </div>
+
+          <div>
+            <label for="expNote" class="block font-bold text-ink-primary mb-1">หมายเหตุ</label>
+            <input type="text" id="expNote" placeholder="เช่น Regular, ประกัน NOC, จอดฟรี" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2" />
+          </div>
+
+          <div class="space-y-1.5">
+            <!-- Search Place by Name -->
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2 space-y-1.5">
+              <label for="expPlaceSearch" class="block text-[10px] font-bold text-ink-primary flex items-center gap-1">
+                <i data-lucide="search" class="w-3 h-3 text-accent-etc"></i> ค้นหาด้วยชื่อสถานที่ (ชื่อร้าน / ปั๊ม / ลานจอด / ด่าน IC)
+              </label>
+              <div class="flex gap-1.5">
+                <input type="text" id="expPlaceSearch" onkeydown="if(event.key==='Enter'){event.preventDefault();searchPlaceByName();}" placeholder="เช่น Hakata Station, Dazaifu IC, Takachiho Parking" class="flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-[11px]" />
+                <button type="button" onclick="searchPlaceByName()" id="btnPlaceSearch" class="shrink-0 bg-navy hover:bg-navy-soft text-darktext-primary text-[11px] font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 transition">
+                  <i data-lucide="search" class="w-3 h-3 text-accent-blueDark"></i> ค้นหา
+                </button>
+              </div>
+              <div id="placeSearchStatus" class="hidden text-[10px] text-ink-secondary"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label for="expLat" class="block font-bold text-ink-primary mb-1 truncate">Latitude (ถ้ามี)</label>
+                <input type="number" id="expLat" step="any" placeholder="33.5902" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2" />
+              </div>
+              <div>
+                <label for="expLng" class="block font-bold text-ink-primary mb-1 truncate">Longitude (ถ้ามี)</label>
+                <input type="number" id="expLng" step="any" placeholder="130.4017" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="fillCurrentGpsAndPlace()" class="w-full bg-[#E6F0F8] hover:bg-[#d5e7f5] border border-[#BFD6E9] text-accent-etc text-[11px] font-bold py-1.5 px-1 rounded-lg flex items-center justify-center gap-1 transition">
+                <i data-lucide="locate-fixed" class="w-3.5 h-3.5 shrink-0"></i> <span class="truncate">ดึงพิกัดปัจจุบัน</span>
+              </button>
+              <button type="button" onclick="reverseGeocodeToTitle(true)" class="w-full bg-white hover:bg-slate-50 border border-slate-300 text-accent-etc text-[11px] font-bold py-1.5 px-1 rounded-lg flex items-center justify-center gap-1 transition">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0"></i> <span class="truncate">ดึงชื่อสถานที่</span>
+              </button>
+            </div>
+            <!-- GPS Permission Alert Box -->
+            <div id="gpsPermissionAlert" class="hidden bg-amber-50 border border-amber-300 text-amber-900 rounded-xl p-2.5 text-[10px] leading-relaxed space-y-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <div class="font-bold flex items-center gap-1 text-amber-950">
+                  <i data-lucide="alert-triangle" class="w-3.5 h-3.5 text-amber-600 shrink-0"></i>
+                  <span>จำเป็นต้องเปิดสิทธิ์เข้าถึงตำแหน่ง</span>
+                </div>
+                <button type="button" onclick="hideLocationPermissionHelp()" class="text-amber-700 hover:text-amber-950 font-bold">ปิด</button>
+              </div>
+              <div id="gpsPermissionAlertMsg"></div>
+              <button type="button" onclick="fillCurrentGpsAndPlace()" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-1.5 rounded-lg transition">
+                ลองขอสิทธิ์ / ดึงพิกัดอีกครั้ง
+              </button>
+            </div>
+            <!-- Nearby Places Picker -->
+            <div id="nearbyPlacesWrap" class="hidden bg-white border border-slate-200 rounded-xl p-2 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span id="nearbyPlacesHeaderLabel" class="text-[10px] font-bold text-ink-primary flex items-center gap-1">
+                  <i data-lucide="navigation" class="w-3 h-3 text-accent-etc"></i> เลือกสถานที่ใกล้เคียงจากพิกัดนี้
+                </span>
+                <button type="button" onclick="document.getElementById('nearbyPlacesWrap').classList.add('hidden')" class="text-[10px] text-slate-400 hover:text-ink-primary">ปิด</button>
+              </div>
+              <div id="nearbyPlacesList" class="max-h-40 overflow-y-auto divide-y divide-slate-100 text-[11px]"></div>
+            </div>
+          </div>
+
+          <div class="pt-2 flex gap-2">
+            <button type="button" onclick="closeExpenseModal()" class="flex-1 bg-white border border-slate-300 text-ink-primary font-bold py-2.5 rounded-xl">ยกเลิก</button>
+            <button type="submit" class="flex-1 bg-accent-fuel text-white font-bold py-2.5 rounded-xl shadow">บันทึกรายการ</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: VEHICLE & TRIP SETTINGS ==================== -->
+    <div id="settingsModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4">
+      <div class="bg-cream w-full max-w-md rounded-t-2xl sm:rounded-2xl max-h-[90vh] overflow-y-auto shadow-2xl">
+        <div class="bg-navy text-darktext-primary px-4 py-3 flex items-center justify-between sticky top-0 z-10">
+          <h3 class="text-sm font-bold">ตั้งค่าทริป / ข้อมูลรถ / Google Drive</h3>
+          <button type="button" onclick="closeSettingsModal()" class="p-1 text-darktext-secondary hover:text-white">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <form id="settingsForm" onsubmit="saveSettings(event)" class="p-4 space-y-3 text-xs">
+          <!-- Google Drive Folder & Auto-Save JSON (No Apps Script) -->
+          <div class="bg-white rounded-xl p-3 border border-slate-200 space-y-2.5">
+            <div class="font-bold text-ink-primary flex items-center gap-1.5">
+              <i data-lucide="hard-drive" class="w-3.5 h-3.5 text-accent-etc"></i>
+              <span>สำรองข้อมูล &amp; โฟลเดอร์ Google Drive</span>
+            </div>
+            <div>
+              <label for="setDriveFolderUrl" class="block text-ink-secondary mb-1">ลิงก์โฟลเดอร์ Google Drive (ที่เก็บไฟล์นี้)</label>
+              <input type="url" id="setDriveFolderUrl" placeholder="https://drive.google.com/drive/folders/..." class="w-full bg-cream border border-slate-300 rounded-lg px-2.5 py-1.5 text-[11px]" />
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="linkExportFolder()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1 transition">
+                <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i> ผูกโฟลเดอร์ Export (Excel/PDF/JSON)
+              </button>
+              <button type="button" onclick="linkAutoSaveFile()" class="bg-navy hover:bg-navy-soft text-darktext-primary text-[11px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1 transition">
+                <i data-lucide="link-2" class="w-3.5 h-3.5 text-accent-blueDark"></i> ผูกไฟล์ Auto-Save JSON
+              </button>
+              <button type="button" onclick="saveAutoSaveFileNow()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg flex items-center gap-1 transition">
+                <i data-lucide="save" class="w-3.5 h-3.5"></i> บันทึกทันที
+              </button>
+              <button type="button" onclick="unlinkAutoSaveFile()" class="bg-white hover:bg-red-50 text-red-700 border border-slate-200 text-[11px] font-semibold px-2.5 py-1.5 rounded-lg transition">
+                ยกเลิกการผูก
+              </button>
+            </div>
+            <div class="text-[10px] text-ink-secondary leading-relaxed">
+              * ใช้ <strong>File System Access API</strong> (Chrome/Edge/Brave บน PC/Mac): เลือกไฟล์ <code>kyushu-backup.json</code> ในโฟลเดอร์ Google Drive for Desktop ครั้งเดียว แอปจะบันทึกทับอัตโนมัติทุกครั้งที่เพิ่ม/แก้ไข/ลบรายการโดยไม่ต้องใช้ Apps Script
+            </div>
+          </div>
+
+          <!-- Car Photo Upload -->
+          <div class="bg-white rounded-xl p-3 border border-slate-200 space-y-2">
+            <div class="font-bold text-ink-primary">รูปรถ Toyota Alphard 2025</div>
+            <div class="flex items-center gap-3">
+              <div id="settingsPhotoPreview" class="w-24 h-14 rounded-lg bg-navy flex items-center justify-center overflow-hidden shrink-0 border border-slate-200"></div>
+              <div class="space-y-1.5 flex-1">
+                <label class="inline-block bg-navy text-darktext-primary text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer hover:bg-navy-soft">
+                  อัปโหลดรูปรถจริง
+                  <input type="file" accept="image/*" class="hidden" onchange="handleCarPhotoUpload(event)" />
+                </label>
+                <button type="button" onclick="resetCarPhoto()" class="block text-[10px] font-semibold text-accent-fuel hover:underline">ใช้ภาพกราฟิก Alphard เริ่มต้น</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trip & Car Info -->
+          <div class="bg-white rounded-xl p-3 border border-slate-200 space-y-2.5">
+            <div>
+              <label for="setTripTitle" class="block font-bold text-ink-primary mb-1">ชื่อทริป</label>
+              <input type="text" id="setTripTitle" class="w-full bg-cream border border-slate-300 rounded-lg px-2.5 py-1.5" />
+            </div>
+            <div>
+              <label for="setCarModel" class="block font-bold text-ink-primary mb-1">รุ่นรถ</label>
+              <input type="text" id="setCarModel" class="w-full bg-cream border border-slate-300 rounded-lg px-2.5 py-1.5" />
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label for="setPlateTop" class="block text-ink-secondary mb-1">เมือง/รหัส</label>
+                <input type="text" id="setPlateTop" placeholder="福岡 330" class="w-full bg-cream border border-slate-300 rounded-lg px-2 py-1.5 font-semibold" />
+              </div>
+              <div>
+                <label for="setPlateKana" class="block text-ink-secondary mb-1">ตัวอักษร</label>
+                <input type="text" id="setPlateKana" placeholder="わ" class="w-full bg-cream border border-slate-300 rounded-lg px-2 py-1.5 text-center font-semibold" />
+              </div>
+              <div>
+                <label for="setPlateNumber" class="block text-ink-secondary mb-1">เลขทะเบียน</label>
+                <input type="text" id="setPlateNumber" placeholder="88-25" class="w-full bg-cream border border-slate-300 rounded-lg px-2 py-1.5 font-semibold" />
+              </div>
+            </div>
+
+            <!-- Plate Photo Upload & OCR -->
+            <div class="pt-2 border-t border-slate-100 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-ink-primary flex items-center gap-1 text-[11px]">
+                  <i data-lucide="scan-line" class="w-3.5 h-3.5 text-accent-etc"></i>
+                  <span>ภาพทะเบียนรถ &amp; สแกน OCR เติมช่องอัตโนมัติ</span>
+                </span>
+                <span id="plateOcrStatus" class="text-[10px] font-semibold text-ink-secondary"></span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <div id="platePhotoPreview" class="w-24 h-14 rounded-lg bg-cream border border-slate-200 overflow-hidden flex items-center justify-center shrink-0 text-[10px] text-slate-400 text-center p-1">
+                  ยังไม่มีรูปป้าย
+                </div>
+                <div class="flex-1 space-y-1.5">
+                  <div class="flex flex-wrap gap-1.5">
+                    <label class="inline-flex items-center gap-1 bg-accent-etc hover:bg-[#16486e] text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer transition">
+                      <i data-lucide="camera" class="w-3.5 h-3.5"></i> อัปโหลดรูปป้าย
+                      <input type="file" id="platePhotoInput" accept="image/*" capture="environment" class="hidden" onchange="handlePlatePhotoUpload(event)" />
+                    </label>
+                    <button type="button" onclick="removePlatePhoto()" id="btnRemovePlatePhoto" class="hidden bg-white border border-slate-200 text-red-600 text-[10px] font-semibold px-2 py-1.5 rounded-lg hover:bg-red-50">
+                      ลบรูป
+                    </button>
+                  </div>
+                  <button type="button" onclick="runPlateOcr()" id="btnRunPlateOcr" class="bg-navy hover:bg-navy-soft text-darktext-primary text-[10px] font-bold px-2.5 py-1 rounded-md flex items-center gap-1 transition disabled:opacity-50" disabled>
+                    <i data-lucide="scan-text" class="w-3 h-3 text-accent-blueDark"></i> สแกน OCR เป็นข้อมูลทะเบียนรถ
+                  </button>
+                </div>
+              </div>
+              <div id="plateOcrRawPreview" class="hidden bg-cream border border-slate-200 rounded-lg p-1.5 text-[10px] text-ink-secondary leading-snug"></div>
+            </div>
+          </div>
+
+          <!-- Odometer & FX -->
+          <div class="bg-white rounded-xl p-3 border border-slate-200 space-y-2.5">
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label for="setOdoStart" class="block text-ink-secondary mb-1">ไมล์รับรถ</label>
+                <input type="number" id="setOdoStart" oninput="autoCalcDistance()" class="w-full bg-cream border border-slate-300 rounded-lg px-2 py-1.5" />
+              </div>
+              <div>
+                <label for="setOdoEnd" class="block text-ink-secondary mb-1">ไมล์คืนรถ</label>
+                <input type="number" id="setOdoEnd" oninput="autoCalcDistance()" class="w-full bg-cream border border-slate-300 rounded-lg px-2 py-1.5" />
+              </div>
+              <div>
+                <label for="setTripDistance" class="block text-ink-secondary mb-1">ระยะรวม (กม.)</label>
+                <input type="number" id="setTripDistance" class="w-full bg-cream border border-slate-300 rounded-lg px-2 py-1.5 font-bold" />
+              <div id="distanceHint" class="text-[10px] text-ink-secondary mt-1" aria-live="polite"></div>
+              </div>
+            </div>
+            <div>
+              <label for="setExchangeRate" class="block text-ink-secondary mb-1">อัตราแลกเปลี่ยน (บาท ต่อ 1 เยน)</label>
+              <input type="number" id="setExchangeRate" step="0.001" min="0.01" class="w-full bg-cream border border-slate-300 rounded-lg px-2.5 py-1.5 font-bold" />
+            </div>
+          </div>
+
+          <!-- ETC Card Fee & KEP -->
+          <div class="bg-white rounded-xl p-3 border border-slate-200 space-y-2.5">
+            <div class="font-bold text-ink-primary">ตั้งค่าบัตร ETC (จ่ายตามจริง / เหมาจ่าย KEP)</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="setEtcCardFee" class="block text-ink-secondary mb-1">ค่าเช่าบัตร ETC (¥)</label>
+                <input type="number" id="setEtcCardFee" min="0" class="w-full bg-cream border border-slate-300 rounded-lg px-2.5 py-1.5 font-bold text-accent-etc" />
+              </div>
+              <div>
+                <label for="setKepPrice" class="block text-ink-secondary mb-1">ราคาเหมา KEP (¥)</label>
+                <input type="number" id="setKepPrice" min="0" class="w-full bg-cream border border-slate-300 rounded-lg px-2.5 py-1.5 font-bold text-accent-etc" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Safe Reset / Clear Trip Data Zone -->
+          <div class="bg-red-50/70 rounded-xl p-3 border border-red-200 space-y-2">
+            <div class="font-bold text-red-800 flex items-center gap-1.5">
+              <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+              <span>ล้างข้อมูลเริ่มทริปใหม่ (โซนระวัง)</span>
+            </div>
+            <div class="text-[10px] text-red-900/80 leading-relaxed">
+              แนะนำให้กด <strong>Export JSON</strong> สำรองไว้ก่อนเสมอ การล้างข้อมูลจะไม่ลบข้อมูลรถ ทะเบียน เรทเงิน และค่าบัตร ETC/KEP ที่ตั้งไว้
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button type="button" onclick="clearTripDataClean()" class="bg-white hover:bg-red-100 text-red-700 border border-red-300 text-[11px] font-bold py-2 px-2 rounded-lg flex items-center justify-center gap-1 transition">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> ล้างเริ่มทริปใหม่ (ค่าว่าง)
+              </button>
+              <button type="button" onclick="resetDemoData()" class="bg-white hover:bg-slate-100 text-ink-secondary border border-slate-300 text-[11px] font-semibold py-2 px-2 rounded-lg flex items-center justify-center gap-1 transition">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> โหลดข้อมูลตัวอย่าง
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-1 flex gap-2">
+            <button type="button" onclick="closeSettingsModal()" class="flex-1 bg-white border border-slate-300 text-ink-primary font-bold py-2.5 rounded-xl">ยกเลิก</button>
+            <button type="submit" class="flex-1 bg-navy text-darktext-primary font-bold py-2.5 rounded-xl shadow">บันทึกการตั้งค่า</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Printable PDF Report Container (Hidden on screen, shown on print) -->
+
+  <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] hidden bg-navy text-darktext-primary border border-navy-border text-xs font-semibold px-4 py-2 rounded-full shadow-lg whitespace-nowrap"></div>
+  </div>
+
+  <div id="printReportArea" class="hidden p-6 text-ink-primary font-sans bg-white"></div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    const STORAGE_KEY = 'kyushu_drive_alphard_2025_v1';
+    const DEFAULT_DRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1_Tpv5o3P3RBhbtblDv3peU9jxzbZOCnK';
+
+    const DEFAULT_STATE = {
+      settings: {
+        title: 'ขับรถเที่ยวคิวชู',
+        car: 'Toyota Alphard 2025',
+        plateTop: '福岡 330',
+        plateKana: 'わ',
+        plateNumber: '88-25',
+        carPhoto: '',
+        odoStart: 12400,
+        odoEnd: 13840,
+        distance: 1440,
+        rate: 0.21,
+        heroMode: 'all',
+        etcCardFee: 330,
+        useKep: false,
+        kepPrice: 9500,
+        driveFolderUrl: DEFAULT_DRIVE_FOLDER_URL
+      },
+      expenses: [
+        { id: 'r1', category: 'rental', date: '2026-12-31', title: 'Toyota Rent a Car Hakata (Alphard 2025)', amount: 88000, note: '6 วัน รวมประกัน NOC', lat: 33.5898, lng: 130.4207 },
+        { id: 'e1', category: 'etc', date: '2026-12-31', from: 'Fukuoka IC', to: 'Miyama-Yanagawa', amount: 1580, inKep: true, note: 'ทางด่วนลงไป Yanagawa', lat: 33.1636, lng: 130.4050 },
+        { id: 'e2', category: 'etc', date: '2026-12-31', from: 'Hakata Urban', to: 'Dazaifu', amount: 630, inKep: false, note: 'Fukuoka Urban Expressway', lat: 33.5500, lng: 130.4700 },
+        { id: 'f1', category: 'fuel', date: '2027-01-01', title: 'ENEOS Takachiho', amount: 5220, liters: 29.0, note: 'Regular', lat: 32.7117, lng: 131.3078 },
+        { id: 'p1', category: 'parking', date: '2027-01-01', title: 'ลานจอดช่องเขา Takachiho', amount: 500, parkingType: 'flat', note: 'ลานราบ รถสูงจอดได้', lat: 32.7011, lng: 131.3005 },
+        { id: 'f2', category: 'fuel', date: '2027-01-02', title: 'Idemitsu Aso', amount: 4680, liters: 26.0, note: 'Regular', lat: 32.9378, lng: 131.1190 },
+        { id: 'e3', category: 'etc', date: '2027-01-03', from: 'Yufuin IC', to: 'Beppu IC', amount: 580, inKep: true, note: 'Oita Expressway', lat: 33.2846, lng: 131.4912 },
+        { id: 'f3', category: 'fuel', date: '2027-01-03', title: 'KYGNUS Beppu', amount: 4860, liters: 27.0, note: 'Regular', lat: 33.2800, lng: 131.5000 },
+        { id: 'p2', category: 'parking', date: '2027-01-03', title: 'ลานจอด Beppu Jigoku', amount: 0, parkingType: 'flat', note: 'จอดฟรี', lat: 33.3156, lng: 131.4694 }
+      ]
+    };
+
+    const CAT_META = {
+      fuel: { label: 'น้ำมัน', bg: 'bg-[#FDECE7]', text: 'text-[#C94624]', border: 'border-[#F5C6BA]' },
+      etc: { label: 'ETC', bg: 'bg-[#E6F0F8]', text: 'text-[#1D5B8A]', border: 'border-[#BFD6E9]' },
+      rental: { label: 'เช่ารถ', bg: 'bg-[#EFEAF8]', text: 'text-[#5A3E9E]', border: 'border-[#D7CBEF]' },
+      parking: { label: 'จอดรถ', bg: 'bg-[#E8F4EF]', text: 'text-[#1E6B52]', border: 'border-[#BFE0D3]' },
+      transit: { label: 'ขนส่งฯ', bg: 'bg-[#FEF4E4]', text: 'text-[#9E5E12]', border: 'border-[#F3D9B1]' }
+    };
+
+    let state = loadState();
+    let currentPage = 1;
+    let currentSubTab = 'fuel';
+    let tempCarPhoto = '';
+    let tempPlatePhoto = '';
+    let tempPlatePhotoRawFile = null;
+    let tempParkingPhoto = '';
+    let tempParkingPhotoRawFile = null;
+    let tempFuelPhoto = '';
+    let tempFuelPhotoRawFile = null;
+    let map = null;
+    let markersLayer = null;
+
+    // Auto-Save JSON File Handle & Export Directory Handle (File System Access API)
+    let autoSaveHandle = null;
+    let exportDirHandle = null;
+    let lastAutoSaveTime = '';
+
+    async function okToOverwrite(handle) {
+      const file = await handle.getFile();
+      return !file.size || confirm(`ไฟล์ ${handle.name} มีข้อมูลอยู่แล้ว\n\nOK = เขียนทับด้วยข้อมูลในเครื่องนี้\nCancel = เก็บไฟล์เดิมไว้ (ใช้ปุ่มนำเข้า JSON เพื่อโหลดข้อมูลได้)`);
+    }
+
+    async function linkExportFolder() {
+      if (!('showDirectoryPicker' in window)) {
+        showToast('เบราว์เซอร์นี้ไม่รองรับการเลือกโฟลเดอร์โดยตรง (แนะนำ Chrome / Edge / Brave บน PC หรือ Mac)');
+        return;
+      }
+      try {
+        const dir = await window.showDirectoryPicker({ mode: 'readwrite' });
+        exportDirHandle = dir;
+        // Also prepare kyushu-backup.json inside this folder automatically
+        try {
+          autoSaveHandle = null;
+          const handle = await dir.getFileHandle('kyushu-backup.json', { create: true });
+          if (await okToOverwrite(handle)) {
+            autoSaveHandle = handle;
+            await writeToAutoSaveFile(false);
+          }
+        } catch (e) {}
+        updateAutoSaveUI();
+        showToast(`ผูกโฟลเดอร์ "${dir.name}" สำเร็จ — Excel / PDF / JSON จะบันทึกลงโฟลเดอร์นี้`);
+      } catch (err) {
+        if (err && err.name !== 'AbortError') {
+          showToast('ไม่สามารถเลือกโฟลเดอร์ได้');
+        }
+      }
+    }
+
+    async function writeFileToExportDir(filename, blobOrBuffer) {
+      if (!exportDirHandle) return false;
+      try {
+        const fileHandle = await exportDirHandle.getFileHandle(filename, { create: true });
+        const writable = await fileHandle.createWritable();
+        await writable.write(blobOrBuffer);
+        await writable.close();
+        return true;
+      } catch (err) {
+        showToast(`บันทึกไฟล์ ${filename} ลงโฟลเดอร์ไม่สำเร็จ`);
+        return false;
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          settings: Object.assign({}, DEFAULT_STATE.settings, parsed.settings || {}),
+          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : DEFAULT_STATE.expenses
+        };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function persistState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('พื้นที่จัดเก็บเต็ม ยังไม่ได้บันทึก กรุณาลบรูปบางรายการ');
+        return false;
+      }
+      if (autoSaveHandle) {
+        writeToAutoSaveFile(false);
+      }
+      return true;
+    }
+
+    function updateAutoSaveUI() {
+      const dot = document.getElementById('autoSaveDot');
+      const title = document.getElementById('autoSaveStatusText');
+      const sub = document.getElementById('autoSaveSubText');
+      const btn = document.getElementById('btnLinkAutoSave');
+      const btnDir = document.getElementById('btnLinkExportFolder');
+      if (!dot || !title || !sub || !btn) return;
+
+      if (exportDirHandle) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
+        title.textContent = `โฟลเดอร์ Export: ${exportDirHandle.name}`;
+        sub.textContent = lastAutoSaveTime
+          ? `Excel/PDF/JSON บันทึกลงที่นี่ • Auto-Save ${lastAutoSaveTime} น.`
+          : 'Excel / PDF / JSON จะบันทึกลงโฟลเดอร์นี้อัตโนมัติ';
+        if (btnDir) btnDir.innerHTML = '<i data-lucide="folder-check" class="w-3 h-3"></i><span>เปลี่ยนโฟลเดอร์</span>';
+      } else if (autoSaveHandle) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
+        title.textContent = `Auto-Save: ${autoSaveHandle.name}`;
+        sub.textContent = lastAutoSaveTime
+          ? `บันทึกล่าสุด ${lastAutoSaveTime} น.`
+          : 'ผูกไฟล์แล้ว พร้อมบันทึกอัตโนมัติ';
+        btn.innerHTML = '<i data-lucide="check-circle-2" class="w-3 h-3 text-emerald-400"></i><span>เปลี่ยน</span>';
+        if (btnDir) btnDir.innerHTML = '<i data-lucide="folder-plus" class="w-3 h-3"></i><span>ผูกโฟลเดอร์</span>';
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-300 shrink-0';
+        title.textContent = 'ยังไม่ได้ผูกโฟลเดอร์ Google Drive / JSON';
+        sub.textContent = 'บันทึกในเครื่อง (localStorage) อัตโนมัติ';
+        btn.innerHTML = '<i data-lucide="link-2" class="w-3 h-3 text-accent-blueDark"></i><span>ผูก JSON</span>';
+        if (btnDir) btnDir.innerHTML = '<i data-lucide="folder-plus" class="w-3 h-3"></i><span>ผูกโฟลเดอร์</span>';
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function linkAutoSaveFile() {
+      if (!('showSaveFilePicker' in window)) {
+        showToast('เบราว์เซอร์นี้ไม่รองรับการผูกไฟล์โดยตรง กรุณาใช้ปุ่ม JSON เพื่อ Export');
+        exportJSON();
+        return;
+      }
+      try {
+        const handle = await window.showSaveFilePicker({
+          suggestedName: 'kyushu-backup.json',
+          types: [{
+            description: 'JSON Backup File',
+            accept: { 'application/json': ['.json'] }
+          }]
+        });
+        if (!(await okToOverwrite(handle))) return;
+        autoSaveHandle = handle;
+        await writeToAutoSaveFile(true);
+      } catch (err) {
+        if (err && err.name !== 'AbortError') {
+          showToast('ไม่สามารถผูกไฟล์ได้');
+        }
+      }
+    }
+
+    async function writeToAutoSaveFile(showMsg) {
+      if (!autoSaveHandle) return;
+      try {
+        const writable = await autoSaveHandle.createWritable();
+        await writable.write(JSON.stringify(state, null, 2));
+        await writable.close();
+        const now = new Date();
+        lastAutoSaveTime = now.toTimeString().slice(0, 5);
+        updateAutoSaveUI();
+        if (showMsg) showToast(`ผูกและบันทึก ${autoSaveHandle.name} สำเร็จ`);
+      } catch (err) {
+        showToast('บันทึกทับไฟล์ Auto-Save ไม่สำเร็จ กรุณาผูกไฟล์ใหม่');
+      }
+    }
+
+    function saveAutoSaveFileNow() {
+      if (!autoSaveHandle) {
+        linkAutoSaveFile();
+        return;
+      }
+      writeToAutoSaveFile(true);
+    }
+
+    function unlinkAutoSaveFile() {
+      autoSaveHandle = null;
+      exportDirHandle = null;
+      lastAutoSaveTime = '';
+      updateAutoSaveUI();
+      showToast('ยกเลิกการผูกโฟลเดอร์และไฟล์ Auto-Save แล้ว');
+    }
+
+    function openDriveFolder() {
+      const url = (state.settings.driveFolderUrl || DEFAULT_DRIVE_FOLDER_URL).trim();
+      if (!url) {
+        showToast('ยังไม่ได้ตั้งค่าลิงก์โฟลเดอร์ Google Drive');
+        return;
+      }
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function todayLocal() {
+      const d = new Date();
+      return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    }
+
+    function fmt(num) {
+      return Number(num || 0).toLocaleString('th-TH', { maximumFractionDigits: 0 });
+    }
+
+    function toThb(jpy) {
+      return Number(jpy || 0) * Number(state.settings.rate || 0.21);
+    }
+
+    function fmtThaiDate(dateStr) {
+      if (!dateStr) return '-';
+      const parts = dateStr.split('-');
+      if (parts.length !== 3) return dateStr;
+      const months = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+      const m = parseInt(parts[1], 10) - 1;
+      const d = parseInt(parts[2], 10);
+      return `${d} ${months[m] || ''}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      el.classList.add('toast-enter');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2400);
+    }
+
+    function getAlphardSvg() {
+      return `
+        <svg viewBox="0 0 220 110" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="168" cy="40" r="32" fill="#E85A34" opacity="0.9"/>
+          <path d="M22 76 L26 42 Q29 28 46 26 L146 24 Q166 25 182 40 L196 54 Q202 60 200 76 Z" fill="#F8F7F4" stroke="#CBD5E1" stroke-width="2"/>
+          <path d="M40 34 L138 32 Q152 33 166 47 L118 47 L40 48 Z" fill="#1E3A4C"/>
+          <path d="M126 33 L142 33 Q155 34 166 47 L126 47 Z" fill="#2A5068"/>
+          <rect x="190" y="54" width="10" height="8" rx="2" fill="#7CC4FA"/>
+          <rect x="20" y="56" width="6" height="10" rx="2" fill="#FF8A65"/>
+          <line x1="26" y1="62" x2="192" y2="62" stroke="#CBD5E1" stroke-width="1.5"/>
+          <circle cx="58" cy="78" r="15" fill="#15222B"/>
+          <circle cx="58" cy="78" r="7" fill="#CBD5E1"/>
+          <circle cx="162" cy="78" r="15" fill="#15222B"/>
+          <circle cx="162" cy="78" r="7" fill="#CBD5E1"/>
+          <text x="16" y="102" fill="#B8C7D1" font-size="10" font-weight="700" font-family="sans-serif">ALPHARD 2025</text>
+        </svg>
+      `;
+    }
+
+    function getEtcSummary(etcItems) {
+      const tollsTotal = etcItems.reduce((a, b) => a + Number(b.amount || 0), 0);
+      const cardFee = Number(state.settings.etcCardFee || 0);
+      const kepPrice = Number(state.settings.kepPrice || 0);
+      const outOfKepTotal = etcItems
+        .filter(item => item.inKep === false)
+        .reduce((a, b) => a + Number(b.amount || 0), 0);
+
+      const payPerUseTotal = tollsTotal + cardFee;
+      const kepGrandTotal = kepPrice + cardFee + outOfKepTotal;
+      const isKep = Boolean(state.settings.useKep);
+
+      return {
+        isKep,
+        tollsTotal,
+        cardFee,
+        kepPrice,
+        outOfKepTotal,
+        payPerUseTotal,
+        kepGrandTotal,
+        grandEtcTotal: isKep ? kepGrandTotal : payPerUseTotal,
+        kepDiffVsPay: payPerUseTotal - kepGrandTotal
+      };
+    }
+
+    function switchPage(num) {
+      currentPage = num;
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById(`page-${i}`).classList.toggle('hidden', i !== num);
+        const tab = document.getElementById(`tab-${i}`);
+        const svg = tab.querySelector('svg');
+        if (i === num) {
+          tab.className = 'nav-tab py-1.5 px-1 rounded-lg font-bold transition bg-white/15 text-darktext-primary flex flex-col items-center justify-center gap-0.5';
+          if (svg) {
+            svg.classList.add('text-accent-blueDark');
+            svg.classList.remove('opacity-85');
+          }
+        } else {
+          tab.className = 'nav-tab py-1.5 px-1 rounded-lg font-semibold transition text-darktext-secondary hover:bg-white/10 flex flex-col items-center justify-center gap-0.5';
+          if (svg) {
+            svg.classList.remove('text-accent-blueDark');
+            svg.classList.add('opacity-85');
+          }
+        }
+      }
+      if (num === 2) {
+        setTimeout(() => {
+          initMap();
+          if (map) {
+            map.invalidateSize();
+            renderMapMarkers();
+          }
+        }, 60);
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function switchSubTab(cat) {
+      currentSubTab = cat;
+      ['fuel', 'rental', 'parking', 'transit'].forEach(c => {
+        const btn = document.getElementById(`subtab-${c}`);
+        if (c === cat) {
+          btn.className = 'py-1.5 rounded-lg font-bold bg-navy text-darktext-primary transition';
+        } else {
+          btn.className = 'py-1.5 rounded-lg font-semibold text-ink-secondary hover:bg-slate-50 transition';
+        }
+      });
+      renderAll();
+    }
+
+    function toggleHeroMode() {
+      state.settings.heroMode = state.settings.heroMode === 'all' ? 'driveOnly' : 'all';
+      persistState();
+      renderAll();
+    }
+
+    function setEtcMode(useKep) {
+      state.settings.useKep = Boolean(useKep);
+      persistState();
+      renderAll();
+      showToast(useKep ? 'สลับเป็นโหมดเหมาจ่าย KEP แล้ว' : 'สลับเป็นโหมดจ่ายตามจริงรายด่านแล้ว');
+    }
+
+    function updateEtcCardFeeInline(val) {
+      state.settings.etcCardFee = Math.max(0, Number(val || 0));
+      persistState();
+      renderAll();
+    }
+
+    function updateKepPriceInline(val) {
+      state.settings.kepPrice = Math.max(0, Number(val || 0));
+      persistState();
+      renderAll();
+    }
+
+    function renderAll() {
+      const s = state.settings;
+      const byCat = { fuel: [], etc: [], rental: [], parking: [], transit: [] };
+      state.expenses.forEach(item => {
+        if (byCat[item.category]) byCat[item.category].push(item);
+      });
+
+      const sums = {
+        fuel: byCat.fuel.reduce((a, b) => a + Number(b.amount || 0), 0),
+        rental: byCat.rental.reduce((a, b) => a + Number(b.amount || 0), 0),
+        parking: byCat.parking.reduce((a, b) => a + Number(b.amount || 0), 0),
+        transit: byCat.transit.reduce((a, b) => a + Number(b.amount || 0), 0)
+      };
+      const etcStats = getEtcSummary(byCat.etc);
+      sums.etc = etcStats.grandEtcTotal;
+
+      const driveOnlyJpy = sums.fuel + sums.etc;
+      const allJpy = sums.fuel + sums.etc + sums.rental + sums.parking + sums.transit;
+      const heroJpy = s.heroMode === 'driveOnly' ? driveOnlyJpy : allJpy;
+      const heroThb = toThb(heroJpy);
+      const dist = Number(s.distance || 0);
+      const avgPerKm = dist > 0 ? (heroThb / dist) : 0;
+
+      // Top bar & Hero
+      const topBarTitleEl = document.getElementById('topBarTitle');
+      if (topBarTitleEl) topBarTitleEl.textContent = s.title || 'drive_expense_tracker';
+      document.getElementById('topBarSubtitle').textContent = `${s.car} • ${s.plateTop} ${s.plateKana} ${s.plateNumber}`;
+      document.getElementById('heroTitle').textContent = s.title;
+      document.getElementById('heroDistanceBadge').textContent = `${fmt(dist)} กม.`;
+      document.getElementById('heroTotalThb').textContent = `${fmt(heroThb)} บ.`;
+      document.getElementById('heroTotalJpy').textContent = `¥${fmt(heroJpy)}`;
+      document.getElementById('heroMetaLine').textContent = `เฉลี่ย ${avgPerKm.toFixed(2)} บาท/กม. • เรท ${Number(s.rate).toFixed(2)}`;
+      document.getElementById('heroModeToggle').textContent = s.heroMode === 'driveOnly' ? 'โหมด: เฉพาะน้ำมัน+ETC' : 'โหมด: รวมทุกหมวด';
+      document.getElementById('heroPlateTop').textContent = s.plateTop;
+      document.getElementById('heroPlateKana').textContent = s.plateKana;
+      document.getElementById('heroPlateNumber').textContent = s.plateNumber;
+
+      const plateBadge = document.getElementById('heroPlatePhotoBadge');
+      const plateImg = document.getElementById('heroPlatePhotoImg');
+      if (plateBadge && plateImg) {
+        if (s.platePhoto) {
+          plateImg.src = s.platePhoto;
+          plateBadge.classList.remove('hidden');
+        } else {
+          plateImg.src = '';
+          plateBadge.classList.add('hidden');
+        }
+      }
+
+      const carBox = document.getElementById('heroCarVisual');
+      if (s.carPhoto) {
+        carBox.innerHTML = `<img src="${s.carPhoto}" alt="${s.car}" class="w-full h-full object-cover" />`;
+      } else {
+        carBox.innerHTML = getAlphardSvg();
+      }
+
+      // Page 1: 5-category strip
+      const stripCats = ['fuel', 'etc', 'rental', 'parking', 'transit'];
+      document.getElementById('categorySummaryStrip').innerHTML = stripCats.map(cat => {
+        const meta = CAT_META[cat];
+        return `
+          <div class="bg-white border border-slate-200/80 rounded-xl p-1.5 text-center shadow-sm">
+            <div class="text-[9px] font-bold ${meta.text}">${meta.label}</div>
+            <div class="text-[10px] font-extrabold text-ink-primary mt-0.5 truncate">¥${fmt(sums[cat])}</div>
+          </div>
+        `;
+      }).join('');
+
+      // Page 1: Overview list
+      const sorted = [...state.expenses].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      document.getElementById('totalItemsCount').textContent = `${sorted.length} รายการ`;
+      document.getElementById('overviewListContainer').innerHTML = sorted.length ? sorted.map(item => {
+        const meta = CAT_META[item.category] || CAT_META.fuel;
+        const name = item.category === 'etc' ? `${item.from || '-'} → ${item.to || '-'}` : (item.title || '-');
+        return `
+          <div class="px-3 py-2.5 flex items-center justify-between gap-2 hover:bg-slate-50 transition">
+            <div class="min-w-0 flex items-center gap-2">
+              <span class="shrink-0 text-[9px] font-bold px-1.5 py-0.5 rounded-full border ${meta.bg} ${meta.text} ${meta.border}">${meta.label}</span>
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-ink-primary truncate">${name}</div>
+                <div class="text-[10px] text-ink-secondary truncate">${fmtThaiDate(item.date)}${item.time ? " " + item.time + " น." : ""}${item.parkingRate ? ' • ' + item.parkingRate : ''}${item.parkingHours ? ' • ' + item.parkingHours : ''}${item.note ? ' • ' + item.note : ''}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="text-right">
+                <div class="text-xs font-extrabold text-ink-primary">¥${fmt(item.amount)}</div>
+                <div class="text-[9px] text-ink-secondary">≈ ${fmt(toThb(item.amount))} บ.</div>
+              </div>
+              <button type="button" onclick="openEditModal('${item.id}')" class="p-1 text-slate-400 hover:text-ink-primary"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+              <button type="button" onclick="deleteExpense('${item.id}')" class="p-1 text-slate-400 hover:text-red-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('') : `<div class="p-5 text-center text-xs text-ink-secondary">ยังไม่มีรายการค่าใช้จ่าย</div>`;
+
+      // Page 3: Fuel / Rental / Parking / Transit
+      const totalLiters = byCat.fuel.reduce((a, b) => a + Number(b.liters || 0), 0);
+      document.getElementById('fuelStatsBox').classList.toggle('hidden', currentSubTab !== 'fuel');
+      document.getElementById('fuelCount').textContent = byCat.fuel.length;
+      document.getElementById('fuelLiters').textContent = totalLiters.toFixed(1);
+      document.getElementById('fuelKmPerL').textContent = totalLiters > 0 ? (dist / totalLiters).toFixed(1) : '0.0';
+      document.getElementById('fuelAvgPrice').textContent = totalLiters > 0 ? `¥${fmt(sums.fuel / totalLiters)}` : '¥0';
+
+      const subTitles = {
+        fuel: 'รายการเติมน้ำมัน',
+        rental: 'รายการค่าเช่ารถ',
+        parking: 'รายการค่าจอดรถ',
+        transit: 'รายการขนส่งสาธารณะ'
+      };
+      document.getElementById('subTabTitle').textContent = subTitles[currentSubTab] || 'รายการ';
+      document.getElementById('subTabTotal').textContent = `¥${fmt(sums[currentSubTab] || 0)}`;
+      const subItems = byCat[currentSubTab] || [];
+      document.getElementById('subTabListContainer').innerHTML = subItems.length ? subItems.map(item => {
+        let extraBadge = '';
+        if (item.category === 'parking') {
+          extraBadge = item.parkingType === 'building'
+            ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200">อาคารจอด</span>`
+            : `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">ลานราบ</span>`;
+          if (item.parkingPhoto) {
+            extraBadge += `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">มีรูป</span>`;
+          }
+        } else if (item.category === 'fuel' && item.liters) {
+          extraBadge = `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-[#FDECE7] text-[#C94624]">${Number(item.liters).toFixed(1)} L</span>`;
+        }
+        return `
+          <div class="px-3 py-2.5 flex items-center justify-between gap-2 hover:bg-slate-50 transition">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-bold text-ink-primary truncate">${item.title || '-'}</span>
+                ${extraBadge}
+              </div>
+              <div class="text-[10px] text-ink-secondary truncate">${fmtThaiDate(item.date)}${item.time ? " " + item.time + " น." : ""}${item.parkingRate ? ' • ' + item.parkingRate : ''}${item.parkingHours ? ' • ' + item.parkingHours : ''}${item.note ? ' • ' + item.note : ''}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="text-right">
+                <div class="text-xs font-extrabold text-ink-primary">¥${fmt(item.amount)}</div>
+                <div class="text-[9px] text-ink-secondary">≈ ${fmt(toThb(item.amount))} บ.</div>
+              </div>
+              <button type="button" onclick="openEditModal('${item.id}')" class="p-1 text-slate-400 hover:text-ink-primary"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+              <button type="button" onclick="deleteExpense('${item.id}')" class="p-1 text-slate-400 hover:text-red-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('') : `<div class="p-5 text-center text-xs text-ink-secondary">ยังไม่มีรายการในหมวดนี้</div>`;
+
+      // Page 4: ETC 2-Mode Settlement
+      const payBtn = document.getElementById('etcModeBtn-pay');
+      const kepBtn = document.getElementById('etcModeBtn-kep');
+      if (etcStats.isKep) {
+        kepBtn.className = 'py-2 px-2 rounded-lg text-[11px] font-bold transition bg-navy text-darktext-primary flex items-center justify-center gap-1';
+        payBtn.className = 'py-2 px-2 rounded-lg text-[11px] font-bold transition text-ink-secondary hover:bg-slate-50 flex items-center justify-center gap-1';
+      } else {
+        payBtn.className = 'py-2 px-2 rounded-lg text-[11px] font-bold transition bg-navy text-darktext-primary flex items-center justify-center gap-1';
+        kepBtn.className = 'py-2 px-2 rounded-lg text-[11px] font-bold transition text-ink-secondary hover:bg-slate-50 flex items-center justify-center gap-1';
+      }
+
+      document.getElementById('etcModeBadge').textContent = etcStats.isKep ? 'เหมาจ่าย KEP' : 'จ่ายตามจริง';
+      document.getElementById('etcPaySummaryGrid').classList.toggle('hidden', etcStats.isKep);
+      document.getElementById('etcKepSummaryBox').classList.toggle('hidden', !etcStats.isKep);
+
+      document.getElementById('etcHeaderTitle').textContent = `ทางด่วน ETC (${byCat.etc.length} รายการ)`;
+      document.getElementById('etcHeaderSub').textContent = etcStats.isKep
+        ? `เหมาจ่าย KEP ¥${fmt(etcStats.kepPrice)} • นอก KEP ¥${fmt(etcStats.outOfKepTotal)} • บัตร ¥${fmt(etcStats.cardFee)}`
+        : `จ่ายตามจริงรายด่าน • ค่าเช่าบัตร ¥${fmt(etcStats.cardFee)}`;
+      document.getElementById('etcHeaderBadge').textContent = `¥${fmt(etcStats.grandEtcTotal)}`;
+
+      // Pay-per-use fields
+      document.getElementById('etcTollsOnlyDisplay').textContent = `¥${fmt(etcStats.tollsTotal)}`;
+      const inlineFeeEl = document.getElementById('inlineEtcCardFee');
+      if (document.activeElement !== inlineFeeEl) inlineFeeEl.value = etcStats.cardFee;
+      document.getElementById('etcGrandSettlementDisplay').textContent = `¥${fmt(etcStats.payPerUseTotal)}`;
+      document.getElementById('etcGrandSettlementThb').textContent = `≈ ${fmt(toThb(etcStats.payPerUseTotal))} บ.`;
+
+      // KEP fields
+      const inlineKepEl = document.getElementById('inlineKepPrice');
+      if (document.activeElement !== inlineKepEl) inlineKepEl.value = etcStats.kepPrice;
+      document.getElementById('etcKepExtraDisplay').textContent = `¥${fmt(etcStats.outOfKepTotal + etcStats.cardFee)}`;
+      document.getElementById('etcKepExtraSub').textContent = `นอก KEP ¥${fmt(etcStats.outOfKepTotal)} + บัตร ¥${fmt(etcStats.cardFee)}`;
+      document.getElementById('etcKepTotalDisplay').textContent = `¥${fmt(etcStats.kepGrandTotal)}`;
+      document.getElementById('etcKepTotalThb').textContent = `≈ ${fmt(toThb(etcStats.kepGrandTotal))} บ.`;
+
+      const bannerEl = document.getElementById('kepCompareBanner');
+      const diffKep = etcStats.kepDiffVsPay;
+      if (diffKep > 0) {
+        bannerEl.className = 'rounded-xl px-3 py-2 text-[11px] font-semibold flex items-center justify-between border bg-emerald-50 border-emerald-200 text-emerald-800';
+        document.getElementById('kepCompareText').textContent = `KEP คุ้มกว่าจ่ายรายด่าน (ประหยัด ≈ ${fmt(toThb(diffKep))} บ.)`;
+        document.getElementById('kepCompareValue').textContent = `-¥${fmt(diffKep)}`;
+      } else if (diffKep < 0) {
+        const over = Math.abs(diffKep);
+        bannerEl.className = 'rounded-xl px-3 py-2 text-[11px] font-semibold flex items-center justify-between border bg-amber-50 border-amber-200 text-amber-900';
+        document.getElementById('kepCompareText').textContent = `KEP แพงกว่าจ่ายรายด่าน (ส่วนต่าง ≈ ${fmt(toThb(over))} บ.)`;
+        document.getElementById('kepCompareValue').textContent = `+¥${fmt(over)}`;
+      } else {
+        bannerEl.className = 'rounded-xl px-3 py-2 text-[11px] font-semibold flex items-center justify-between border bg-slate-50 border-slate-200 text-ink-secondary';
+        document.getElementById('kepCompareText').textContent = 'KEP เท่ากับจ่ายรายด่านพอดี';
+        document.getElementById('kepCompareValue').textContent = '¥0';
+      }
+
+      // Daily ETC Summary Strip
+      const dailyMap = {};
+      byCat.etc.forEach(item => {
+        const d = item.date || 'ไม่ระบุวัน';
+        if (!dailyMap[d]) dailyMap[d] = { total: 0, count: 0 };
+        dailyMap[d].total += Number(item.amount || 0);
+        dailyMap[d].count += 1;
+      });
+      const dailyKeys = Object.keys(dailyMap).sort();
+      document.getElementById('dailyEtcStrip').innerHTML = dailyKeys.length ? dailyKeys.map(d => {
+        const info = dailyMap[d];
+        return `
+          <div class="shrink-0 bg-white border border-slate-200/80 rounded-xl px-3 py-2 min-w-[100px] shadow-sm">
+            <div class="text-[10px] font-bold text-ink-secondary">${fmtThaiDate(d)} (${info.count})</div>
+            <div class="text-xs font-extrabold text-accent-etc mt-0.5">¥${fmt(info.total)}</div>
+            <div class="text-[9px] text-ink-secondary">≈ ${fmt(toThb(info.total))} บ.</div>
+          </div>
+        `;
+      }).join('') : `<div class="text-[11px] text-ink-secondary">ยังไม่มีรายการทางด่วน</div>`;
+
+      // ETC List
+      document.getElementById('etcListContainer').innerHTML = byCat.etc.length ? byCat.etc.map((item, idx) => {
+        const letter = String.fromCharCode(65 + (idx % 26));
+        const inKep = item.inKep !== false;
+        const kepBadge = etcStats.isKep
+          ? (inKep
+              ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">ใน KEP ¥0</span>`
+              : `<span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#FDECE7] text-[#C94624] border border-[#F5C6BA] shrink-0">นอก KEP</span>`)
+          : '';
+        const amtText = (etcStats.isKep && inKep) ? '¥0' : `¥${fmt(item.amount)}`;
+        const amtSub = (etcStats.isKep && inKep)
+          ? `<span class="line-through text-slate-400">¥${fmt(item.amount)}</span>`
+          : `≈ ${fmt(toThb(item.amount))} บ.`;
+        return `
+          <div class="px-3 py-2.5 flex items-center justify-between gap-2 hover:bg-slate-50 transition">
+            <div class="min-w-0 flex items-center gap-2">
+              <span class="w-5 h-5 rounded bg-accent-etc text-white text-[10px] font-bold flex items-center justify-center shrink-0">${letter}</span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-bold text-ink-primary truncate">${item.from || '-'} → ${item.to || '-'}</span>
+                  ${kepBadge}
+                </div>
+                <div class="text-[10px] text-ink-secondary truncate">${fmtThaiDate(item.date)}${item.time ? " " + item.time + " น." : ""}${item.parkingRate ? ' • ' + item.parkingRate : ''}${item.parkingHours ? ' • ' + item.parkingHours : ''}${item.note ? ' • ' + item.note : ''}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <div class="text-right">
+                <div class="text-xs font-extrabold ${etcStats.isKep && inKep ? 'text-emerald-700' : 'text-accent-etc'}">${amtText}</div>
+                <div class="text-[9px] text-ink-secondary">${amtSub}</div>
+              </div>
+              <button type="button" onclick="openEditModal('${item.id}')" class="p-1 text-slate-400 hover:text-ink-primary"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+              <button type="button" onclick="deleteExpense('${item.id}')" class="p-1 text-slate-400 hover:text-red-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>
+        `;
+      }).join('') : `<div class="p-5 text-center text-xs text-ink-secondary">ยังไม่มีรายการทางด่วน ETC</div>`;
+
+      const etcCompareBase = etcStats.isKep ? etcStats.grandEtcTotal : etcStats.tollsTotal;
+      const diffFuel = etcCompareBase - sums.fuel;
+      document.getElementById('etcCompareTitle').textContent = diffFuel >= 0
+        ? `ค่าทางด่วนสูงกว่าค่าน้ำมัน ¥${fmt(diffFuel)}`
+        : `ค่าทางด่วนต่ำกว่าค่าน้ำมัน ¥${fmt(Math.abs(diffFuel))}`;
+      document.getElementById('etcCompareSub').textContent = `≈ ${fmt(toThb(Math.abs(diffFuel)))} บาท`;
+
+      updateAutoSaveUI();
+      if (currentPage === 2 && map) renderMapMarkers();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // ==================== MAP FUNCTIONS ====================
+    function initMap() {
+      if (map) return;
+      map = L.map('map').setView([33.15, 130.85], 8);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap'
+      }).addTo(map);
+      markersLayer = L.layerGroup().addTo(map);
+      map.on('click', (e) => {
+        openAddModal();
+        document.getElementById('expLat').value = e.latlng.lat.toFixed(5);
+        document.getElementById('expLng').value = e.latlng.lng.toFixed(5);
+        showToast('เติมพิกัดจากแผนที่แล้ว');
+      });
+    }
+
+    function renderMapMarkers() {
+      if (!markersLayer) return;
+      markersLayer.clearLayers();
+      let fuelIdx = 0;
+      let etcIdx = 0;
+      state.expenses.forEach(item => {
+        if (!item.lat || !item.lng) return;
+        let icon;
+        let title = item.category === 'etc' ? `${item.from} → ${item.to}` : (item.title || item.category);
+        if (item.category === 'fuel') {
+          fuelIdx++;
+          icon = L.divIcon({
+            className: '',
+            html: `<div class="custom-pin" style="width:24px;height:24px;background:#C94624;">${fuelIdx}</div>`,
+            iconSize: [24, 24],
+            iconAnchor: [12, 12]
+          });
+        } else if (item.category === 'etc') {
+          const letter = String.fromCharCode(65 + (etcIdx % 26));
+          etcIdx++;
+          icon = L.divIcon({
+            className: '',
+            html: `<div class="custom-pin custom-pin-etc" style="width:22px;height:22px;background:#1D5B8A;">${letter}</div>`,
+            iconSize: [22, 22],
+            iconAnchor: [11, 11]
+          });
+        } else {
+          const bg = item.category === 'rental' ? '#5A3E9E' : (item.category === 'parking' ? '#1E6B52' : '#9E5E12');
+          icon = L.divIcon({
+            className: '',
+            html: `<div class="custom-pin" style="width:14px;height:14px;background:${bg};"></div>`,
+            iconSize: [14, 14],
+            iconAnchor: [7, 7]
+          });
+        }
+        L.marker([item.lat, item.lng], { icon })
+          .bindPopup(`<b>${title}</b><br/>${fmtThaiDate(item.date)}${item.time ? " " + item.time + " น." : ""} • ¥${fmt(item.amount)}`)
+          .addTo(markersLayer);
+      });
+    }
+
+    function zoomMapZone(zone) {
+      if (!map) return;
+      const zones = {
+        all: [[33.15, 130.85], 8],
+        fukuoka: [[33.59, 130.42], 12],
+        beppu: [[33.27, 131.43], 11],
+        aso: [[32.84, 131.18], 10],
+        kumamoto: [[32.80, 130.71], 11]
+      };
+      const target = zones[zone] || zones.all;
+      map.setView(target[0], target[1]);
+    }
+
+    // ==================== EXPENSE MODAL ====================
+    function onExpenseCategoryChange() {
+      updateFormFields();
+      const lat = parseFloat(document.getElementById('expLat').value);
+      const lng = parseFloat(document.getElementById('expLng').value);
+      if (!isNaN(lat) && !isNaN(lng)) {
+        fetchNearbyPlaces(lat, lng, null);
+      }
+    }
+
+    function updateFormFields() {
+      const cat = document.getElementById('expCategory').value;
+      document.getElementById('field-title-wrap').classList.toggle('hidden', cat === 'etc');
+      document.getElementById('field-etc-wrap').classList.toggle('hidden', cat !== 'etc');
+      const isFuel = cat === 'fuel';
+      document.getElementById('field-liters-wrap').classList.toggle('hidden', !isFuel);
+      const pplWrap = document.getElementById('field-price-per-liter-wrap');
+      if (pplWrap) pplWrap.classList.toggle('hidden', !isFuel);
+      const calcHint = document.getElementById('fuelCalcHint');
+      if (calcHint) calcHint.classList.toggle('hidden', !isFuel);
+      const amtGrid = document.getElementById('amountFieldsGrid');
+      if (amtGrid) {
+        amtGrid.classList.toggle('grid-cols-3', isFuel);
+        amtGrid.classList.toggle('grid-cols-1', !isFuel);
+      }
+      document.getElementById('field-parking-wrap').classList.toggle('hidden', cat !== 'parking');
+      const fuelSmart = document.getElementById('field-fuel-smart-wrap');
+      if (fuelSmart) fuelSmart.classList.toggle('hidden', cat !== 'fuel');
+      const smartWrap = document.getElementById('field-parking-smart-wrap');
+      if (smartWrap) smartWrap.classList.toggle('hidden', cat !== 'parking');
+    }
+
+
+    let _isSyncingFuel = false;
+    function onFuelCalcInput(changed) {
+      if (_isSyncingFuel) return;
+      if (document.getElementById('expCategory').value !== 'fuel') return;
+      const amtEl = document.getElementById('expAmount');
+      const priceEl = document.getElementById('expPricePerLiter');
+      const litersEl = document.getElementById('expLiters');
+      if (!amtEl || !priceEl || !litersEl) return;
+
+      const amt = parseFloat(amtEl.value);
+      const price = parseFloat(priceEl.value);
+      const liters = parseFloat(litersEl.value);
+
+      _isSyncingFuel = true;
+      try {
+        if (changed === 'amount') {
+          if (amt > 0 && price > 0) {
+            litersEl.value = (amt / price).toFixed(2).replace(/\.?0+$/, '');
+          } else if (amt > 0 && liters > 0) {
+            priceEl.value = (amt / liters).toFixed(1).replace(/\.0$/, '');
+          }
+        } else if (changed === 'price') {
+          if (amt > 0 && price > 0) {
+            litersEl.value = (amt / price).toFixed(2).replace(/\.?0+$/, '');
+          } else if (liters > 0 && price > 0) {
+            amtEl.value = Math.round(liters * price);
+          }
+        } else if (changed === 'liters') {
+          if (liters > 0 && price > 0) {
+            amtEl.value = Math.round(liters * price);
+          } else if (amt > 0 && liters > 0) {
+            priceEl.value = (amt / liters).toFixed(1).replace(/\.0$/, '');
+          }
+        }
+      } finally {
+        _isSyncingFuel = false;
+      }
+    }
+
+    function openAddModal() {
+      document.getElementById('expenseForm').reset();
+      document.getElementById('editId').value = '';
+      document.getElementById('modalTitle').textContent = 'เพิ่มรายการค่าใช้จ่าย';
+      const nowObj = new Date();
+      document.getElementById('expDate').value = todayLocal();
+      document.getElementById('expTime').value = nowObj.toTimeString().slice(0, 5);
+      tempFuelPhoto = '';
+      tempFuelPhotoRawFile = null;
+      const fRaw = document.getElementById('fuelOcrRawPreview');
+      if (fRaw) { fRaw.textContent = ''; fRaw.classList.add('hidden'); }
+      updateFuelPhotoPreview();
+      document.getElementById('expInKep').checked = true;
+      tempEtcPhoto = '';
+      tempEtcPhotoRawFile = null;
+      suggestedEtcAmount = null;
+      suggestedEtcInKep = null;
+      const eRaw = document.getElementById('etcOcrRawPreview');
+      if (eRaw) { eRaw.textContent = ''; eRaw.classList.add('hidden'); }
+      const pSug = document.getElementById('etcPairSuggestion');
+      if (pSug) pSug.classList.add('hidden');
+      updateEtcPhotoPreview();
+      renderEtcPendingUI();
+      tempParkingPhoto = '';
+      tempParkingPhotoRawFile = null;
+      document.getElementById('expParkingRate').value = '';
+      document.getElementById('expParkingHours').value = '';
+      updateParkingPhotoPreview();
+      const ps = document.getElementById('expPlaceSearch');
+      if (ps) ps.value = '';
+      const pss = document.getElementById('placeSearchStatus');
+      if (pss) { pss.textContent = ''; pss.classList.add('hidden'); }
+      const nw = document.getElementById('nearbyPlacesWrap');
+      if (nw) nw.classList.add('hidden');
+      hideLocationPermissionHelp();
+      updateFormFields();
+      const modal = document.getElementById('expenseModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openAddModalWithCategory(cat) {
+      openAddModal();
+      document.getElementById('expCategory').value = cat;
+      updateFormFields();
+    }
+
+    function openEditModal(id) {
+      const item = state.expenses.find(e => e.id === id);
+      if (!item) return;
+      document.getElementById('editId').value = item.id;
+      document.getElementById('modalTitle').textContent = 'แก้ไขรายการค่าใช้จ่าย';
+      document.getElementById('expCategory').value = item.category;
+      document.getElementById('expDate').value = item.date || '';
+      document.getElementById('expTime').value = item.time || '';
+      tempEtcPhoto = item.etcPhoto || '';
+      tempEtcPhotoRawFile = null;
+      suggestedEtcAmount = null;
+      suggestedEtcInKep = null;
+      document.getElementById('etcPhotoInput').value = '';
+      ['etcOcrRawPreview', 'etcPairSuggestion', 'nearbyPlacesWrap'].forEach(x => document.getElementById(x).classList.add('hidden'));
+      updateEtcPhotoPreview();
+      renderEtcPendingUI();
+      tempFuelPhoto = item.fuelPhoto || '';
+      tempFuelPhotoRawFile = null;
+      const fRawEdit = document.getElementById('fuelOcrRawPreview');
+      if (fRawEdit) { fRawEdit.textContent = ''; fRawEdit.classList.add('hidden'); }
+      updateFuelPhotoPreview();
+      document.getElementById('expAmount').value = item.amount || 0;
+      document.getElementById('expTitle').value = item.title || '';
+      document.getElementById('expFrom').value = item.from || '';
+      document.getElementById('expTo').value = item.to || '';
+      document.getElementById('expInKep').checked = item.inKep !== false;
+      document.getElementById('expLiters').value = item.liters || '';
+      const editPplEl = document.getElementById('expPricePerLiter');
+      if (editPplEl) {
+        if (item.pricePerLiter) {
+          editPplEl.value = item.pricePerLiter;
+        } else if (item.category === 'fuel' && item.amount > 0 && item.liters > 0) {
+          editPplEl.value = (item.amount / item.liters).toFixed(1).replace(/\.0$/, '');
+        } else {
+          editPplEl.value = '';
+        }
+      }
+      document.getElementById('expParkingType').value = item.parkingType || 'flat';
+      document.getElementById('expParkingRate').value = item.parkingRate || '';
+      document.getElementById('expParkingHours').value = item.parkingHours || '';
+      tempParkingPhoto = item.parkingPhoto || '';
+      tempParkingPhotoRawFile = null;
+      updateParkingPhotoPreview();
+      document.getElementById('expNote').value = item.note || '';
+      document.getElementById('expLat').value = item.lat || '';
+      document.getElementById('expLng').value = item.lng || '';
+      updateFormFields();
+      const modal = document.getElementById('expenseModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function updateParkingPhotoPreview() {
+      const box = document.getElementById('parkingPhotoPreview');
+      const btnRemove = document.getElementById('btnRemoveParkingPhoto');
+      const btnOcr = document.getElementById('btnRunParkingOcr');
+      const status = document.getElementById('parkingOcrStatus');
+      if (!box) return;
+      if (tempParkingPhoto) {
+        box.innerHTML = `<img src="${tempParkingPhoto}" alt="Parking" class="w-full h-full object-cover" />`;
+        if (btnRemove) btnRemove.classList.remove('hidden');
+        if (btnOcr) btnOcr.disabled = false;
+      } else {
+        box.innerHTML = 'ยังไม่มีรูป';
+        if (btnRemove) btnRemove.classList.add('hidden');
+        if (btnOcr) btnOcr.disabled = true;
+        if (status) status.textContent = '';
+      }
+    }
+
+    function removeParkingPhoto() {
+      tempParkingPhoto = '';
+      tempParkingPhotoRawFile = null;
+      const inp = document.getElementById('parkingPhotoInput');
+      if (inp) inp.value = '';
+      updateParkingPhotoPreview();
+    }
+
+    async function handleParkingPhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      tempParkingPhotoRawFile = file;
+      const status = document.getElementById('parkingOcrStatus');
+      if (status) status.textContent = 'กำลังอ่านรูปและ GPS...';
+
+      // 1. Compress image to save space in localStorage
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 900;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          tempParkingPhoto = canvas.toDataURL('image/jpeg', 0.8);
+          updateParkingPhotoPreview();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+
+      // 2. Read EXIF GPS using exifr
+      try {
+        if (window.exifr) {
+          const gps = await exifr.gps(file);
+          if (gps && typeof gps.latitude === 'number' && typeof gps.longitude === 'number') {
+            document.getElementById('expLat').value = gps.latitude.toFixed(6);
+            document.getElementById('expLng').value = gps.longitude.toFixed(6);
+            if (status) status.textContent = 'พบพิกัด GPS ในรูปแล้ว';
+            await reverseGeocodeToTitle(false);
+          } else {
+            if (status) status.textContent = 'รูปนี้ไม่มีข้อมูล GPS (EXIF)';
+          }
+        }
+      } catch (err) {
+        if (status) status.textContent = 'อ่าน GPS จากรูปไม่สำเร็จ';
+      }
+    }
+
+    function calcDistanceMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = d => d * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
+
+    function renderNearbyPlaces(items) {
+      const wrap = document.getElementById('nearbyPlacesWrap');
+      const list = document.getElementById('nearbyPlacesList');
+      if (!wrap || !list) return;
+      if (!items || !items.length) {
+        list.innerHTML = '<div class="py-2 text-center text-[10px] text-ink-secondary">ไม่พบสถานที่ใกล้เคียงในรัศมี 350 ม.</div>';
+        wrap.classList.remove('hidden');
+        return;
+      }
+      list.innerHTML = items.map(p => {
+        const safeName = String(p.name).replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        const distLabel = p.dist != null ? `${p.dist} ม.` : '';
+        const typeLabel = p.type ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${p.type}</span>` : '';
+        return `
+          <button type="button" onclick="selectNearbyPlace('${safeName}', ${p.lat ?? 'null'}, ${p.lng ?? 'null'})" class="w-full text-left py-1.5 px-1.5 hover:bg-[#E6F0F8] rounded-lg flex items-center justify-between gap-2 transition">
+            <div class="min-w-0">
+              <div class="font-bold text-ink-primary truncate">${p.name}</div>
+              <div class="flex items-center gap-1 mt-0.5">${typeLabel}<span class="text-[9px] text-ink-secondary">${p.sub || ''}</span></div>
+            </div>
+            <span class="shrink-0 text-[10px] font-bold text-accent-etc">${distLabel}</span>
+          </button>
+        `;
+      }).join('');
+      wrap.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    const CATEGORY_POI_CONFIG = {
+      fuel: {
+        label: 'ปั๊มน้ำมัน',
+        radius: 1500,
+        clauses: ['nwr(around:{r},{lat},{lng})["amenity"="fuel"]["name"];']
+      },
+      parking: {
+        label: 'ลานจอดรถ',
+        radius: 500,
+        clauses: ['nwr(around:{r},{lat},{lng})["amenity"="parking"]["name"];']
+      },
+      etc: {
+        label: 'ทางด่วน / ด่าน IC',
+        radius: 5000,
+        clauses: [
+          'nwr(around:{r},{lat},{lng})["highway"="motorway_junction"]["name"];',
+          'nwr(around:{r},{lat},{lng})["barrier"="toll_booth"]["name"];'
+        ]
+      },
+      rental: {
+        label: 'ร้านเช่ารถ',
+        radius: 3000,
+        clauses: ['nwr(around:{r},{lat},{lng})["amenity"="car_rental"]["name"];']
+      },
+      transit: {
+        label: 'สถานีขนส่ง / รถไฟ / ป้ายรถ',
+        radius: 1000,
+        clauses: [
+          'nwr(around:{r},{lat},{lng})["railway"="station"]["name"];',
+          'nwr(around:{r},{lat},{lng})["amenity"="bus_station"]["name"];',
+          'nwr(around:{r},{lat},{lng})["highway"="bus_stop"]["name"];',
+          'nwr(around:{r},{lat},{lng})["amenity"="ferry_terminal"]["name"];'
+        ]
+      }
+    };
+
+    async function searchPlaceByName() {
+      const inp = document.getElementById('expPlaceSearch');
+      const status = document.getElementById('placeSearchStatus');
+      const wrap = document.getElementById('nearbyPlacesWrap');
+      const list = document.getElementById('nearbyPlacesList');
+      const headerLabel = document.getElementById('nearbyPlacesHeaderLabel');
+      const q = (inp ? inp.value : '').trim();
+      if (!q) {
+        showToast('กรุณาพิมพ์ชื่อสถานที่ที่ต้องการค้นหา');
+        if (inp) inp.focus();
+        return;
+      }
+      if (status) {
+        status.textContent = `กำลังค้นหา "${q}"...`;
+        status.classList.remove('hidden');
+      }
+      if (headerLabel) {
+        headerLabel.innerHTML = `<i data-lucide="search" class="w-3 h-3 text-accent-etc"></i> ผลการค้นหา "${q}" (เลือกเพื่อเติมชื่อและพิกัด)`;
+      }
+      if (wrap && list) {
+        list.innerHTML = '<div class="py-2 text-center text-[10px] text-ink-secondary">กำลังค้นหาสถานที่...</div>';
+        wrap.classList.remove('hidden');
+      }
+      try {
+        const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(q)}&limit=10&addressdetails=1&accept-language=ja,en,th`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (!Array.isArray(data) || !data.length) {
+          if (status) status.textContent = 'ไม่พบสถานที่ที่ตรงกับคำค้นหา ลองใช้ชื่อภาษาอังกฤษหรือญี่ปุ่น';
+          renderNearbyPlaces([]);
+          return;
+        }
+        const items = data.map(d => {
+          const a = d.address || {};
+          const rawName = (d.name || (d.display_name || '').split(',')[0] || '').trim();
+          const area = [a.city || a.town || a.village || a.county, a.state || a.province].filter(Boolean).join(', ');
+          return {
+            name: rawName || (d.display_name || '').slice(0, 70),
+            type: d.type ? d.type.replace(/_/g, ' ') : 'สถานที่',
+            sub: area || (d.display_name || '').slice(0, 60),
+            lat: parseFloat(d.lat),
+            lng: parseFloat(d.lon),
+            dist: null
+          };
+        });
+        if (status) status.textContent = `พบ ${items.length} สถานที่ กดเลือกจากรายการด้านล่างได้เลย`;
+        renderNearbyPlaces(items);
+      } catch (err) {
+        if (status) status.textContent = 'ค้นหาไม่สำเร็จ กรุณาตรวจสอบอินเทอร์เน็ต';
+        showToast('เชื่อมต่อค้นหาสถานที่ไม่สำเร็จ');
+      }
+    }
+
+    function selectNearbyPlace(name, lat, lng) {
+      const cat = document.getElementById('expCategory').value;
+      if (cat === 'etc') {
+        const fromEl = document.getElementById('expFrom');
+        const toEl = document.getElementById('expTo');
+        if (fromEl && !fromEl.value.trim()) {
+          fromEl.value = name;
+        } else if (toEl) {
+          toEl.value = name;
+        }
+      } else {
+        document.getElementById('expTitle').value = name;
+      }
+      if (lat && lng) {
+        document.getElementById('expLat').value = Number(lat).toFixed(6);
+        document.getElementById('expLng').value = Number(lng).toFixed(6);
+      }
+      const status = document.getElementById('parkingOcrStatus');
+      if (status) status.textContent = 'เลือกสถานที่แล้ว';
+      showToast(`เลือก "${name}" เรียบร้อย`);
+    }
+
+    function formatBilingualPlace(tags) {
+      if (!tags) return '';
+      const local = (tags['name:ja'] || tags.name || '').trim();
+      const en = (tags['name:en'] || tags['int_name'] || '').trim();
+      const th = (tags['name:th'] || '').trim();
+      if (local && en && local.toLowerCase() !== en.toLowerCase()) {
+        return `${local} (${en})`;
+      }
+      if (th && en && th.toLowerCase() !== en.toLowerCase()) {
+        return `${th} (${en})`;
+      }
+      if (local && th && local.toLowerCase() !== th.toLowerCase()) {
+        return `${local} (${th})`;
+      }
+      return local || en || th || '';
+    }
+
+    async function fetchNearbyPlaces(lat, lng, fallbackItem) {
+      const cat = document.getElementById('expCategory').value;
+      const cfg = CATEGORY_POI_CONFIG[cat] || {
+        label: 'สถานที่ใกล้เคียง',
+        radius: 500,
+        clauses: [
+          'nwr(around:{r},{lat},{lng})["name"]["amenity"];',
+          'nwr(around:{r},{lat},{lng})["name"]["tourism"];'
+        ]
+      };
+      const wrap = document.getElementById('nearbyPlacesWrap');
+      const list = document.getElementById('nearbyPlacesList');
+      const headerLabel = document.getElementById('nearbyPlacesHeaderLabel');
+      if (headerLabel) {
+        headerLabel.innerHTML = `<i data-lucide="navigation" class="w-3 h-3 text-accent-etc"></i> เลือก${cfg.label}ใกล้เคียง (รัศมี ${cfg.radius >= 1000 ? (cfg.radius/1000) + ' กม.' : cfg.radius + ' ม.'})`;
+      }
+      if (wrap && list) {
+        list.innerHTML = `<div class="py-2 text-center text-[10px] text-ink-secondary">กำลังค้นหา${cfg.label}ใกล้เคียง...</div>`;
+        wrap.classList.remove('hidden');
+      }
+      const results = [];
+      const seen = new Set();
+      const pushUnique = (name, type, sub, pLat, pLng, isPriority) => {
+        const clean = (name || '').trim();
+        if (!clean || seen.has(clean)) return;
+        seen.add(clean);
+        const dist = (pLat != null && pLng != null) ? calcDistanceMeters(lat, lng, pLat, pLng) : null;
+        results.push({ name: clean.slice(0, 80), type, sub, lat: pLat, lng: pLng, dist, isPriority: !!isPriority });
+      };
+
+      const builtClauses = cfg.clauses
+        .map(c => c.replace('{r}', cfg.radius).replace('{lat}', lat).replace('{lng}', lng))
+        .join('');
+
+      try {
+        const query = `[out:json][timeout:10];(${builtClauses});out center 20;`;
+        const res = await fetch('https://overpass-api.de/api/interpreter', {
+          method: 'POST',
+          body: query
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const typeMap = {
+            parking: 'ที่จอดรถ (P / 駐車場)',
+            fuel: 'ปั๊มน้ำมัน',
+            car_rental: 'เช่ารถ',
+            motorway_junction: 'ด่าน IC',
+            toll_booth: 'ด่านเก็บเงิน',
+            station: 'สถานีรถไฟ',
+            bus_station: 'สถานีขนส่ง',
+            bus_stop: 'ป้ายรถเมล์',
+            ferry_terminal: 'ท่าเรือเฟอร์รี'
+          };
+          (data.elements || []).forEach(el => {
+            const tags = el.tags || {};
+            let name = formatBilingualPlace(tags) || tags['name:th'] || tags.name || tags['name:en'] || '';
+            const rawType = tags.amenity || tags.highway || tags.railway || tags.barrier || '';
+            if (rawType === 'parking' && name && !/(parking|駐車場|パーキング|\bP\b)/i.test(name)) {
+              name = `${name} • 駐車場 (Parking lot)`;
+            }
+            const pLat = el.lat ?? (el.center && el.center.lat);
+            const pLng = el.lon ?? (el.center && el.center.lon);
+            pushUnique(name, typeMap[rawType] || cfg.label, tags.brand || '', pLat, pLng, true);
+          });
+        }
+      } catch (e) {
+        // Fallback silently
+      }
+
+      if (fallbackItem && fallbackItem.name) {
+        pushUnique(fallbackItem.name, 'ตำแหน่งปัจจุบัน', fallbackItem.sub || '', lat, lng, false);
+      }
+
+      results.sort((a, b) => {
+        if (a.isPriority !== b.isPriority) return a.isPriority ? -1 : 1;
+        return (a.dist ?? 999999) - (b.dist ?? 999999);
+      });
+      renderNearbyPlaces(results.slice(0, 15));
+    }
+
+    async function reverseGeocodeToTitle(showFeedback) {
+      const lat = parseFloat(document.getElementById('expLat').value);
+      const lng = parseFloat(document.getElementById('expLng').value);
+      if (isNaN(lat) || isNaN(lng)) {
+        if (showFeedback) showToast('กรุณากรอกหรือดึงพิกัด Latitude / Longitude ก่อน');
+        return;
+      }
+      const status = document.getElementById('parkingOcrStatus');
+      if (status) status.textContent = 'กำลังค้นหาสถานที่ใกล้เคียง...';
+      let fallbackItem = null;
+      try {
+        const [resJa, resEn] = await Promise.all([
+          fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=ja`),
+          fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=en`)
+        ]);
+        const dataJa = resJa.ok ? await resJa.json() : null;
+        const dataEn = resEn.ok ? await resEn.json() : null;
+        const pickName = (d) => {
+          if (!d) return '';
+          const a = d.address || {};
+          return (d.name || a.amenity || a.tourism || a.road || a.neighbourhood || a.suburb || a.city || '').trim();
+        };
+        const pickArea = (d) => {
+          if (!d) return '';
+          const a = d.address || {};
+          return (a.city || a.town || a.village || a.county || '').trim();
+        };
+        const nameJa = pickName(dataJa);
+        const nameEn = pickName(dataEn);
+        const areaJa = pickArea(dataJa);
+        const areaEn = pickArea(dataEn);
+        let namePart = '';
+        if (nameJa && nameEn && nameJa.toLowerCase() !== nameEn.toLowerCase()) {
+          namePart = `${nameJa} (${nameEn})`;
+        } else {
+          namePart = nameJa || nameEn || '';
+        }
+        let areaPart = '';
+        if (areaJa && areaEn && areaJa.toLowerCase() !== areaEn.toLowerCase()) {
+          areaPart = `${areaJa} (${areaEn})`;
+        } else {
+          areaPart = areaJa || areaEn || '';
+        }
+        const placeName = [namePart, areaPart && areaPart !== namePart ? areaPart : ''].filter(Boolean).join(' • ')
+          || (dataEn && dataEn.display_name) || (dataJa && dataJa.display_name) || '';
+        if (placeName) {
+          fallbackItem = { name: placeName.slice(0, 100), sub: areaPart };
+          if (!document.getElementById('expTitle').value.trim()) {
+            document.getElementById('expTitle').value = placeName.slice(0, 100);
+          }
+          if (status) status.textContent = 'แสดงรายชื่อสถานที่ใกล้เคียง (ภาษาท้องถิ่น + EN) แล้ว';
+          if (showFeedback) showToast('ดึงชื่อสถานที่ภาษาท้องถิ่นควบคู่ภาษาอังกฤษแล้ว');
+        }
+      } catch (err) {
+        if (status) status.textContent = 'ค้นหาชื่อสถานที่ไม่สำเร็จ';
+        if (showFeedback) showToast('เชื่อมต่อค้นหาชื่อสถานที่ไม่สำเร็จ (เช็กอินเทอร์เน็ต)');
+      }
+      await fetchNearbyPlaces(lat, lng, fallbackItem);
+    }
+
+    function showLocationPermissionHelp(reason) {
+      const box = document.getElementById('gpsPermissionAlert');
+      const msg = document.getElementById('gpsPermissionAlertMsg');
+      if (msg) msg.innerHTML = reason;
+      if (box) box.classList.remove('hidden');
+    }
+
+    function hideLocationPermissionHelp() {
+      const box = document.getElementById('gpsPermissionAlert');
+      if (box) box.classList.add('hidden');
+    }
+
+    async function fillCurrentGpsAndPlace() {
+      hideLocationPermissionHelp();
+      if (!navigator.geolocation) {
+        showToast('เบราว์เซอร์นี้ไม่รองรับ GPS');
+        return;
+      }
+      // Check HTTPS / localhost (except file:// warning)
+      const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+      if (!window.isSecureContext && !isLocal) {
+        showLocationPermissionHelp('เบราว์เซอร์บล็อก GPS เพราะไม่ได้เปิดผ่าน <b>HTTPS</b> (หรือ localhost)<br/>แนะนำให้อัปโหลดไฟล์ไปที่ HTTPS เช่น Alwaysdata / Netlify หรือเปิดผ่าน localhost ครับ');
+        showToast('ต้องเปิดผ่าน HTTPS เพื่อใช้งาน GPS');
+        return;
+      }
+
+      const status = document.getElementById('parkingOcrStatus');
+      if (status) status.textContent = 'กำลังอ่านพิกัดเครื่อง...';
+
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          hideLocationPermissionHelp();
+          document.getElementById('expLat').value = pos.coords.latitude.toFixed(6);
+          document.getElementById('expLng').value = pos.coords.longitude.toFixed(6);
+          if (status) status.textContent = 'ได้พิกัดเครื่องแล้ว';
+          showToast('ดึงพิกัดปัจจุบันจากโทรศัพท์แล้ว');
+          await reverseGeocodeToTitle(true);
+        },
+        (err) => {
+          if (status) status.textContent = 'ไม่ได้รับสิทธิ์เข้าถึง GPS';
+          let reason = 'กรุณาอนุญาตสิทธิ์เข้าถึงตำแหน่ง (Location) ให้กับเว็บนี้ แล้วกดลองอีกครั้ง';
+          if (err && err.code === 1) {
+            reason = '<b>สิทธิ์ตำแหน่งถูกปฏิเสธ (Denied)</b><br/>• <b>Android (Chrome/Brave):</b> แตะไอคอนรูปกุญแจ/ตั้งค่า ข้างช่อง URL → สิทธิ์ → ตำแหน่ง → <b>อนุญาต</b><br/>• <b>iPhone (Safari):</b> ไปที่ การตั้งค่า iOS → ความเป็นส่วนตัว → บริการหาตำแหน่งที่ตั้ง → เว็บไซต์ Safari → <b>ในขณะที่ใช้งานแอป</b>';
+          } else if (err && err.code === 2) {
+            reason = '<b>ไม่สามารถระบุตำแหน่งได้</b> กรุณาเปิด GPS/Location ของตัวเครื่อง และตรวจสอบว่าเชื่อมต่ออินเทอร์เน็ตแล้ว';
+          } else if (err && err.code === 3) {
+            reason = '<b>ค้นหาสัญญาณ GPS หมดเวลา</b> ลองขยับไปในที่โล่งหรือกดปุ่มดึงพิกัดใหม่อีกครั้ง';
+          }
+          showLocationPermissionHelp(reason);
+          showToast('ไม่สามารถดึงพิกัดได้ กรุณาเปิดสิทธิ์ตำแหน่ง');
+        },
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+      );
+    }
+
+    async function runParkingOcr() {
+      const target = tempParkingPhoto || tempParkingPhotoRawFile;
+      if (!target) {
+        showToast('กรุณาเลือกรูปป้ายที่จอดรถก่อน');
+        return;
+      }
+      if (!window.Tesseract) {
+        showToast('ระบบ OCR ยังโหลดไม่เสร็จ กรุณาลองอีกครั้ง');
+        return;
+      }
+      const status = document.getElementById('parkingOcrStatus');
+      const btn = document.getElementById('btnRunParkingOcr');
+      if (btn) btn.disabled = true;
+      if (status) status.textContent = 'กำลังอ่านป้าย (OCR)...';
+      try {
+        const result = await Tesseract.recognize(target, 'jpn+eng', {
+          logger: (m) => {
+            if (m.status === 'recognizing text' && status) {
+              status.textContent = `กำลังอ่านป้าย ${Math.round((m.progress || 0) * 100)}%`;
+            }
+          }
+        });
+        const text = (result.data && result.data.text ? result.data.text : '').replace(/\s+/g, ' ').trim();
+        if (!text) {
+          if (status) status.textContent = 'ไม่พบข้อความชัดเจนบนป้าย';
+          showToast('อ่านข้อความไม่พบ ลองถ่ายใกล้ขึ้นหรือกรอกเอง');
+          return;
+        }
+        // Extract time ranges (e.g. 08:00-22:00 / 8:00～20:00)
+        const timeMatches = text.match(/\b\d{1,2}[:：]\d{2}\s*[~〜\-–—]\s*\d{1,2}[:：]\d{2}\b/g);
+        if (timeMatches && timeMatches.length) {
+          document.getElementById('expParkingHours').value = timeMatches.slice(0, 2).join(', ');
+        }
+        // Extract Yen rates (e.g. 300円 / ¥300 / 1,000円)
+        const yenMatches = text.match(/[¥￥]?\s*\d{1,3}(?:,\d{3})*\s*(?:円|¥|￥|yen)/gi);
+        if (yenMatches && yenMatches.length) {
+          document.getElementById('expParkingRate').value = yenMatches.slice(0, 3).join(' / ');
+        }
+        // Extract parking title keyword (Parking lot / 駐車場 / コインパーキング / P)
+        const parkingNameMatch = text.match(/(?:[A-Za-z0-9\-぀-ヿ一-鿿 ]{0,24}(?:Parking\s*Lot|Parking|コインパーキング|駐車場|パーキング)[A-Za-z0-9\-぀-ヿ一-鿿 ]{0,16})/i);
+        const titleEl = document.getElementById('expTitle');
+        if (parkingNameMatch && titleEl && !titleEl.value.trim()) {
+          titleEl.value = parkingNameMatch[0].trim();
+        } else if (/(?:^|\s)P(?:\s|$)/.test(text) && titleEl && !titleEl.value.trim()) {
+          titleEl.value = 'P (Parking lot / 駐車場)';
+        }
+        // Append raw snippet to note if empty
+        const noteEl = document.getElementById('expNote');
+        if (noteEl && !noteEl.value.trim()) {
+          noteEl.value = text.slice(0, 80);
+        }
+        if (status) status.textContent = 'อ่านป้ายเสร็จแล้ว ตรวจสอบค่าด้านล่าง';
+        showToast('อ่านข้อมูลป้ายเสร็จแล้ว กรุณาตรวจสอบก่อนบันทึก');
+      } catch (err) {
+        if (status) status.textContent = 'อ่านป้ายไม่สำเร็จ';
+        showToast('เกิดข้อผิดพลาดในการอ่านป้าย');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    const ETC_PENDING_KEY = 'kyushu_etc_pending_gate_v1';
+    let tempEtcPhoto = '';
+    let tempEtcPhotoRawFile = null;
+    let suggestedEtcAmount = null;
+    let suggestedEtcInKep = null;
+
+    function loadEtcPendingGate() {
+      try {
+        return JSON.parse(localStorage.getItem(ETC_PENDING_KEY) || 'null');
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveEtcPendingGate(obj) {
+      try {
+        if (obj) localStorage.setItem(ETC_PENDING_KEY, JSON.stringify(obj));
+        else localStorage.removeItem(ETC_PENDING_KEY);
+      } catch (e) {}
+      renderEtcPendingUI();
+    }
+
+    function renderEtcPendingUI() {
+      const pending = loadEtcPendingGate();
+      const badge = document.getElementById('etcPendingBadge');
+      const btnOut = document.getElementById('btnEtcCheckout');
+      const infoBox = document.getElementById('etcPendingInfo');
+      const infoText = document.getElementById('etcPendingText');
+      if (!badge || !btnOut || !infoBox || !infoText) return;
+
+      if (pending && pending.from) {
+        badge.textContent = 'กำลังวิ่งบนทางด่วน';
+        badge.className = 'text-[9px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded';
+        btnOut.disabled = false;
+        infoBox.classList.remove('hidden');
+        infoText.textContent = `ด่านเข้า: ${pending.from} (${pending.date || ''} ${pending.time || ''})`;
+      } else {
+        badge.textContent = 'พร้อมเข้าด่าน';
+        badge.className = 'text-[9px] font-bold text-ink-secondary';
+        btnOut.disabled = true;
+        infoBox.classList.add('hidden');
+        infoText.textContent = '';
+      }
+    }
+
+    function clearEtcPendingGate() {
+      saveEtcPendingGate(null);
+      showToast('ล้างสถานะด่านเข้าที่ค้างไว้แล้ว');
+    }
+
+    function checkInEtcGate() {
+      const fromVal = (document.getElementById('expFrom').value || document.getElementById('expTitle').value || '').trim();
+      const dateVal = document.getElementById('expDate').value || todayLocal();
+      const timeVal = document.getElementById('expTime').value || new Date().toTimeString().slice(0, 5);
+      const latVal = document.getElementById('expLat').value || '';
+      const lngVal = document.getElementById('expLng').value || '';
+      if (!fromVal) {
+        showToast('กรอกหรือสแกน "ด่านเข้า (From IC)" ก่อนกดเข้าด่าน');
+        return;
+      }
+      saveEtcPendingGate({ from: fromVal, date: dateVal, time: timeVal, lat: latVal, lng: lngVal });
+      showToast(`บันทึก "เข้าด่าน: ${fromVal}" ไว้แล้ว เมื่อถึงด่านออกกด Check-out ได้เลย`);
+    }
+
+    function checkOutEtcGate() {
+      const pending = loadEtcPendingGate();
+      if (!pending || !pending.from) {
+        showToast('ยังไม่มีข้อมูลด่านเข้าที่บันทึกไว้');
+        return;
+      }
+      document.getElementById('expFrom').value = pending.from;
+      if (pending.date) document.getElementById('expDate').value = pending.date;
+      if (!document.getElementById('expTime').value) {
+        document.getElementById('expTime').value = new Date().toTimeString().slice(0, 5);
+      }
+      if (!document.getElementById('expTo').value.trim()) {
+        const curTitle = document.getElementById('expTitle').value.trim();
+        if (curTitle && curTitle !== pending.from) {
+          document.getElementById('expTo').value = curTitle;
+        }
+      }
+      lookupEtcPairFare();
+      showToast(`จับคู่ "${pending.from}" → ด่านออกเรียบร้อย`);
+    }
+
+    function updateEtcPhotoPreview() {
+      const box = document.getElementById('etcPhotoPreview');
+      const btnRemove = document.getElementById('btnRemoveEtcPhoto');
+      const btnFrom = document.getElementById('btnEtcOcrFrom');
+      const btnTo = document.getElementById('btnEtcOcrTo');
+      const status = document.getElementById('etcOcrStatus');
+      if (!box) return;
+      if (tempEtcPhoto) {
+        box.innerHTML = `<img src="${tempEtcPhoto}" alt="ETC Gate" class="w-full h-full object-cover" />`;
+        if (btnRemove) btnRemove.classList.remove('hidden');
+        if (btnFrom) btnFrom.disabled = false;
+        if (btnTo) btnTo.disabled = false;
+      } else {
+        box.innerHTML = 'ยังไม่มีรูปด่าน';
+        if (btnRemove) btnRemove.classList.add('hidden');
+        if (btnFrom) btnFrom.disabled = true;
+        if (btnTo) btnTo.disabled = true;
+        if (status) status.textContent = '';
+      }
+    }
+
+    function removeEtcPhoto() {
+      tempEtcPhoto = '';
+      tempEtcPhotoRawFile = null;
+      const inp = document.getElementById('etcPhotoInput');
+      if (inp) inp.value = '';
+      const rawBox = document.getElementById('etcOcrRawPreview');
+      if (rawBox) { rawBox.textContent = ''; rawBox.classList.add('hidden'); }
+      updateEtcPhotoPreview();
+    }
+
+    async function handleEtcPhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      tempEtcPhotoRawFile = file;
+      const status = document.getElementById('etcOcrStatus');
+      if (status) status.textContent = 'กำลังอ่านรูปและ EXIF...';
+
+      try {
+        if (window.exifr) {
+          const exifData = await exifr.parse(file, { tiff: true, exif: true, gps: true });
+          if (exifData) {
+            if (exifData.DateTimeOriginal instanceof Date && !isNaN(exifData.DateTimeOriginal)) {
+              const dt = exifData.DateTimeOriginal;
+              const pad = n => String(n).padStart(2, '0');
+              document.getElementById('expDate').value = `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}`;
+              document.getElementById('expTime').value = `${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+            }
+            if (typeof exifData.latitude === 'number' && typeof exifData.longitude === 'number') {
+              document.getElementById('expLat').value = exifData.latitude.toFixed(6);
+              document.getElementById('expLng').value = exifData.longitude.toFixed(6);
+            }
+          }
+        }
+      } catch (e) {}
+
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 1100;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          tempEtcPhoto = canvas.toDataURL('image/jpeg', 0.85);
+          updateEtcPhotoPreview();
+          if (status) status.textContent = 'เตรียมรูปแล้ว กดสแกนด่านเข้าหรือด่านออกได้เลย';
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function parseEtcSignText(rawText) {
+      const clean = rawText.replace(/\s+/g, ' ').trim();
+      let gateName = '';
+      let amount = null;
+      let isUrban = /URBAN|都市高速|入口|ENTRANCE/i.test(clean);
+
+      // Match English IC / Entrance / Exit names (e.g., Kanenokuma ENTRANCE, Dazaifu I.C, Fukuoka IC)
+      const enGate = clean.match(/([A-Za-z][A-Za-z\-]{2,24}(?:\s+(?:ENTRANCE|EXIT|IC|I\.C|JCT|SMART\s*IC))?)/i);
+      if (enGate) {
+        gateName = enGate[1].replace(/\s+/g, ' ').trim();
+      }
+
+      // Match ordinary / ETC fare in Yen (prefer 普通 / ORDINARY price if both 普通 and 大型 appear)
+      const ordMatch = clean.match(/(?:普通|ORDINARY)[^\d]{0,16}(\d{2,3},\d{3}|\d{2,5})\s*(?:円|¥|￥)?/i);
+      if (ordMatch) {
+        amount = parseInt(ordMatch[1].replace(/,/g, ''), 10);
+      } else {
+        const yenMatches = [];
+        const re = /(?:[¥￥]\s*(\d{1,2},\d{3}|\d{2,5})|(\d{2,5})\s*(?:円|¥|￥))/gi;
+        let m;
+        while ((m = re.exec(clean)) !== null) {
+          const v = parseInt((m[1] || m[2]).replace(/,/g, ''), 10);
+          if (!isNaN(v) && v >= 100 && v <= 50000) yenMatches.push(v);
+        }
+        if (yenMatches.length) amount = Math.min(...yenMatches);
+      }
+
+      return { gateName, amount, isUrban, clean };
+    }
+
+    async function runEtcSignOcr(role) {
+      const target = tempEtcPhoto || tempEtcPhotoRawFile;
+      if (!target) {
+        showToast('กรุณาถ่ายรูปหรือเลือกรูปป้ายด่าน ETC ก่อน');
+        return;
+      }
+      if (!window.Tesseract) {
+        showToast('ระบบ OCR ยังโหลดไม่เสร็จ กรุณาลองอีกครั้ง');
+        return;
+      }
+      const status = document.getElementById('etcOcrStatus');
+      const rawBox = document.getElementById('etcOcrRawPreview');
+      if (status) status.textContent = 'กำลังสแกนป้ายด่าน...';
+
+      try {
+        const result = await Tesseract.recognize(target, 'jpn+eng', {
+          logger: (m) => {
+            if (m.status === 'recognizing text' && status) {
+              status.textContent = `สแกนป้าย ${Math.round((m.progress || 0) * 100)}%`;
+            }
+          }
+        });
+        const rawText = (result.data && result.data.text ? result.data.text : '').trim();
+        const parsed = parseEtcSignText(rawText);
+        if (rawBox && parsed.clean) {
+          rawBox.textContent = 'ข้อความจากป้าย: ' + parsed.clean.slice(0, 220);
+          rawBox.classList.remove('hidden');
+        }
+
+        if (parsed.gateName) {
+          if (role === 'from') {
+            document.getElementById('expFrom').value = parsed.gateName;
+            saveEtcPendingGate({
+              from: parsed.gateName,
+              date: document.getElementById('expDate').value,
+              time: document.getElementById('expTime').value,
+              lat: document.getElementById('expLat').value,
+              lng: document.getElementById('expLng').value
+            });
+          } else {
+            document.getElementById('expTo').value = parsed.gateName;
+            const pending = loadEtcPendingGate();
+            if (pending && pending.from && !document.getElementById('expFrom').value.trim()) {
+              document.getElementById('expFrom').value = pending.from;
+            }
+          }
+        }
+
+        if (parsed.amount && (!document.getElementById('expAmount').value || Number(document.getElementById('expAmount').value) === 0 || role === 'to')) {
+          document.getElementById('expAmount').value = parsed.amount;
+        }
+        if (parsed.isUrban) {
+          document.getElementById('expInKep').checked = false;
+        }
+
+        lookupEtcPairFare();
+        if (status) status.textContent = 'สแกนป้ายเสร็จแล้ว ตรวจสอบข้อมูลก่อนบันทึก';
+        showToast(role === 'from' ? 'เติมข้อมูลด่านเข้าเรียบร้อย' : 'เติมข้อมูลด่านออกและยอดเงินเรียบร้อย');
+      } catch (err) {
+        if (status) status.textContent = 'สแกนป้ายไม่สำเร็จ';
+        showToast('เกิดข้อผิดพลาดในการสแกนป้าย');
+      }
+    }
+
+    function lookupEtcPairFare() {
+      const fromVal = (document.getElementById('expFrom').value || '').trim().toLowerCase();
+      const toVal = (document.getElementById('expTo').value || '').trim().toLowerCase();
+      const box = document.getElementById('etcPairSuggestion');
+      const txt = document.getElementById('etcPairSuggestionText');
+      suggestedEtcAmount = null;
+      suggestedEtcInKep = null;
+      if (!box || !txt) return;
+
+      if (!fromVal || !toVal) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      const match = state.expenses.find(item =>
+        item.category === 'etc' &&
+        (item.from || '').trim().toLowerCase() === fromVal &&
+        (item.to || '').trim().toLowerCase() === toVal &&
+        Number(item.amount || 0) > 0
+      );
+
+      if (match) {
+        suggestedEtcAmount = Number(match.amount);
+        suggestedEtcInKep = match.inKep !== false;
+        txt.textContent = `เคยบันทึกคู่ด่านนี้: ¥${fmt(suggestedEtcAmount)} (${suggestedEtcInKep ? 'ใน KEP' : 'นอก KEP'})`;
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function applySuggestedEtcFare() {
+      if (suggestedEtcAmount == null) return;
+      document.getElementById('expAmount').value = suggestedEtcAmount;
+      if (suggestedEtcInKep != null) {
+        document.getElementById('expInKep').checked = suggestedEtcInKep;
+      }
+      showToast(`เติมยอด ¥${fmt(suggestedEtcAmount)} จากประวัติคู่ด่านแล้ว`);
+    }
+
+    function openEtcFareLookup() {
+      const fromVal = (document.getElementById('expFrom').value || '').trim();
+      const toVal = (document.getElementById('expTo').value || '').trim();
+      const q = encodeURIComponent(`NEXCO toll ${fromVal} to ${toVal} yen`);
+      window.open(`https://www.google.com/search?q=${q}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function closeExpenseModal() {
+      const modal = document.getElementById('expenseModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveExpense(e) {
+      e.preventDefault();
+      const id = document.getElementById('editId').value;
+      const obj = {
+        id: id || 'exp_' + Date.now(),
+        category: document.getElementById('expCategory').value,
+        date: document.getElementById('expDate').value,
+        time: document.getElementById('expTime').value || '',
+        fuelPhoto: tempFuelPhoto || '',
+        amount: Number(document.getElementById('expAmount').value || 0),
+        title: document.getElementById('expTitle').value.trim(),
+        from: document.getElementById('expFrom').value.trim(),
+        to: document.getElementById('expTo').value.trim(),
+        inKep: document.getElementById('expInKep').checked,
+        liters: document.getElementById('expLiters').value ? Number(document.getElementById('expLiters').value) : null,
+        pricePerLiter: document.getElementById('expPricePerLiter').value ? Number(document.getElementById('expPricePerLiter').value) : null,
+        parkingType: document.getElementById('expParkingType').value,
+        parkingRate: document.getElementById('expParkingRate').value.trim(),
+        parkingHours: document.getElementById('expParkingHours').value.trim(),
+        parkingPhoto: tempParkingPhoto || '',
+        etcPhoto: document.getElementById('expCategory').value === 'etc' ? tempEtcPhoto : '',
+        note: document.getElementById('expNote').value.trim(),
+        lat: document.getElementById('expLat').value ? Number(document.getElementById('expLat').value) : null,
+        lng: document.getElementById('expLng').value ? Number(document.getElementById('expLng').value) : null
+      };
+
+      const previous = state.expenses.slice();
+      if (id) {
+        const idx = state.expenses.findIndex(x => x.id === id);
+        if (idx !== -1) state.expenses[idx] = obj;
+      } else {
+        state.expenses.push(obj);
+      }
+      if (!persistState()) {
+        state.expenses = previous;
+        return;
+      }
+      if (obj.category === 'etc' && obj.from && obj.to) {
+        const pending = loadEtcPendingGate();
+        if (pending && pending.from.toLowerCase() === obj.from.toLowerCase()) {
+          saveEtcPendingGate(null);
+        }
+      }
+      closeExpenseModal();
+      renderAll();
+      showToast(id ? 'อัปเดตรายการแล้ว' : 'เพิ่มรายการใหม่แล้ว');
+    }
+
+    function deleteExpense(id) {
+      if (!confirm('ลบรายการนี้ใช่ไหม? กู้คืนไม่ได้')) return;
+      state.expenses = state.expenses.filter(x => x.id !== id);
+      persistState();
+      renderAll();
+      showToast('ลบรายการเรียบร้อย');
+    }
+
+    // ==================== SETTINGS MODAL ====================
+    function openSettingsModal() {
+      const s = state.settings;
+      document.getElementById('setDriveFolderUrl').value = s.driveFolderUrl || DEFAULT_DRIVE_FOLDER_URL;
+      document.getElementById('setTripTitle').value = s.title;
+      document.getElementById('setCarModel').value = s.car;
+      document.getElementById('setPlateTop').value = s.plateTop;
+      document.getElementById('setPlateKana').value = s.plateKana;
+      document.getElementById('setPlateNumber').value = s.plateNumber;
+      document.getElementById('setOdoStart').value = s.odoStart || '';
+      document.getElementById('setOdoEnd').value = s.odoEnd || '';
+      document.getElementById('setTripDistance').value = s.distance;
+      document.getElementById('setExchangeRate').value = s.rate;
+      document.getElementById('setEtcCardFee').value = s.etcCardFee ?? 330;
+      document.getElementById('setKepPrice').value = s.kepPrice ?? 9500;
+      tempCarPhoto = s.carPhoto || '';
+      tempPlatePhoto = s.platePhoto || '';
+      tempPlatePhotoRawFile = null;
+      const pRaw = document.getElementById('plateOcrRawPreview');
+      if (pRaw) { pRaw.textContent = ''; pRaw.classList.add('hidden'); }
+      updateSettingsPhotoPreview();
+      updatePlatePhotoPreview();
+      autoCalcDistance();
+      const modal = document.getElementById('settingsModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settingsModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateSettingsPhotoPreview() {
+      const box = document.getElementById('settingsPhotoPreview');
+      if (tempCarPhoto) {
+        box.innerHTML = `<img src="${tempCarPhoto}" alt="Car" class="w-full h-full object-cover" />`;
+      } else {
+        box.innerHTML = getAlphardSvg();
+      }
+    }
+
+    function handleCarPhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 640;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          tempCarPhoto = canvas.toDataURL('image/jpeg', 0.8);
+          updateSettingsPhotoPreview();
+          showToast('ย่อรูปและเตรียมบันทึกแล้ว');
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetCarPhoto() {
+      tempCarPhoto = '';
+      updateSettingsPhotoPreview();
+    }
+
+    function autoCalcDistance() {
+      const start = document.getElementById('setOdoStart').value;
+      const end = document.getElementById('setOdoEnd').value;
+      const dist = document.getElementById('setTripDistance');
+      const hint = document.getElementById('distanceHint');
+      hint.textContent = '';
+      if (start === '' || end === '') return;
+      const diff = Number(end) - Number(start);
+      dist.value = diff >= 0 ? Math.round(diff * 10) / 10 : '';
+      hint.textContent = diff >= 0
+        ? `ระยะทาง = ${end} − ${start} = ${dist.value} กม.`
+        : 'เลขไมล์คืนรถต้องไม่น้อยกว่าเลขไมล์รับรถ';
+    }
+
+    function saveSettings(e) {
+      e.preventDefault();
+      const odoA = document.getElementById('setOdoStart').value;
+      const odoB = document.getElementById('setOdoEnd').value;
+      if (odoA !== '' && odoB !== '' && Number(odoB) < Number(odoA)) {
+        showToast('เลขไมล์คืนรถน้อยกว่าเลขไมล์รับรถ กรุณาตรวจสอบ');
+        return;
+      }
+      state.settings = Object.assign({}, state.settings, {
+        driveFolderUrl: document.getElementById('setDriveFolderUrl').value.trim() || DEFAULT_DRIVE_FOLDER_URL,
+        title: document.getElementById('setTripTitle').value.trim() || 'ขับรถเที่ยวคิวชู',
+        car: document.getElementById('setCarModel').value.trim() || 'Toyota Alphard 2025',
+        plateTop: document.getElementById('setPlateTop').value.trim() || '福岡 330',
+        plateKana: document.getElementById('setPlateKana').value.trim() || 'わ',
+        plateNumber: document.getElementById('setPlateNumber').value.trim() || '88-25',
+        carPhoto: tempCarPhoto,
+        platePhoto: tempPlatePhoto,
+        odoStart: Number(document.getElementById('setOdoStart').value || 0),
+        odoEnd: Number(document.getElementById('setOdoEnd').value || 0),
+        distance: Number(document.getElementById('setTripDistance').value || 0),
+        rate: Number(document.getElementById('setExchangeRate').value || 0.21),
+        etcCardFee: Number(document.getElementById('setEtcCardFee').value || 0),
+        kepPrice: Number(document.getElementById('setKepPrice').value || 9500)
+      });
+      persistState();
+      closeSettingsModal();
+      renderAll();
+      showToast('บันทึกการตั้งค่าแล้ว');
+    }
+
+    
+    // ==================== FUEL RECEIPT / SLIP OCR ====================
+    function updateFuelPhotoPreview() {
+      const box = document.getElementById('fuelPhotoPreview');
+      const btnRemove = document.getElementById('btnRemoveFuelPhoto');
+      const btnOcr = document.getElementById('btnRunFuelOcr');
+      const status = document.getElementById('fuelOcrStatus');
+      if (!box) return;
+      if (tempFuelPhoto) {
+        box.innerHTML = `<img src="${tempFuelPhoto}" alt="Fuel receipt" class="w-full h-full object-cover" />`;
+        if (btnRemove) btnRemove.classList.remove('hidden');
+        if (btnOcr) btnOcr.disabled = false;
+      } else {
+        box.innerHTML = 'ยังไม่มีรูปบิล';
+        if (btnRemove) btnRemove.classList.add('hidden');
+        if (btnOcr) btnOcr.disabled = true;
+        if (status) status.textContent = '';
+      }
+    }
+
+    function removeFuelPhoto() {
+      tempFuelPhoto = '';
+      tempFuelPhotoRawFile = null;
+      const inp = document.getElementById('fuelPhotoInput');
+      if (inp) inp.value = '';
+      const rawBox = document.getElementById('fuelOcrRawPreview');
+      if (rawBox) { rawBox.textContent = ''; rawBox.classList.add('hidden'); }
+      updateFuelPhotoPreview();
+    }
+
+    function handleFuelPhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      tempFuelPhotoRawFile = file;
+      const status = document.getElementById('fuelOcrStatus');
+      if (status) status.textContent = 'เตรียมรูปบิลแล้ว กดสแกน OCR ได้เลย';
+
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 1100;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          tempFuelPhoto = canvas.toDataURL('image/jpeg', 0.85);
+          updateFuelPhotoPreview();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function runFuelReceiptOcr() {
+      const target = tempFuelPhoto || tempFuelPhotoRawFile;
+      if (!target) {
+        showToast('กรุณาถ่ายรูปหรือเลือกรูปบิล/สลิปก่อน');
+        return;
+      }
+      if (!window.Tesseract) {
+        showToast('ระบบสแกน OCR ยังโหลดไม่เสร็จ กรุณาลองอีกครั้ง');
+        return;
+      }
+      const status = document.getElementById('fuelOcrStatus');
+      const btn = document.getElementById('btnRunFuelOcr');
+      const rawBox = document.getElementById('fuelOcrRawPreview');
+      if (btn) btn.disabled = true;
+      if (status) status.textContent = 'กำลังสแกนบิล...';
+
+      try {
+        const result = await Tesseract.recognize(target, 'jpn+eng', {
+          logger: (m) => {
+            if (m.status === 'recognizing text' && status) {
+              status.textContent = `กำลังสแกน ${Math.round((m.progress || 0) * 100)}%`;
+            }
+          }
+        });
+        const rawText = (result.data && result.data.text ? result.data.text : '').trim();
+        const cleanText = rawText.replace(/\s+/g, ' ').trim();
+        if (!cleanText) {
+          if (status) status.textContent = 'ไม่พบตัวอักษรชัดเจนบนบิล';
+          showToast('สแกนไม่พบข้อความ ลองถ่ายให้ชัดขึ้น');
+          return;
+        }
+        if (rawBox) {
+          rawBox.textContent = 'ข้อความที่สแกนได้: ' + cleanText.slice(0, 260);
+          rawBox.classList.remove('hidden');
+        }
+
+        // 1. Time (HH:MM)
+        const timeMatch = cleanText.match(/\b([01]?\d|2[0-3])[:：]([0-5]\d)\b/);
+        if (timeMatch) {
+          const hh = timeMatch[1].padStart(2, '0');
+          const mm = timeMatch[2];
+          document.getElementById('expTime').value = `${hh}:${mm}`;
+        }
+
+        // 2. Date (YYYY-MM-DD or YYYY/MM/DD)
+        const dateMatch = cleanText.match(/\b(20\d{2})[\/\-年](\d{1,2})[\/\-月](\d{1,2})\b/);
+        if (dateMatch) {
+          const y = dateMatch[1];
+          const m = dateMatch[2].padStart(2, '0');
+          const d = dateMatch[3].padStart(2, '0');
+          document.getElementById('expDate').value = `${y}-${m}-${d}`;
+        }
+
+        // 3. Liters (e.g. 28.50L / 28.5 L / 28.50リットル)
+        const literMatch = cleanText.match(/(\d{1,3}(?:\.\d{1,2})?)\s*(?:L|l|リットル|ℓ)(?![A-Za-z])/);
+        if (literMatch) {
+          const litVal = parseFloat(literMatch[1]);
+          if (!isNaN(litVal) && litVal > 0 && litVal < 300) {
+            document.getElementById('expLiters').value = litVal.toFixed(2).replace(/\.?0+$/, '');
+          }
+        }
+
+        // 4. Amount in Yen (e.g. ¥5,220 / 5,220円 / 合計 5,220)
+        const yenCandidates = [];
+        const yenRegex = /[¥￥]?\s*(\d{1,2},\d{3}|\d{3,6})\s*(?:円|¥|￥)?/g;
+        let mYen;
+        while ((mYen = yenRegex.exec(cleanText)) !== null) {
+          const num = parseInt(mYen[1].replace(/,/g, ''), 10);
+          if (!isNaN(num) && num >= 200 && num <= 100000) {
+            yenCandidates.push(num);
+          }
+        }
+        if (yenCandidates.length) {
+          const bestAmt = Math.max(...yenCandidates);
+          document.getElementById('expAmount').value = bestAmt;
+          onFuelCalcInput('amount');
+        }
+
+        // 5. Station brand / title if empty
+        const brandMatch = cleanText.match(/(\b(?:ENEOS|Idemitsu|Cosmo|Shell|Apollo|KYGNUS|JA|SOLATO)\b|出光|コスモ|シェル|アポロ)/i);
+        const titleEl = document.getElementById('expTitle');
+        if (brandMatch && titleEl && !titleEl.value.trim()) {
+          titleEl.value = brandMatch[1];
+        }
+
+        if (status) status.textContent = 'สแกนเสร็จแล้ว กรุณาตรวจสอบตัวเลข';
+        showToast('สแกนข้อมูลจากบิล/สลิปแล้ว ตรวจสอบก่อนบันทึก');
+      } catch (err) {
+        if (status) status.textContent = 'สแกนบิลไม่สำเร็จ';
+        showToast('เกิดข้อผิดพลาดในการสแกนบิล');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+
+    // ==================== PLATE PHOTO UPLOAD & OCR ====================
+    function updatePlatePhotoPreview() {
+      const box = document.getElementById('platePhotoPreview');
+      const btnRemove = document.getElementById('btnRemovePlatePhoto');
+      const btnOcr = document.getElementById('btnRunPlateOcr');
+      const status = document.getElementById('plateOcrStatus');
+      if (!box) return;
+      if (tempPlatePhoto) {
+        box.innerHTML = `<img src="${tempPlatePhoto}" alt="License Plate" class="w-full h-full object-cover" />`;
+        if (btnRemove) btnRemove.classList.remove('hidden');
+        if (btnOcr) btnOcr.disabled = false;
+      } else {
+        box.innerHTML = 'ยังไม่มีรูปป้าย';
+        if (btnRemove) btnRemove.classList.add('hidden');
+        if (btnOcr) btnOcr.disabled = true;
+        if (status) status.textContent = '';
+      }
+    }
+
+    function removePlatePhoto() {
+      tempPlatePhoto = '';
+      tempPlatePhotoRawFile = null;
+      const inp = document.getElementById('platePhotoInput');
+      if (inp) inp.value = '';
+      const rawBox = document.getElementById('plateOcrRawPreview');
+      if (rawBox) { rawBox.textContent = ''; rawBox.classList.add('hidden'); }
+      updatePlatePhotoPreview();
+    }
+
+    function handlePlatePhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      tempPlatePhotoRawFile = file;
+      const status = document.getElementById('plateOcrStatus');
+      if (status) status.textContent = 'เตรียมรูปป้ายแล้ว กดสแกน OCR ได้';
+
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const maxW = 1000;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          tempPlatePhoto = canvas.toDataURL('image/jpeg', 0.85);
+          updatePlatePhotoPreview();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function parsePlateTextToFields(rawText) {
+      const lines = rawText.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const flat = rawText.replace(/\s+/g, ' ').trim();
+
+      let topVal = '';
+      let kanaVal = '';
+      let numVal = '';
+
+      // 1. Extract 4-digit plate number (e.g. 88-25, 8825, 12-34)
+      const numDashMatch = flat.match(/\b(\d{1,4})\s*[-ー−–—]\s*(\d{1,4})\b/);
+      if (numDashMatch) {
+        numVal = `${numDashMatch[1]}-${numDashMatch[2]}`;
+      } else {
+        const fourDigitsMatch = flat.match(/\b(\d{4})\b/);
+        if (fourDigitsMatch) {
+          const d4 = fourDigitsMatch[1];
+          numVal = `${d4.slice(0, 2)}-${d4.slice(2)}`;
+        }
+      }
+
+      // 2. Extract Japanese rental/plate kana (common hiragana on JP plates: わ, れ, ろ, etc.)
+      const kanaMatch = flat.match(/[わられろぬるをにほへとかよたそつねなむめもやゆらりるれろあいうえお]/);
+      if (kanaMatch) {
+        kanaVal = kanaMatch[0];
+      }
+
+      // 3. Extract city + class code (e.g. 福岡 330 / 福岡330 / 熊本 500)
+      const cityMatch = flat.match(/([\u4E00-\u9FFF]{1,6})\s*(\d{2,3})/);
+      if (cityMatch) {
+        topVal = `${cityMatch[1]} ${cityMatch[2]}`;
+      } else {
+        const classOnly = flat.match(/\b(\d{3})\b/);
+        if (classOnly) topVal = classOnly[1];
+      }
+
+      if (!topVal && lines.length > 0) {
+        const candidateTop = lines[0].replace(/[わられろ]/g, '').trim();
+        if (candidateTop && candidateTop !== numVal) topVal = candidateTop;
+      }
+
+      return { topVal, kanaVal, numVal };
+    }
+
+    async function runPlateOcr() {
+      const target = tempPlatePhoto || tempPlatePhotoRawFile;
+      if (!target) {
+        showToast('กรุณาอัปโหลดรูปทะเบียนรถก่อน');
+        return;
+      }
+      if (!window.Tesseract) {
+        showToast('ระบบ OCR ยังโหลดไม่เสร็จ กรุณาลองอีกครั้ง');
+        return;
+      }
+      const status = document.getElementById('plateOcrStatus');
+      const btn = document.getElementById('btnRunPlateOcr');
+      const rawBox = document.getElementById('plateOcrRawPreview');
+      if (btn) btn.disabled = true;
+      if (status) status.textContent = 'กำลังสแกนป้ายทะเบียน...';
+
+      try {
+        const result = await Tesseract.recognize(target, 'jpn+eng', {
+          logger: (m) => {
+            if (m.status === 'recognizing text' && status) {
+              status.textContent = `กำลังสแกน ${Math.round((m.progress || 0) * 100)}%`;
+            }
+          }
+        });
+        const rawText = (result.data && result.data.text ? result.data.text : '').trim();
+        const cleanText = rawText.replace(/\s+/g, ' ').trim();
+        if (!cleanText) {
+          if (status) status.textContent = 'ไม่พบตัวอักษรบนป้ายทะเบียน';
+          showToast('อ่านป้ายไม่พบ ลองถ่ายให้ชัดหรือตรงขึ้น');
+          return;
+        }
+        if (rawBox) {
+          rawBox.textContent = 'ข้อความที่สแกนได้: ' + cleanText.slice(0, 140);
+          rawBox.classList.remove('hidden');
+        }
+
+        const { topVal, kanaVal, numVal } = parsePlateTextToFields(rawText);
+        if (topVal) document.getElementById('setPlateTop').value = topVal;
+        if (kanaVal) document.getElementById('setPlateKana').value = kanaVal;
+        if (numVal) document.getElementById('setPlateNumber').value = numVal;
+
+        if (status) status.textContent = 'เติมข้อมูลทะเบียนแล้ว ตรวจสอบก่อนบันทึก';
+        showToast('สแกน OCR เติมช่องทะเบียนรถเรียบร้อย');
+      } catch (err) {
+        if (status) status.textContent = 'สแกนป้ายทะเบียนไม่สำเร็จ';
+        showToast('เกิดข้อผิดพลาดในการสแกน OCR');
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    // ==================== EXPORT / IMPORT / RESET ====================
+    function exportExcel() {
+      if (!window.XLSX) {
+        showToast('ไลบรารี Excel (SheetJS) ยังโหลดไม่เสร็จ กรุณารอสักครู่หรือเช็กอินเทอร์เน็ต');
+        return;
+      }
+      const s = state.settings;
+      const wb = XLSX.utils.book_new();
+
+      const catOrder = ['fuel', 'etc', 'rental', 'parking', 'transit'];
+      const catSheetNames = {
+        fuel: 'น้ำมัน',
+        etc: 'ทางด่วน_ETC',
+        rental: 'เช่ารถ',
+        parking: 'จอดรถ',
+        transit: 'ขนส่งสาธารณะ'
+      };
+      const byCat = { fuel: [], etc: [], rental: [], parking: [], transit: [] };
+      state.expenses.forEach(item => {
+        if (byCat[item.category]) byCat[item.category].push(item);
+      });
+
+      const etcStats = getEtcSummary(byCat.etc);
+      const rate = Number(s.rate || 0.21);
+
+      // Summary Sheet
+      const summaryRows = [
+        ['สรุปค่าใช้จ่ายทริป', s.title || 'drive_expense_tracker'],
+        ['รถ / ทะเบียน', `${s.car || ''} • ${s.plateTop || ''} ${s.plateKana || ''} ${s.plateNumber || ''}`],
+        ['ระยะทางรวม (กม.)', Number(s.distance || 0)],
+        ['อัตราแลกเปลี่ยน (บาท/เยน)', rate],
+        ['โหมดคำนวณ ETC', etcStats.isKep ? 'เหมาจ่าย KEP' : 'จ่ายตามจริง (รายด่าน)'],
+        [],
+        ['หมวดหมู่', 'จำนวนรายการ', 'ยอดรวม (¥)', 'ยอดรวม (บาท)']
+      ];
+
+      let grandJpy = 0;
+      catOrder.forEach(cat => {
+        const items = byCat[cat];
+        const jpy = cat === 'etc'
+          ? etcStats.grandEtcTotal
+          : items.reduce((a, b) => a + Number(b.amount || 0), 0);
+        grandJpy += jpy;
+        summaryRows.push([CAT_META[cat].label, items.length, jpy, Number((jpy * rate).toFixed(2))]);
+      });
+      summaryRows.push(['รวมทั้งหมด', state.expenses.length, grandJpy, Number((grandJpy * rate).toFixed(2))]);
+
+      const wsSummary = XLSX.utils.aoa_to_sheet(summaryRows);
+      wsSummary['!cols'] = [{ wch: 24 }, { wch: 16 }, { wch: 16 }, { wch: 16 }];
+      XLSX.utils.book_append_sheet(wb, wsSummary, 'สรุปภาพรวม');
+
+      // Per-category sheets
+      catOrder.forEach(cat => {
+        const items = byCat[cat];
+        const rows = [];
+        if (cat === 'etc') {
+          rows.push(['วันที่', 'เวลา', 'ด่านเข้า (From IC)', 'ด่านออก (To IC)', 'สถานะ KEP', 'เยน (¥)', 'บาท', 'หมายเหตุ', 'Lat', 'Lng']);
+          items.forEach(item => {
+            rows.push([
+              item.date || '',
+              item.time || '',
+              item.from || '',
+              item.to || '',
+              item.inKep !== false ? 'ใน KEP' : 'นอก KEP',
+              Number(item.amount || 0),
+              Number(toThb(item.amount).toFixed(2)),
+              item.note || '',
+              item.lat ?? '',
+              item.lng ?? ''
+            ]);
+          });
+          rows.push([]);
+          rows.push(['ค่าเช่าบัตร ETC (¥)', etcStats.cardFee, Number(toThb(etcStats.cardFee).toFixed(2))]);
+          if (etcStats.isKep) {
+            rows.push(['ราคาเหมาจ่าย KEP (¥)', etcStats.kepPrice, Number(toThb(etcStats.kepPrice).toFixed(2))]);
+          }
+          rows.push(['ยอดสุทธิ ETC (¥)', etcStats.grandEtcTotal, Number(toThb(etcStats.grandEtcTotal).toFixed(2))]);
+        } else if (cat === 'fuel') {
+          rows.push(['วันที่', 'เวลา', 'ชื่อปั๊ม / สถานที่', 'จำนวนลิตร (L)', 'ราคา/ลิตร (¥)', 'เยน (¥)', 'บาท', 'หมายเหตุ', 'Lat', 'Lng']);
+          items.forEach(item => {
+            const ppl = item.pricePerLiter || (item.amount > 0 && item.liters > 0 ? Number((item.amount / item.liters).toFixed(1)) : '');
+            rows.push([
+              item.date || '',
+              item.time || '',
+              item.title || '',
+              item.liters ?? '',
+              ppl,
+              Number(item.amount || 0),
+              Number(toThb(item.amount).toFixed(2)),
+              item.note || '',
+              item.lat ?? '',
+              item.lng ?? ''
+            ]);
+          });
+        } else if (cat === 'parking') {
+          rows.push(['วันที่', 'เวลา', 'สถานที่จอดรถ', 'ประเภท', 'อัตราค่าจอด', 'ช่วงเวลา', 'เยน (¥)', 'บาท', 'หมายเหตุ', 'Lat', 'Lng']);
+          items.forEach(item => {
+            rows.push([
+              item.date || '',
+              item.time || '',
+              item.title || '',
+              item.parkingType === 'building' ? 'อาคารจอดรถ' : 'ลานราบ',
+              item.parkingRate || '',
+              item.parkingHours || '',
+              Number(item.amount || 0),
+              Number(toThb(item.amount).toFixed(2)),
+              item.note || '',
+              item.lat ?? '',
+              item.lng ?? ''
+            ]);
+          });
+        } else {
+          rows.push(['วันที่', 'เวลา', 'รายการ / สถานที่', 'เยน (¥)', 'บาท', 'หมายเหตุ', 'Lat', 'Lng']);
+          items.forEach(item => {
+            rows.push([
+              item.date || '',
+              item.time || '',
+              item.title || '',
+              Number(item.amount || 0),
+              Number(toThb(item.amount).toFixed(2)),
+              item.note || '',
+              item.lat ?? '',
+              item.lng ?? ''
+            ]);
+          });
+        }
+        const ws = XLSX.utils.aoa_to_sheet(rows);
+        XLSX.utils.book_append_sheet(wb, ws, catSheetNames[cat]);
+      });
+
+      const fileName = `drive-expenses-${todayLocal()}.xlsx`;
+      if (exportDirHandle) {
+        const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+        const blob = new Blob([wbout], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        writeFileToExportDir(fileName, blob).then(ok => {
+          if (ok) showToast(`บันทึก ${fileName} ลงโฟลเดอร์ "${exportDirHandle.name}" แล้ว`);
+        });
+      } else {
+        XLSX.writeFile(wb, fileName);
+        showToast('ส่งออก Excel (.xlsx) แยกชีตตามหมวดหมู่แล้ว');
+      }
+    }
+
+    function exportPDF() {
+      const area = document.getElementById('printReportArea');
+      if (!area) return;
+      const s = state.settings;
+      const catOrder = ['fuel', 'etc', 'rental', 'parking', 'transit'];
+      const byCat = { fuel: [], etc: [], rental: [], parking: [], transit: [] };
+      state.expenses.forEach(item => {
+        if (byCat[item.category]) byCat[item.category].push(item);
+      });
+      const etcStats = getEtcSummary(byCat.etc);
+      let grandJpy = 0;
+
+      const summaryRowsHtml = catOrder.map(cat => {
+        const items = byCat[cat];
+        const jpy = cat === 'etc'
+          ? etcStats.grandEtcTotal
+          : items.reduce((a, b) => a + Number(b.amount || 0), 0);
+        grandJpy += jpy;
+        return `
+          <tr style="border-bottom:1px solid #E2E8F0;">
+            <td style="padding:6px 8px;font-weight:600;">${CAT_META[cat].label}</td>
+            <td style="padding:6px 8px;text-align:center;">${items.length}</td>
+            <td style="padding:6px 8px;text-align:right;">¥${fmt(jpy)}</td>
+            <td style="padding:6px 8px;text-align:right;">${fmt(toThb(jpy))} บ.</td>
+          </tr>`;
+      }).join('');
+
+      const sectionsHtml = catOrder.map(cat => {
+        const items = byCat[cat];
+        if (!items.length) return '';
+        const rows = items.map(item => {
+          const title = cat === 'etc'
+            ? `${item.from || '-'} → ${item.to || '-'}${item.inKep === false ? ' (นอก KEP)' : ''}`
+            : (item.title || '-');
+          return `
+            <tr style="border-bottom:1px solid #E2E8F0;">
+              <td style="padding:5px 6px;white-space:nowrap;">${fmtThaiDate(item.date)}${item.time ? ' ' + item.time : ''}</td>
+              <td style="padding:5px 6px;">${title}</td>
+              <td style="padding:5px 6px;color:#52626D;">${item.note || '-'}</td>
+              <td style="padding:5px 6px;text-align:right;white-space:nowrap;font-weight:600;">¥${fmt(item.amount)}</td>
+              <td style="padding:5px 6px;text-align:right;white-space:nowrap;">${fmt(toThb(item.amount))} บ.</td>
+            </tr>`;
+        }).join('');
+        return `
+          <div style="margin-top:20px;">
+            <h3 style="font-size:14px;font-weight:700;color:#0F222D;border-bottom:2px solid #0F222D;padding-bottom:4px;margin-bottom:6px;">
+              หมวด${CAT_META[cat].label} (${items.length} รายการ)
+            </h3>
+            <table style="width:100%;border-collapse:collapse;font-size:11px;">
+              <thead>
+                <tr style="background:#F4F2EE;text-align:left;">
+                  <th style="padding:6px;">วันที่/เวลา</th>
+                  <th style="padding:6px;">รายการ / เส้นทาง</th>
+                  <th style="padding:6px;">หมายเหตุ</th>
+                  <th style="padding:6px;text-align:right;">เยน (¥)</th>
+                  <th style="padding:6px;text-align:right;">บาท</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>`;
+      }).join('');
+
+      area.innerHTML = `
+        <div style="max-width:780px;margin:0 auto;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0F222D;padding-bottom:10px;margin-bottom:16px;">
+            <div>
+              <h1 style="font-size:20px;font-weight:700;margin:0;color:#0F222D;">รายงานค่าใช้จ่าย: ${s.title || 'drive_expense_tracker'}</h1>
+              <div style="font-size:12px;color:#52626D;margin-top:4px;">${s.car || ''} • ${s.plateTop || ''} ${s.plateKana || ''} ${s.plateNumber || ''}</div>
+            </div>
+            <div style="text-align:right;font-size:11px;color:#52626D;">
+              <div>ระยะทางรวม: <b>${fmt(s.distance)} กม.</b></div>
+              <div>เรท: <b>${Number(s.rate || 0.21).toFixed(2)} บ./¥</b></div>
+            </div>
+          </div>
+          <h2 style="font-size:14px;font-weight:700;color:#0F222D;margin-bottom:6px;">สรุปยอดแยกตามหมวดหมู่</h2>
+          <table style="width:100%;border-collapse:collapse;font-size:12px;margin-bottom:12px;">
+            <thead>
+              <tr style="background:#0F222D;color:#FFFFFF;text-align:left;">
+                <th style="padding:6px 8px;">หมวดหมู่</th>
+                <th style="padding:6px 8px;text-align:center;">จำนวนรายการ</th>
+                <th style="padding:6px 8px;text-align:right;">ยอดรวม (¥)</th>
+                <th style="padding:6px 8px;text-align:right;">ยอดรวม (บาท)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${summaryRowsHtml}
+              <tr style="background:#F4F2EE;font-weight:700;">
+                <td style="padding:7px 8px;">รวมทั้งหมด</td>
+                <td style="padding:7px 8px;text-align:center;">${state.expenses.length}</td>
+                <td style="padding:7px 8px;text-align:right;">¥${fmt(grandJpy)}</td>
+                <td style="padding:7px 8px;text-align:right;">${fmt(toThb(grandJpy))} บ.</td>
+              </tr>
+            </tbody>
+          </table>
+          ${sectionsHtml}
+        </div>`;
+
+      const pdfFileName = `drive-expenses-${todayLocal()}.pdf`;
+      if (exportDirHandle && window.html2pdf) {
+        showToast('กำลังสร้างและบันทึกไฟล์ PDF ลงโฟลเดอร์...');
+        area.classList.remove('hidden');
+        html2pdf().set({
+          margin: 10,
+          filename: pdfFileName,
+          image: { type: 'jpeg', quality: 0.96 },
+          html2canvas: { scale: 2, useCORS: true },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        }).from(area).outputPdf('blob').then(async (pdfBlob) => {
+          area.classList.add('hidden');
+          const ok = await writeFileToExportDir(pdfFileName, pdfBlob);
+          if (ok) showToast(`บันทึก ${pdfFileName} ลงโฟลเดอร์ "${exportDirHandle.name}" แล้ว`);
+        }).catch(() => {
+          area.classList.add('hidden');
+          window.print();
+        });
+      } else {
+        showToast('กำลังเปิดหน้าต่างบันทึกเป็น PDF...');
+        setTimeout(() => window.print(), 200);
+      }
+    }
+
+    function exportCSV() {
+      const headers = ['วันที่', 'หมวดหมู่', 'รายการ/ต้นทาง', 'ปลายทาง', 'สถานะ KEP', 'ลิตร', 'เยน', 'บาท', 'หมายเหตุ', 'Lat', 'Lng'];
+      const rows = state.expenses.map(item => [
+        item.date || '',
+        item.category,
+        item.category === 'etc' ? (item.from || '') : (item.title || ''),
+        item.to || '',
+        item.category === 'etc' ? (item.inKep !== false ? 'ใน KEP' : 'นอก KEP') : '',
+        item.liters || '',
+        item.amount || 0,
+        toThb(item.amount).toFixed(2),
+        item.note || '',
+        item.lat || '',
+        item.lng || ''
+      ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+      const blob = new Blob(['\uFEFF' + [headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `kyushu-expenses-${todayLocal()}.csv`;
+      a.click();
+      showToast('Export CSV สำเร็จ');
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `kyushu-backup-${todayLocal()}.json`;
+      a.click();
+      showToast('Export JSON สำเร็จ');
+    }
+
+    function triggerImportJSON() {
+      document.getElementById('importJsonInput').click();
+    }
+
+    function handleImportJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (parsed && parsed.expenses) {
+            state = {
+              settings: Object.assign({}, DEFAULT_STATE.settings, parsed.settings || {}),
+              expenses: parsed.expenses
+            };
+            persistState();
+            renderAll();
+            showToast('นำเข้าข้อมูล JSON สำเร็จ');
+          } else {
+            showToast('รูปแบบไฟล์ JSON ไม่ถูกต้อง');
+          }
+        } catch (err) {
+          showToast('อ่านไฟล์ JSON ไม่สำเร็จ');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function clearTripDataClean() {
+      const count = state.expenses.length;
+      const msg = `ยืนยันการล้างข้อมูลเพื่อเริ่มทริปใหม่?\n\n• ลบรายการค่าใช้จ่ายทั้งหมด (${count} รายการ)\n• รีเซ็ตเลขไมล์รับรถ/คืนรถ และระยะทางเป็น 0\n• คงข้อมูลรถ ทะเบียน เรทเงิน และค่าบัตร ETC/KEP ไว้\n\n(แนะนำให้ Export JSON สำรองไว้ก่อน)`;
+      if (!confirm(msg)) return;
+
+      state.expenses = [];
+      state.settings.odoStart = 0;
+      state.settings.odoEnd = 0;
+      state.settings.distance = 0;
+
+      // Also save safely: if Auto-Save JSON is linked, ask before overwriting it
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+
+      if (autoSaveHandle) {
+        const overwriteFile = confirm(`ต้องการบันทึกทับไฟล์ Auto-Save (${autoSaveHandle.name}) ด้วยค่าว่างด้วยหรือไม่?\n\nกด Cancel หากต้องการเก็บไฟล์เดิมไว้เป็นข้อมูลสำรอง`);
+        if (overwriteFile) {
+          writeToAutoSaveFile(false);
+        }
+      }
+
+      closeSettingsModal();
+      renderAll();
+      showToast('ล้างข้อมูลเริ่มทริปใหม่ (ค่าว่าง) แล้ว');
+    }
+
+    function resetDemoData() {
+      const msg = 'ยืนยันการโหลดข้อมูลตัวอย่าง?\n\nรายการค่าใช้จ่ายและค่าตั้งค่าปัจจุบันในเครื่องจะถูกแทนที่ด้วยข้อมูลตัวอย่างทั้งหมด';
+      if (!confirm(msg)) return;
+
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+
+      if (autoSaveHandle) {
+        const overwriteFile = confirm(`ต้องการบันทึกทับไฟล์ Auto-Save (${autoSaveHandle.name}) ด้วยข้อมูลตัวอย่างด้วยหรือไม่?`);
+        if (overwriteFile) {
+          writeToAutoSaveFile(false);
+        }
+      }
+
+      closeSettingsModal();
+      renderAll();
+      showToast('โหลดข้อมูลตัวอย่างเรียบร้อย');
+    }
+
+    let isFullWidthMode = true;
+
+    function applyViewportLayoutState() {
+      const container = document.getElementById('appContainer');
+      const btn = document.getElementById('btnFullscreen');
+      if (!container) return;
+      if (isFullWidthMode) {
+        container.classList.remove('max-w-5xl');
+        container.classList.add('max-w-none', 'is-fullscreen');
+        if (btn) btn.innerHTML = '<i data-lucide="minimize-2" class="w-3.5 h-3.5 text-accent-blueDark"></i><span class="hidden sm:inline">ย่อจอ</span>';
+      } else {
+        container.classList.remove('max-w-none', 'is-fullscreen');
+        container.classList.add('max-w-5xl');
+        if (btn) btn.innerHTML = '<i data-lucide="maximize-2" class="w-3.5 h-3.5 text-accent-blueDark"></i><span class="hidden sm:inline">เต็มจอ</span>';
+      }
+      if (window.lucide) lucide.createIcons();
+      if (map) {
+        setTimeout(() => map.invalidateSize(), 200);
+      }
+    }
+
+    function requestBrowserFullscreenSafely() {
+      if (document.fullscreenElement) return;
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+    }
+
+    function toggleFullscreen() {
+      isFullWidthMode = !isFullWidthMode;
+      if (isFullWidthMode) {
+        requestBrowserFullscreenSafely();
+      } else if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+      applyViewportLayoutState();
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && isFullWidthMode) {
+        if (map) setTimeout(() => map.invalidateSize(), 200);
+      }
+    });
+
+    // Attempt browser fullscreen on first user gesture when full-width mode is active by default
+    document.addEventListener('pointerdown', function onFirstGesture() {
+      if (isFullWidthMode && !document.fullscreenElement) {
+        requestBrowserFullscreenSafely();
+      }
+      document.removeEventListener('pointerdown', onFirstGesture);
+    }, { once: true });
+
+    // Initialize App
+    window.addEventListener('DOMContentLoaded', () => {
+      applyViewportLayoutState();
+      renderAll();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
