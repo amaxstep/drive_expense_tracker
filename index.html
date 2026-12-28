@@ -158,7 +158,7 @@
       </div>
 
       <!-- 4-Page Tab Bar (Icon + Label) -->
-      <nav class="grid grid-cols-5 gap-1 px-2 pb-2 text-[11px]">
+      <nav class="grid grid-cols-6 gap-1 px-2 pb-2 text-[11px]">
         <button type="button" onclick="switchPage(1)" id="tab-1" class="nav-tab py-1.5 px-1 rounded-lg font-bold transition bg-white/15 text-darktext-primary flex flex-col items-center justify-center gap-0.5">
           <svg class="w-4 h-4 text-accent-blueDark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="3" width="7" height="7" rx="1"></rect>
@@ -195,6 +195,10 @@
         <button type="button" onclick="switchPage(5)" id="tab-5" class="nav-tab py-1.5 px-1 rounded-lg font-semibold transition text-darktext-secondary hover:bg-white/10 flex flex-col items-center justify-center gap-0.5">
           <svg class="w-4 h-4 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M12 20V4M20 20v-7"></path></svg>
           <span class="leading-tight">Dashboard</span>
+        </button>
+        <button type="button" onclick="switchPage(6)" id="tab-6" class="nav-tab py-1.5 px-1 rounded-lg font-semibold transition text-darktext-secondary hover:bg-white/10 flex flex-col items-center justify-center gap-0.5">
+          <svg class="w-4 h-4 opacity-85" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+          <span class="leading-tight">รายวัน</span>
         </button>
       </nav>
     </header>
@@ -503,7 +507,17 @@
       </section>
 
       <section id="page-5" class="page-section hidden"><div id="dashboardBody" class="p-3 space-y-3 text-ink-primary"></div></section>
+      <section id="page-6" class="page-section hidden"><div id="dailyBody" class="p-3 space-y-3 text-ink-primary"></div></section>
     </main>
+    <div id="dayModal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-end justify-center">
+      <div class="bg-[#F4F2EE] text-ink-primary w-full max-w-md rounded-t-2xl p-4 space-y-3">
+        <h2 id="dayModalTitle" class="font-bold text-lg"></h2>
+        <label class="block text-xs">เวลา<input type="time" id="dayTime" class="w-full h-12 border border-slate-300 rounded-lg px-3 text-lg mt-1"></label>
+        <label class="block text-xs">เลขไมล์ (กม.)<input type="number" id="dayOdo" min="0" step="0.1" inputmode="decimal" class="w-full h-12 border border-slate-300 rounded-lg px-3 text-lg mt-1"></label>
+        <button type="button" onclick="saveDay()" class="w-full h-12 rounded-xl bg-[#1D5B8A] text-white font-bold">บันทึก</button>
+        <button type="button" onclick="closeDay()" class="w-full h-11 text-sm">ยกเลิก</button>
+      </div>
+    </div>
 
     <!-- Floating Quick Add Button -->
     <button type="button" onclick="openAddModal()" class="fixed bottom-5 right-5 z-20 bg-accent-fuel hover:bg-[#b53d1e] text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center transition active:scale-95" title="เพิ่มรายการ">
@@ -1122,7 +1136,8 @@
         const parsed = JSON.parse(raw);
         return {
           settings: Object.assign({}, DEFAULT_STATE.settings, parsed.settings || {}),
-          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : DEFAULT_STATE.expenses
+          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : DEFAULT_STATE.expenses,
+          days: parsed.days || {}
         };
       } catch (e) {
         return JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -1319,7 +1334,7 @@
 
     function switchPage(num) {
       currentPage = num;
-      for (let i = 1; i <= 5; i++) {
+      for (let i = 1; i <= 6; i++) {
         document.getElementById(`page-${i}`).classList.toggle('hidden', i !== num);
         const tab = document.getElementById(`tab-${i}`);
         const svg = tab.querySelector('svg');
@@ -1450,8 +1465,106 @@
         + energy + cost + card('รายวัน (¥)', chart + excluded) + card('สัดส่วนตามหมวด', share) + card('สรุปรายวัน (¥)', table + excluded);
     }
 
+    let dayDate = '', dayMode = 'start';
+    const dayList = () => Object.keys(state.days || {}).sort();
+    const getDay = d => (state.days || {})[d] || {};
+    const minutes = t => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
+    const hasEnd = r => r.endOdo !== undefined;
+
+    const overnight = r => hasEnd(r) && r.endTime < r.startTime;
+    function shiftDate(d, n) {
+      const t = new Date(d + 'T00:00:00Z');
+      if (isNaN(t)) return d;
+      t.setUTCDate(t.getUTCDate() + n);
+      return t.toISOString().slice(0, 10);
+    }
+    function workDate(x) {
+      const p = shiftDate(x.date, -1);
+      const r = getDay(p);
+      return x.time && overnight(r) && x.time <= r.endTime ? p : x.date;
+    }
+
+    function dayStats(d) {
+      const r = getDay(d);
+      const items = state.expenses.filter(x => workDate(x) === d);
+      const cost = items.filter(x => x.category !== 'rental' && !(x.category === 'etc' && state.settings.useKep && x.inKep !== false)).reduce((a, x) => a + Number(x.amount || 0), 0);
+      const done = r.startOdo !== undefined && hasEnd(r);
+      const km = done ? Math.round((r.endOdo - r.startOdo) * 10) / 10 : null;
+      const mins = done ? (minutes(r.endTime) - minutes(r.startTime) + 1440) % 1440 : null;
+      return { r, items, cost, km, hours: mins === null ? '—' : `${Math.floor(mins / 60)} ชม. ${mins % 60} น.` };
+    }
+
+    function selectDay(d) { if (d) { dayDate = d; renderDaily(); } }
+
+    function renderDaily() {
+      if (!dayDate) {
+        const y = shiftDate(todayLocal(), -1);
+        dayDate = getDay(y).startOdo !== undefined && !hasEnd(getDay(y)) ? y : todayLocal();
+      }
+      const esc = t => String(t ?? '').replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+      const { r, items, cost, km, hours } = dayStats(dayDate);
+      const dates = [...new Set([...dayList(), ...state.expenses.map(workDate), dayDate])].filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
+      const card = body => `<div class="bg-white rounded-2xl p-4 space-y-2">${body}</div>`;
+      const btn = (label, call, cls) => `<button type="button" onclick="${call}" class="flex-1 min-h-[44px] rounded-lg text-xs font-bold ${cls || 'border border-[#1D5B8A] text-[#1D5B8A]'}">${label}</button>`;
+      const kpi = (l, v) => `<div class="bg-white rounded-2xl p-3"><div class="text-xs text-ink-secondary">${l}</div><div class="text-lg font-bold">${v}</div></div>`;
+      const chips = `<div class="flex gap-1.5 overflow-x-auto">${dates.map(d => `<button type="button" onclick="selectDay('${d}')" aria-pressed="${d === dayDate}" class="shrink-0 min-h-[44px] px-3 rounded-lg text-xs ${d === dayDate ? 'bg-[#C94624] text-white' : 'bg-[#173140] text-white'}">${esc(fmtThaiDate(d))}</button>`).join('')}</div><label class="block text-xs">เลือกวันอื่น <input type="date" value="${dayDate}" onchange="selectDay(this.value)" class="border border-slate-300 rounded-lg px-2 py-2"></label>`;
+      const kpis = `<div class="grid grid-cols-2 gap-2">${kpi('ระยะทาง', km === null ? '—' : `${km} กม.`)}${kpi('ช่วงเวลาใช้รถ', hours)}${kpi('ค่าใช้จ่าย', `¥${fmt(cost)}`)}${kpi('ต้นทุน/กม.', km > 0 ? `¥${(cost / km).toFixed(1)}` : '—')}</div>`;
+      const odo = card(`<div class="text-xs text-ink-secondary">เลขไมล์เริ่ม → จบ</div><b>${esc(r.startOdo ?? '—')} → ${esc(r.endOdo ?? '—')}</b><div class="flex gap-2">${btn(r.startOdo === undefined ? 'เริ่มวัน' : 'แก้เริ่มวัน', "openDay('start')")}${btn(hasEnd(r) ? 'แก้จบวัน' : 'จบวัน', "openDay('end')", 'bg-[#C94624] text-white')}</div>${r.startOdo !== undefined ? `<div class="flex">${btn('ลบข้อมูลเลขไมล์วันนี้', 'deleteDay()', 'text-[#C94624]')}</div>` : ''}`);
+      const events = items.map(x => ({ k: (x.date === dayDate ? '0' : '1') + (x.time || ''), t: x.time || '', n: x.title, v: `¥${fmt(x.amount)}` }));
+      if (r.startTime) events.push({ k: '0' + r.startTime, t: r.startTime, n: 'ออกเดินทาง', v: `ไมล์ ${r.startOdo}` });
+      if (r.endTime) events.push({ k: (overnight(r) ? '1' : '0') + r.endTime, t: r.endTime, n: overnight(r) ? 'จบวัน (หลังเที่ยงคืน)' : 'จบวัน', v: `ไมล์ ${r.endOdo}` });
+      events.sort((a, b) => a.k.localeCompare(b.k));
+      const line = card(`<h2 class="font-bold text-sm">ไทม์ไลน์</h2>${events.map(e => `<div class="flex gap-2 text-xs"><span class="w-10">${esc(e.t || '—')}</span><div class="flex-1 border-l-4 border-[#1D5B8A] pl-2"><b>${esc(e.n)}</b><div>${esc(e.v)}</div></div></div>`).join('') || '<p class="text-xs">ยังไม่มีข้อมูลของวันนี้</p>'}`);
+      const tr = (c, cls) => `<tr class="border-t border-slate-200 ${cls || ''}">${c.map((v, i) => `<td class="py-2 ${i ? 'text-right' : ''}">${v}</td>`).join('')}</tr>`;
+      const table = card(`<h2 class="font-bold text-sm">เทียบแต่ละวัน</h2><table class="w-full text-xs">${tr(['วัน', 'กม.', 'เวลา', '¥'], 'font-bold')}${dates.map(d => { const q = dayStats(d); return tr([esc(fmtThaiDate(d)), q.km ?? '—', q.hours, fmt(q.cost)]); }).join('')}</table><p class="text-[11px] text-ink-secondary">ค่าใช้จ่ายรายวันไม่รวมค่าเช่ารถ ค่าบัตร ETC และค่าเหมา KEP</p>`);
+      document.getElementById('dailyBody').innerHTML = chips + kpis + odo + line + table;
+    }
+
+    function openDay(mode) {
+      const r = getDay(dayDate);
+      if (mode === 'end' && r.startOdo === undefined) { showToast('กรุณาเริ่มวันก่อน'); return; }
+      dayMode = mode;
+      const prev = dayList().filter(d => d < dayDate && hasEnd(getDay(d))).pop();
+      const fallback = mode === 'start' ? (prev ? getDay(prev).endOdo : (state.settings.odoStart || '')) : '';
+      const now = new Date().toTimeString().slice(0, 5);
+      document.getElementById('dayModalTitle').textContent = `${mode === 'start' ? 'เริ่มวัน' : 'จบวัน'} • ${fmtThaiDate(dayDate)}`;
+      document.getElementById('dayTime').value = r[mode + 'Time'] || now;
+      document.getElementById('dayOdo').value = r[mode + 'Odo'] ?? fallback;
+      document.getElementById('dayModal').classList.remove('hidden');
+    }
+
+    function closeDay() { document.getElementById('dayModal').classList.add('hidden'); }
+
+    function saveDay() {
+      const time = document.getElementById('dayTime').value;
+      const raw = document.getElementById('dayOdo').value;
+      const odo = Number(raw);
+      if (!time || raw === '' || odo < 0) { showToast('กรุณากรอกเวลาและเลขไมล์'); return; }
+      const r = Object.assign({}, getDay(dayDate), { [dayMode + 'Time']: time, [dayMode + 'Odo']: odo });
+      if (hasEnd(r) && r.endOdo < r.startOdo) { showToast('เลขไมล์จบต้องไม่น้อยกว่าเลขเริ่ม'); return; }
+      if (overnight(r) && !confirm(`เวลาจบ ${r.endTime} เป็นของวันถัดไป (ข้ามเที่ยงคืน) ใช่ไหม?`)) return;
+      const prev = dayList().filter(d => d < dayDate && hasEnd(getDay(d))).pop();
+      const next = dayList().find(d => d > dayDate);
+      const clash = (prev && r.startOdo < getDay(prev).endOdo) || (next && hasEnd(r) && r.endOdo > getDay(next).startOdo);
+      if (clash && !confirm('เลขไมล์ขัดกับวันก่อนหรือวันถัดไป บันทึกต่อไหม?')) return;
+      const before = state.days;
+      state.days = Object.assign({}, before, { [dayDate]: r });
+      if (!persistState()) { state.days = before; return; }
+      closeDay();
+      renderAll();
+      showToast('บันทึกแล้ว');
+    }
+
+    function deleteDay() {
+      if (!confirm('ลบเลขไมล์และเวลาเริ่ม/จบของวันนี้? รายการค่าใช้จ่ายยังอยู่')) return;
+      delete state.days[dayDate];
+      persistState();
+      renderAll();
+    }
+
     function renderAll() {
       renderDashboard();
+      renderDaily();
       const s = state.settings;
       const byCat = { fuel: [], etc: [], rental: [], parking: [], transit: [] };
       state.expenses.forEach(item => {
@@ -3541,7 +3654,8 @@
           if (parsed && parsed.expenses) {
             state = {
               settings: Object.assign({}, DEFAULT_STATE.settings, parsed.settings || {}),
-              expenses: parsed.expenses
+              expenses: parsed.expenses,
+              days: parsed.days || {}
             };
             persistState();
             renderAll();
@@ -3563,6 +3677,7 @@
       if (!confirm(msg)) return;
 
       state.expenses = [];
+      state.days = {};
       state.settings.odoStart = 0;
       state.settings.odoEnd = 0;
       state.settings.distance = 0;
