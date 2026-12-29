@@ -3856,5 +3856,27 @@
       if (window.lucide) lucide.createIcons();
     });
   </script>
+  <style>img[src^="data:image"] { cursor: zoom-in; }</style>
+  <div id="photoViewer" role="dialog" aria-label="ดูรูปขนาดใหญ่" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.92);align-items:center;justify-content:center;padding:12px">
+    <img id="photoViewerImg" alt="รูปขนาดใหญ่" style="max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-out">
+    <button type="button" style="position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;border-radius:22px;background:#fff;color:#111;font-size:22px" aria-label="ปิด">×</button>
+  </div>
+  <script>
+    (function () {
+      const viewer = document.getElementById('photoViewer');
+      const big = document.getElementById('photoViewerImg');
+      const close = () => { viewer.style.display = 'none'; big.removeAttribute('src'); };
+      document.addEventListener('click', e => {
+        if (viewer.contains(e.target)) { e.stopPropagation(); close(); return; }
+        const img = e.target.closest('img[src^="data:image"]');
+        if (!img || img.closest('button, label, a')) return;
+        e.preventDefault();
+        e.stopPropagation();
+        big.src = img.src;
+        viewer.style.display = 'flex';
+      }, true);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    })();
+  </script>
 </body>
 </html>
