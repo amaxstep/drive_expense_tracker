@@ -557,7 +557,17 @@
             </div>
           </div>
 
-          <div id="field-title-wrap">
+          <div id="field-transit-wrap" class="hidden space-y-2">
+              <div class="text-xs font-bold">สแกนบัตร / ตั๋ว / บิลโดยสาร</div>
+              <div class="flex gap-2">
+                <label class="flex-1 min-h-[44px] flex items-center justify-center rounded-lg border border-[#1D5B8A] text-[#1D5B8A] text-xs font-bold cursor-pointer">ถ่ายรูป<input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleTransitPhoto(event)" /></label>
+                <label class="flex-1 min-h-[44px] flex items-center justify-center rounded-lg border border-[#1D5B8A] text-[#1D5B8A] text-xs font-bold cursor-pointer">เลือกจากคลัง<input type="file" accept="image/*" class="hidden" onchange="handleTransitPhoto(event)" /></label>
+              </div>
+              <div id="transitPreview"></div>
+              <div id="transitStatus" class="text-[11px]" aria-live="polite"></div>
+              <pre id="transitRaw" class="hidden text-[10px] whitespace-pre-wrap bg-slate-100 rounded p-2 max-h-28 overflow-auto"></pre>
+            </div>
+            <div id="field-title-wrap">
             <label for="expTitle" class="block font-bold text-ink-primary mb-1">ชื่อรายการ / สถานที่</label>
             <input type="text" id="expTitle" placeholder="เช่น ENEOS Takachiho" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-2" />
           </div>
@@ -1994,6 +2004,7 @@
       document.getElementById('field-title-wrap').classList.toggle('hidden', cat === 'etc');
       document.getElementById('field-etc-wrap').classList.toggle('hidden', cat !== 'etc');
       const isFuel = cat === 'fuel';
+      document.getElementById('field-transit-wrap').classList.toggle('hidden', cat !== 'transit');
       document.getElementById('field-liters-wrap').classList.toggle('hidden', !isFuel);
       const pplWrap = document.getElementById('field-price-per-liter-wrap');
       if (pplWrap) pplWrap.classList.toggle('hidden', !isFuel);
@@ -2052,6 +2063,7 @@
     }
 
     function openAddModal() {
+      resetTransit();
       document.getElementById('expenseForm').reset();
       document.getElementById('editId').value = '';
       document.getElementById('modalTitle').textContent = 'เพิ่มรายการค่าใช้จ่าย';
@@ -2107,6 +2119,7 @@
       document.getElementById('expDate').value = item.date || '';
       document.getElementById('expTime').value = item.time || '';
       tempEtcPhoto = item.etcPhoto || '';
+      resetTransit(item.transitPhoto);
       tempEtcPhotoRawFile = null;
       suggestedEtcAmount = null;
       suggestedEtcInKep = null;
@@ -2834,6 +2847,7 @@
     }
 
     const EN_GLOSSARY = [
+      ['乗車券', 'Fare ticket'], ['特急券', 'Limited express ticket'], ['指定席', 'Reserved seat'], ['自由席', 'Non-reserved seat'], ['運賃', 'Fare'], ['大人', 'Adult'], ['小児', 'Child'], ['往復', 'Round trip'], ['片道', 'One way'], ['バス', 'Bus'], ['地下鉄', 'Subway'], ['フェリー', 'Ferry'], ['ロープウェイ', 'Ropeway'],
       ['レギュラー', 'Regular gasoline'],
       ['ハイオク', 'Premium gasoline'],
       ['軽油', 'Diesel'],
@@ -2896,6 +2910,75 @@
       const line = 'EN: ' + [...new Set([...(old ? old.split(', ') : []), ...found])].join(', ');
       note.value = [note.value.replace(/\s*\|?\s*EN: .*$/, ''), line].filter(Boolean).join(' | ');
       if (rawBox) rawBox.textContent += '\n' + line;
+    }
+
+    let tempTransitPhoto = '';
+
+    function resetTransit(photo) {
+      tempTransitPhoto = photo || '';
+      document.getElementById('transitPreview').innerHTML = tempTransitPhoto.startsWith('data:image/') ? `<img src="${tempTransitPhoto.replace(/"/g, '')}" alt="ตั๋วโดยสาร" class="max-h-40 rounded-lg mx-auto">` : '';
+      document.getElementById('transitStatus').textContent = '';
+      document.getElementById('transitRaw').classList.add('hidden');
+    }
+
+    function parseTransit(text) {
+      const t = String(text || '').normalize('NFKC').replace(/(?<=[^\x00-\x7F])[ \t]+(?=[^\x00-\x7F])/g, '');
+      const num = m => m ? Number(m.replace(/,/g, '')) : 0;
+      const N = '(\\d{1,3}(?:,\\d{3})+|\\d{2,6})';
+      const keyed = t.match(new RegExp('(?:合計|運賃|金額|領収額)[^\\d\\n]{0,8}' + N));
+      const yen = [...t.matchAll(new RegExp('[¥\\\\]\\s*' + N, 'g')), ...t.matchAll(new RegExp(N + '\\s*円', 'g'))].map(x => num(x[1]));
+      const d = t.match(/(20\d{2})\s*[年\/.\-]\s*(\d{1,2})\s*[月\/.\-]\s*(\d{1,2})/);
+      const time = t.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+      const route = t.match(/([^\s\d:¥円]{2,12})\s*(?:→|⇒|->|➡)\s*([^\s\d:¥円]{2,12})/);
+      const kind = t.match(/JR|西鉄|亀の井バス|地下鉄|フェリー|ロープウェイ|バス/);
+      return {
+        amount: keyed ? num(keyed[1]) : (yen.length ? Math.max(...yen) : 0),
+        date: d && +d[2] >= 1 && +d[2] <= 12 && +d[3] >= 1 && +d[3] <= 31 ? `${d[1]}-${d[2].padStart(2, '0')}-${d[3].padStart(2, '0')}` : '',
+        time: time ? `${time[1].padStart(2, '0')}:${time[2]}` : '',
+        title: route ? `${route[1]} → ${route[2]}` : (kind ? kind[0] : '')
+      };
+    }
+
+    function handleTransitPhoto(event) {
+      const file = event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+      const status = document.getElementById('transitStatus');
+      const fail = msg => { status.textContent = msg; showToast(msg); };
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onerror = () => { URL.revokeObjectURL(url); fail('เปิดรูปนี้ไม่ได้ ลองใช้ไฟล์ JPG หรือ PNG'); };
+      img.onload = async () => {
+        const k = Math.min(1, 1100 / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width * k;
+        canvas.height = img.height * k;
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        resetTransit(canvas.toDataURL('image/jpeg', 0.8));
+        const mine = tempTransitPhoto;
+        if (!window.Tesseract) return fail('โหลดระบบ OCR ไม่ได้ ตรวจสอบอินเทอร์เน็ต');
+        status.textContent = 'กำลังสแกน...';
+        try {
+          const result = await Tesseract.recognize(file, 'jpn+eng');
+          if (tempTransitPhoto !== mine) return;
+          const text = result.data.text || '';
+          const p = parseTransit(text);
+          const raw = document.getElementById('transitRaw');
+          raw.textContent = text;
+          raw.classList.remove('hidden');
+          const set = (id, v) => { if (v) document.getElementById(id).value = v; };
+          set('expAmount', p.amount);
+          set('expDate', p.date);
+          set('expTime', p.time);
+          if (!document.getElementById('expTitle').value) set('expTitle', p.title);
+          addEnglishNote(text, raw);
+          status.textContent = p.amount ? `พบยอด ¥${fmt(p.amount)} กรุณาตรวจก่อนบันทึก` : 'ไม่พบยอดเงิน กรุณากรอกเอง';
+        } catch (err) {
+          fail('สแกนไม่สำเร็จ: ' + String((err && err.message) || err).slice(0, 80));
+        }
+      };
+      img.src = url;
     }
 
     async function runEtcSignOcr(role) {
@@ -3025,6 +3108,7 @@
         date: document.getElementById('expDate').value,
         time: document.getElementById('expTime').value || '',
         fuelPhoto: tempFuelPhoto || '',
+        transitPhoto: document.getElementById('expCategory').value === 'transit' ? tempTransitPhoto : '',
         amount: Number(document.getElementById('expAmount').value || 0),
         title: document.getElementById('expTitle').value.trim(),
         from: document.getElementById('expFrom').value.trim(),
