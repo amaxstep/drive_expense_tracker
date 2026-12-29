@@ -685,7 +685,11 @@
               <div class="flex-1 space-y-1.5">
                 <div class="flex flex-wrap gap-1.5">
                   <label class="inline-flex items-center gap-1 bg-accent-fuel hover:bg-[#b53d1e] text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer transition">
-                    <i data-lucide="camera" class="w-3.5 h-3.5"></i> ถ่ายรูป / เลือกบิล
+                    <i data-lucide="camera" class="w-3.5 h-3.5"></i> ถ่ายรูปบิล
+                    <input type="file" id="fuelCameraInput" capture="environment" accept="image/*" class="hidden" onchange="handleFuelPhotoUpload(event)" />
+                  </label>
+                  <label class="inline-flex items-center gap-1 bg-accent-fuel hover:bg-[#b53d1e] text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer transition">
+                    <i data-lucide="image" class="w-3.5 h-3.5"></i> เลือกจากคลัง
                     <input type="file" id="fuelPhotoInput" accept="image/*" class="hidden" onchange="handleFuelPhotoUpload(event)" />
                   </label>
                   <button type="button" onclick="removeFuelPhoto()" id="btnRemoveFuelPhoto" class="hidden bg-white border border-slate-200 text-red-600 text-[10px] font-semibold px-2 py-1.5 rounded-lg hover:bg-red-50">
@@ -3142,6 +3146,7 @@
       const file = event.target.files[0];
       if (!file) return;
       tempFuelPhotoRawFile = file;
+      event.target.value = '';
       const status = document.getElementById('fuelOcrStatus');
       if (status) status.textContent = 'เตรียมรูปบิลแล้ว กดสแกน OCR ได้เลย';
 
