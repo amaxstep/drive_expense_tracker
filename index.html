@@ -1029,6 +1029,7 @@
   <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
     const STORAGE_KEY = 'kyushu_drive_alphard_2025_v1';
+    const hadSavedData = (() => { try { return !!localStorage.getItem(STORAGE_KEY); } catch (e) { return false; } })();
     const DEFAULT_DRIVE_FOLDER_URL = 'https://drive.google.com/drive/folders/1_Tpv5o3P3RBhbtblDv3peU9jxzbZOCnK';
 
     const DEFAULT_STATE = {
@@ -1088,6 +1089,76 @@
     let exportDirHandle = null;
     let lastAutoSaveTime = '';
 
+    function handleStore(mode, run) {
+      return new Promise((resolve, reject) => {
+        const open = indexedDB.open('kyushu_drive_handles', 1);
+        open.onupgradeneeded = () => open.result.createObjectStore('h');
+        open.onerror = () => reject(open.error);
+        open.onsuccess = () => {
+          const tx = open.result.transaction('h', mode);
+          const req = run(tx.objectStore('h'));
+          tx.oncomplete = () => { open.result.close(); resolve(req.result); };
+          tx.onerror = () => reject(tx.error);
+        };
+      });
+    }
+
+    async function saveHandles() {
+      try {
+        await handleStore('readwrite', st => st.put({ dir: exportDirHandle, file: autoSaveHandle }, 'linked'));
+        const bar = document.getElementById('relinkBar');
+        if (bar) bar.remove();
+      } catch (e) {
+        showToast('เบราว์เซอร์นี้จำตำแหน่งไม่ได้ ต้องผูกใหม่เมื่อเปิดครั้งหน้า');
+      }
+    }
+
+    async function applyHandles(rec) {
+      exportDirHandle = rec.dir || null;
+      autoSaveHandle = null;
+      try {
+        if (rec.file && (hadSavedData || await okToOverwrite(rec.file))) {
+          autoSaveHandle = rec.file;
+          await writeToAutoSaveFile(false);
+        }
+      } catch (e) {
+        showToast('หาไฟล์สำรองเดิมไม่พบ กรุณาผูกใหม่');
+      }
+      updateAutoSaveUI();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    async function restoreHandles() {
+      try {
+        const rec = await handleStore('readonly', st => st.get('linked'));
+        if (!rec || !(rec.dir || rec.file)) return;
+        const list = [rec.dir, rec.file].filter(Boolean);
+        const opts = { mode: 'readwrite' };
+        const states = await Promise.all(list.map(h => h.queryPermission(opts)));
+        if (states.every(p => p === 'granted')) return applyHandles(rec);
+        const bar = document.createElement('button');
+        bar.id = 'relinkBar';
+        bar.type = 'button';
+        bar.textContent = `แตะเพื่อเชื่อมต่อ "${(rec.dir || rec.file).name}" อีกครั้ง`;
+        bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:12px;z-index:55;min-height:48px;border-radius:12px;background:#1D5B8A;color:#fff;font-weight:700';
+        bar.onclick = async () => {
+          try {
+            for (const h of list) {
+              if (await h.queryPermission(opts) !== 'granted' && await h.requestPermission(opts) !== 'granted') {
+                showToast('ยังไม่ได้รับอนุญาตให้เขียนไฟล์');
+                return;
+              }
+            }
+            bar.remove();
+            await applyHandles(rec);
+          } catch (e) {
+            showToast('เชื่อมต่อไม่สำเร็จ กรุณาผูกใหม่');
+          }
+        };
+        document.body.appendChild(bar);
+      } catch (e) {}
+    }
+
     async function okToOverwrite(handle) {
       const file = await handle.getFile();
       return !file.size || confirm(`ไฟล์ ${handle.name} มีข้อมูลอยู่แล้ว\n\nOK = เขียนทับด้วยข้อมูลในเครื่องนี้\nCancel = เก็บไฟล์เดิมไว้ (ใช้ปุ่มนำเข้า JSON เพื่อโหลดข้อมูลได้)`);
@@ -1110,6 +1181,7 @@
             await writeToAutoSaveFile(false);
           }
         } catch (e) {}
+        saveHandles();
         updateAutoSaveUI();
         showToast(`ผูกโฟลเดอร์ "${dir.name}" สำเร็จ — Excel / PDF / JSON จะบันทึกลงโฟลเดอร์นี้`);
       } catch (err) {
@@ -1211,6 +1283,7 @@
         if (!(await okToOverwrite(handle))) return;
         autoSaveHandle = handle;
         await writeToAutoSaveFile(true);
+        saveHandles();
       } catch (err) {
         if (err && err.name !== 'AbortError') {
           showToast('ไม่สามารถผูกไฟล์ได้');
@@ -1244,6 +1317,7 @@
     function unlinkAutoSaveFile() {
       autoSaveHandle = null;
       exportDirHandle = null;
+      saveHandles();
       lastAutoSaveTime = '';
       updateAutoSaveUI();
       showToast('ยกเลิกการผูกโฟลเดอร์และไฟล์ Auto-Save แล้ว');
@@ -3855,6 +3929,8 @@
       renderAll();
       if (window.lucide) lucide.createIcons();
     });
+  
+    restoreHandles();
   </script>
   <style>img[src^="data:image"] { cursor: zoom-in; }</style>
   <div id="photoViewer" role="dialog" aria-label="ดูรูปขนาดใหญ่" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.92);align-items:center;justify-content:center;padding:12px">
