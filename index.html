@@ -686,14 +686,14 @@
                 <div class="flex flex-wrap gap-1.5">
                   <label class="inline-flex items-center gap-1 bg-accent-fuel hover:bg-[#b53d1e] text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg cursor-pointer transition">
                     <i data-lucide="camera" class="w-3.5 h-3.5"></i> ถ่ายรูป / เลือกบิล
-                    <input type="file" id="fuelPhotoInput" accept="image/*" capture="environment" class="hidden" onchange="handleFuelPhotoUpload(event)" />
+                    <input type="file" id="fuelPhotoInput" accept="image/*" class="hidden" onchange="handleFuelPhotoUpload(event)" />
                   </label>
                   <button type="button" onclick="removeFuelPhoto()" id="btnRemoveFuelPhoto" class="hidden bg-white border border-slate-200 text-red-600 text-[10px] font-semibold px-2 py-1.5 rounded-lg hover:bg-red-50">
                     ลบรูป
                   </button>
                 </div>
                 <div class="flex flex-wrap gap-1.5">
-                  <button type="button" onclick="runFuelReceiptOcr()" id="btnRunFuelOcr" class="bg-navy hover:bg-navy-soft text-darktext-primary text-[10px] font-bold px-2.5 py-1 rounded-md flex items-center gap-1 transition disabled:opacity-50" disabled>
+                  <button type="button" onclick="runFuelReceiptOcr()" id="btnRunFuelOcr" class="bg-navy hover:bg-navy-soft text-darktext-primary text-[10px] font-bold px-2.5 py-1 rounded-md flex items-center gap-1 transition disabled:opacity-50">
                     <i data-lucide="scan-line" class="w-3 h-3 text-accent-fuelDark"></i> สแกนบิล/สลิป (OCR)
                   </button>
                 </div>
@@ -2553,6 +2553,7 @@
         if (noteEl && !noteEl.value.trim()) {
           noteEl.value = text.slice(0, 80);
         }
+        addEnglishNote(text, null);
         if (status) status.textContent = 'อ่านป้ายเสร็จแล้ว ตรวจสอบค่าด้านล่าง';
         showToast('อ่านข้อมูลป้ายเสร็จแล้ว กรุณาตรวจสอบก่อนบันทึก');
       } catch (err) {
@@ -2754,6 +2755,71 @@
       return { gateName, amount, isUrban, clean };
     }
 
+    const EN_GLOSSARY = [
+      ['レギュラー', 'Regular gasoline'],
+      ['ハイオク', 'Premium gasoline'],
+      ['軽油', 'Diesel'],
+      ['灯油', 'Kerosene'],
+      ['給油', 'Refueling'],
+      ['数量', 'Quantity'],
+      ['単価', 'Unit price'],
+      ['合計', 'Total'],
+      ['小計', 'Subtotal'],
+      ['消費税', 'Consumption tax'],
+      ['現金', 'Cash'],
+      ['クレジット', 'Credit card'],
+      ['領収書', 'Receipt'],
+      ['領収証', 'Receipt'],
+      ['出光', 'Idemitsu'],
+      ['コスモ', 'Cosmo'],
+      ['シェル', 'Shell'],
+      ['アポロ', 'Apollo'],
+      ['駐車場', 'Parking lot'],
+      ['パーキング', 'Parking'],
+      ['最大料金', 'Maximum charge'],
+      ['入庫', 'Entry time'],
+      ['出庫', 'Exit time'],
+      ['満車', 'Full'],
+      ['空車', 'Vacant'],
+      ['入口', 'Entrance'],
+      ['出口', 'Exit'],
+      ['料金所', 'Toll gate'],
+      ['高速道路', 'Expressway'],
+      ['都市高速', 'Urban expressway'],
+      ['通行料金', 'Toll fee'],
+      ['普通車', 'Regular car'],
+      ['軽自動車', 'Kei car'],
+      ['大型車', 'Large vehicle'],
+      ['一般', 'General'],
+      ['専用', 'Only'],
+      ['福岡', 'Fukuoka'],
+      ['太宰府', 'Dazaifu'],
+      ['鳥栖', 'Tosu'],
+      ['熊本', 'Kumamoto'],
+      ['益城', 'Mashiki'],
+      ['大分', 'Oita'],
+      ['別府', 'Beppu'],
+      ['湯布院', 'Yufuin'],
+      ['日田', 'Hita'],
+      ['長崎', 'Nagasaki'],
+      ['佐賀', 'Saga'],
+      ['宮崎', 'Miyazaki'],
+      ['鹿児島', 'Kagoshima'],
+      ['小倉', 'Kokura'],
+      ['博多', 'Hakata']
+    ];
+
+    function addEnglishNote(text, rawBox) {
+      const compact = String(text || '').replace(/\s+/g, '');
+      const found = EN_GLOSSARY.filter(([ja]) => compact.includes(ja)).map(([ja, en]) => `${ja} (${en})`);
+      if (!found.length) return;
+      const note = document.getElementById('expNote');
+      const old = (note.value.match(/EN: (.*)$/) || [])[1];
+      const line = 'EN: ' + [...new Set([...(old ? old.split(', ') : []), ...found])].join(', ');
+      note.value = [note.value.replace(/\s*\|?\s*EN: .*$/, ''), line].filter(Boolean).join(' | ');
+      if (rawBox) rawBox.textContent += '\n' + line;
+    }
+
     async function runEtcSignOcr(role) {
       const target = tempEtcPhoto || tempEtcPhotoRawFile;
       if (!target) {
@@ -2782,6 +2848,7 @@
           rawBox.textContent = 'ข้อความจากป้าย: ' + parsed.clean.slice(0, 220);
           rawBox.classList.remove('hidden');
         }
+        addEnglishNote(parsed.clean, rawBox);
 
         if (parsed.gateName) {
           if (role === 'from') {
@@ -3057,7 +3124,6 @@
       } else {
         box.innerHTML = 'ยังไม่มีรูปบิล';
         if (btnRemove) btnRemove.classList.add('hidden');
-        if (btnOcr) btnOcr.disabled = true;
         if (status) status.textContent = '';
       }
     }
@@ -3092,6 +3158,11 @@
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
           tempFuelPhoto = canvas.toDataURL('image/jpeg', 0.85);
           updateFuelPhotoPreview();
+          runFuelReceiptOcr();
+        };
+        img.onerror = function() {
+          if (status) status.textContent = 'เปิดรูปนี้ไม่ได้ ลองใช้ไฟล์ JPG หรือ PNG';
+          showToast('เปิดรูปนี้ไม่ได้ ลองใช้ไฟล์ JPG หรือ PNG');
         };
         img.src = ev.target.result;
       };
@@ -3101,11 +3172,11 @@
     async function runFuelReceiptOcr() {
       const target = tempFuelPhoto || tempFuelPhotoRawFile;
       if (!target) {
-        showToast('กรุณาถ่ายรูปหรือเลือกรูปบิล/สลิปก่อน');
+        document.getElementById('fuelPhotoInput').click();
         return;
       }
       if (!window.Tesseract) {
-        showToast('ระบบสแกน OCR ยังโหลดไม่เสร็จ กรุณาลองอีกครั้ง');
+        showToast('โหลดระบบ OCR ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วเปิดแอปใหม่');
         return;
       }
       const status = document.getElementById('fuelOcrStatus');
@@ -3133,6 +3204,7 @@
           rawBox.textContent = 'ข้อความที่สแกนได้: ' + cleanText.slice(0, 260);
           rawBox.classList.remove('hidden');
         }
+        addEnglishNote(cleanText, rawBox);
 
         // 1. Time (HH:MM)
         const timeMatch = cleanText.match(/\b([01]?\d|2[0-3])[:：]([0-5]\d)\b/);
@@ -3186,7 +3258,7 @@
         if (status) status.textContent = 'สแกนเสร็จแล้ว กรุณาตรวจสอบตัวเลข';
         showToast('สแกนข้อมูลจากบิล/สลิปแล้ว ตรวจสอบก่อนบันทึก');
       } catch (err) {
-        if (status) status.textContent = 'สแกนบิลไม่สำเร็จ';
+        if (status) status.textContent = 'สแกนไม่สำเร็จ: ' + String((err && err.message) || err).slice(0, 80);
         showToast('เกิดข้อผิดพลาดในการสแกนบิล');
       } finally {
         if (btn) btn.disabled = false;
